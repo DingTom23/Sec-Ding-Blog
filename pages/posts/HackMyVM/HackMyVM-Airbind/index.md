@@ -26,7 +26,7 @@ MAC Address: 08:00:27:BD:EC:38 (PCS Systemtechnik/Oracle VirtualBox virtual NIC)
 $ wget http://192.168.1.47/db/wallos.db
 ```
 
-![](img/HackMyVM-Airbind-1.png)
+![](./img/HackMyVM-Airbind-1.png)
 
 把密码哈希值保存到文件 password.hash 中
 
@@ -78,16 +78,16 @@ http://VICTIM_IP/images/uploads/logos/XXXXXX-yourshell.php
 
 跟着做就行了
 
-![](img/HackMyVM-Airbind-2.png)
+![](./img/HackMyVM-Airbind-2.png)
 
 点击 add first subscription  
 填完后，点击
 
-![](img/HackMyVM-Airbind-3.png)
-![](img/HackMyVM-Airbind-4.png)
+![](./img/HackMyVM-Airbind-3.png)
+![](./img/HackMyVM-Airbind-4.png)
 
 先把 .php 后缀改为 .jpg  
-然后再在 <?php 前面像上面一样写 GIF89a;  
+然后再在 &lt;?php 前面像上面一样写 GIF89a;  
 里面把文件后缀给改了就可以上传了。  
 看一下 http://192.168.1.47/images/uploads/logos
 

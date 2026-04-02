@@ -163,7 +163,7 @@ User user3 may run the following commands on SudoHome:
 ```
 
 文件管理程序，我们直接进家目录里面看密码
-![](img/1.png)
+![](./img/1.png)
 
 ```
 user4 : B0aWh2XHpp5hOIVtCUbn

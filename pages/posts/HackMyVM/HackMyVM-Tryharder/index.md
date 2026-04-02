@@ -24,22 +24,22 @@ $ echo 'NzQyMjE=' | base64 -d
 
 http://192.168.31.29/74221/
 
-![](img/1.png)
+![](./img/1.png)
 
 可以进行爆破得到 test:123456 这组凭据
 
-![](img/2.png)
+![](./img/2.png)
 
-![](img/3.png)
+![](./img/3.png)
 
 可以看到使用了 jwt 作为 cookie 验证  
 使用空密钥进行尝试绕过验证  
 
-![](img/4.png)
+![](./img/4.png)
 
 修改一下
 
-![](img/5.png)
+![](./img/5.png)
 
 ```bash
 ~ » john --wordlist=/usr/share/wordlists/seclists/Passwords/scraped-JWT-secrets.txt hash 
@@ -53,11 +53,11 @@ Use the "--show" option to display all of the cracked passwords reliably
 Session completed.
 ```
 
-![](img/6.png)
+![](./img/6.png)
 
 这里对上传的文件进行了严格的校验，但是允许上传 .htaccess
 
-![](img/7.png)
+![](./img/7.png)
 
 ```bash
 ~ » cat re/htaccess
@@ -66,7 +66,7 @@ AddType application/x-httpd-php .jpg
 AddType application/x-httpd-php .png
 ```
 
-![](img/8.png)
+![](./img/8.png)
 
 执行成功
 

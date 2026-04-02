@@ -1,5 +1,9 @@
-
-
+---
+date: 2026-01-10T06:47:00Z
+title: 'MazeSec-Base'
+tags: ["mazesec"]
+featured: false
+---
 
 ## 信息收集
 
@@ -17,7 +21,7 @@ MAC Address: 08:00:27:D6:7C:C0 (PCS Systemtechnik/Oracle VirtualBox virtual NIC)
 Nmap done: 1 IP address (1 host up) scanned in 2.55 seconds
 ```
 
-![](img/1.png)
+![](./img/1.png)
 
 这里有版本号
 
@@ -204,7 +208,7 @@ $ feroxbuster -u ' http://192.168.31.34/' -w /usr/share/wordlists/seclists/Disco
 500      GET        0l        0w        0c http://192.168.31.34/pivotx/modules/moblog/socket.php
 ```
 
-![](img/2.png)
+![](./img/2.png)
 
 无法注册，那应该就是尝试爆破 admin 用户了  
 然后爆破了半天发现被lock IP，而且爆破出结果，应该是真lock，那么我们可以得知应该直接 RCE 是走不通了  
@@ -216,11 +220,11 @@ $ feroxbuster -u ' http://192.168.31.34/' -w /usr/share/wordlists/seclists/Disco
 
 把结果扔给 ai 来处理一下，属实有点多  
 
-![](img/3.png)
+![](./img/3.png)
 
 ok 有个 user.db
 
-![](img/4.png)
+![](./img/4.png)
 
 ```
 hungry:aHVuZ3J5
@@ -296,7 +300,7 @@ $ bash dbase64.sh
 编辑 index.php  
 然后写进去个 p0wny-shell.php
 
-![](img/5.png)
+![](./img/5.png)
 
 busybox 弹个 shell
 

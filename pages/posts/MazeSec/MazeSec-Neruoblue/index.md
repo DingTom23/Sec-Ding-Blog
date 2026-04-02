@@ -107,7 +107,7 @@ by Ben "epi" Risher 🤓                 ver: 2.11.0
 
 可以看到有个 dvwa，我们直接访问  
 
-![](img/1.png)
+![](./img/1.png)
 
 就是一个 dvwa
 
@@ -117,17 +117,17 @@ by Ben "epi" Risher 🤓                 ver: 2.11.0
 admin : password
 ```
 
-![](img/2.png)
+![](./img/2.png)
 
 登录成功
 
-![](img/3.png)
+![](./img/3.png)
 
 可以看到 level 是 impossible，把 level 调成 low
 
-![](img/4.png)
+![](./img/4.png)
 
-![](img/5.png)
+![](./img/5.png)
 
 在这里可以注入命令，直接本地监听弹个 shell 回来
 
@@ -154,7 +154,7 @@ flag{user-aa85e179cb0acf7cc4da7d2afcd53488}
 ## 提权
 ### TO welcome
 
-![](img/6.png)
+![](./img/6.png)
 
 运行 2048 之后是一个 2048 的游戏，玩了一会没啥用
 
@@ -174,7 +174,7 @@ Modes:
 
 有个参数让按 x
 
-![](img/7.png)
+![](./img/7.png)
 
 退出查看
 
@@ -201,7 +201,7 @@ lrwxrwxrwx 1 root     root         9 Apr 30 09:17 .viminfo -> /dev/null
 
 发现没有超过 f 的字母，考虑 hex
 
-![](img/8.png)
+![](./img/8.png)
 
 ```
 welcome : fd869f669309a77cdd

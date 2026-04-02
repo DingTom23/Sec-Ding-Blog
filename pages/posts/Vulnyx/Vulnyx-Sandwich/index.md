@@ -46,7 +46,7 @@ $ gobuster dir -u http://Sandwich.nyx/vendor -w /usr/share/wordlists/seclists/Di
 /composer             (Status: 301) [Size: 322] [--> http://sandwich.nyx/vendor/composer/]
 ```
 
-![](img/1.png)
+![](./img/1.png)
 
 ```bash
 $ wfuzz --hh 7844 -c -w /usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-20000.txt -u http://sandwich.nyx/ -H "Host:FUZZ.sandwich.nyx"
@@ -65,30 +65,30 @@ $ gobuster dir -u http://webmail.sandwich.nyx/ -w /usr/share/wordlists/seclists/
 /inbox.php            (Status: 302) [Size: 0] [--> login.php]
 ```
 
-![](img/2.png)
+![](./img/2.png)
 
 基本扫描结束，我们来进行业务逻辑的探索  
 这里是一个邮箱系统的登录页面，当注册 admin@sandwich.nyx 被告知已经有这个用户了 爆破密码最后再考虑  
 
-![](img/3.png)
+![](./img/3.png)
 
 我们注册一个 ding@sandwich.nyx:ding 的用户进去看一下  
 看到是一个邮箱系统  
 可以正常发送消息  
 
-![](img/4.png)
-![](img/5.png)
+![](./img/4.png)
+![](./img/5.png)
 
 在主站也有一个登录注册页面，我们使用刚才的邮箱进行注册  
 然后并没有什么发现，我们再尝试其他的思路  
 我们退出登录，发现有一个重设密码的功能  
 
-![](img/6.png)
+![](./img/6.png)
 
 后面很像一个 uuid 的样子  
 我们在发几遍  
 
-![](img/7.png)
+![](./img/7.png)
 
 发现后面不变
 
@@ -211,32 +211,32 @@ $ gobuster fuzz -m POST -u 'http://sandwich.nyx/resetpassword.php' --body 'token
 还有一种方法，我采用了这种方法，就是这个 web 设计的一个漏洞  
 首先勾选 remember me，登录到自己的里面  
 
-![](img/8.png)
+![](./img/8.png)
 
 bp 开启拦截，然后刷新
 
-![](img/9.png)
+![](./img/9.png)
 
 可以看到这个 cookie 已经有了变化，然后我们进行修改
 
-![](img/10.png)
+![](./img/10.png)
 
 修改一下 cookie 的 会话信息,和 admin 用户信息
 
-![](img/11.png)
-![](img/12.png)
+![](./img/11.png)
+![](./img/12.png)
 
 可以看到页面发生变化
 
-![](img/13.png)
+![](./img/13.png)
 
 修改一下浏览器的 cookie
 
-![](img/14.png)
+![](./img/14.png)
 
 成功下载
 
-![](img/15.png)
+![](./img/15.png)
 
 ```
 Email,Bread,Ingredients,Sauces,"Created At"
@@ -258,15 +258,15 @@ matthygd_x@sandwich.nyx
 $ cat mail | grep @ | awk -F ',' '{print $1}' > user
 ```
 
-![](img/16.png)
+![](./img/16.png)
 
 使用这个字典爆破一下
 
-![](img/17.png)
+![](./img/17.png)
 
 matthygd_x@sandwich.nyx:qweasd
 
-![](img/18.png)
+![](./img/18.png)
 
 ```
 matthygd_xy:tGCD9XIP03IHpSCDdoRu

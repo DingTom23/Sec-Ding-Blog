@@ -97,6 +97,20 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/HackMyVM/HackMyVM-Tryharder/': RouteRecordInfo<
+      '/posts/HackMyVM/HackMyVM-Tryharder/',
+      '/posts/HackMyVM/HackMyVM-Tryharder',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/HackMyVM/HackMyVM-Up/': RouteRecordInfo<
+      '/posts/HackMyVM/HackMyVM-Up/',
+      '/posts/HackMyVM/HackMyVM-Up',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/MazeSec/MazeSec-Base/': RouteRecordInfo<
       '/posts/MazeSec/MazeSec-Base/',
       '/posts/MazeSec/MazeSec-Base',
@@ -114,6 +128,13 @@ declare module 'vue-router/auto-routes' {
     '/posts/MazeSec/MazeSec-JDNI/': RouteRecordInfo<
       '/posts/MazeSec/MazeSec-JDNI/',
       '/posts/MazeSec/MazeSec-JDNI',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/MazeSec/MazeSec-JNDI(ing)/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-JNDI(ing)/',
+      '/posts/MazeSec/MazeSec-JNDI(ing)',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -139,6 +160,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/MazeSec/MazeSec-OverFlow/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-OverFlow/',
+      '/posts/MazeSec/MazeSec-OverFlow',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/MazeSec/MazeSec-SudoHome/': RouteRecordInfo<
       '/posts/MazeSec/MazeSec-SudoHome/',
       '/posts/MazeSec/MazeSec-SudoHome',
@@ -149,6 +177,27 @@ declare module 'vue-router/auto-routes' {
     '/posts/MazeSec/MazeSec-Tentacle/': RouteRecordInfo<
       '/posts/MazeSec/MazeSec-Tentacle/',
       '/posts/MazeSec/MazeSec-Tentacle',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/Vulnyx/Vulnyx-Ready/': RouteRecordInfo<
+      '/posts/Vulnyx/Vulnyx-Ready/',
+      '/posts/Vulnyx/Vulnyx-Ready',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/Vulnyx/Vulnyx-Sandwich/': RouteRecordInfo<
+      '/posts/Vulnyx/Vulnyx-Sandwich/',
+      '/posts/Vulnyx/Vulnyx-Sandwich',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/Vulnyx/Vulnyx-Solar(ing)/': RouteRecordInfo<
+      '/posts/Vulnyx/Vulnyx-Solar(ing)/',
+      '/posts/Vulnyx/Vulnyx-Solar(ing)',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -233,6 +282,18 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'pages/posts/HackMyVM/HackMyVM-Tryharder/index.md': {
+      routes:
+        | '/posts/HackMyVM/HackMyVM-Tryharder/'
+      views:
+        | never
+    }
+    'pages/posts/HackMyVM/HackMyVM-Up/index.md': {
+      routes:
+        | '/posts/HackMyVM/HackMyVM-Up/'
+      views:
+        | never
+    }
     'pages/posts/MazeSec/MazeSec-Base/index.md': {
       routes:
         | '/posts/MazeSec/MazeSec-Base/'
@@ -248,6 +309,12 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/MazeSec/MazeSec-JDNI/index.md': {
       routes:
         | '/posts/MazeSec/MazeSec-JDNI/'
+      views:
+        | never
+    }
+    'pages/posts/MazeSec/MazeSec-JNDI(ing)/index.md': {
+      routes:
+        | '/posts/MazeSec/MazeSec-JNDI(ing)/'
       views:
         | never
     }
@@ -269,6 +336,12 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'pages/posts/MazeSec/MazeSec-OverFlow/index.md': {
+      routes:
+        | '/posts/MazeSec/MazeSec-OverFlow/'
+      views:
+        | never
+    }
     'pages/posts/MazeSec/MazeSec-SudoHome/index.md': {
       routes:
         | '/posts/MazeSec/MazeSec-SudoHome/'
@@ -278,6 +351,24 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/MazeSec/MazeSec-Tentacle/index.md': {
       routes:
         | '/posts/MazeSec/MazeSec-Tentacle/'
+      views:
+        | never
+    }
+    'pages/posts/Vulnyx/Vulnyx-Ready/index.md': {
+      routes:
+        | '/posts/Vulnyx/Vulnyx-Ready/'
+      views:
+        | never
+    }
+    'pages/posts/Vulnyx/Vulnyx-Sandwich/index.md': {
+      routes:
+        | '/posts/Vulnyx/Vulnyx-Sandwich/'
+      views:
+        | never
+    }
+    'pages/posts/Vulnyx/Vulnyx-Solar(ing)/index.md': {
+      routes:
+        | '/posts/Vulnyx/Vulnyx-Solar(ing)/'
       views:
         | never
     }

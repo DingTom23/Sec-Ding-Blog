@@ -17,7 +17,7 @@ PORT   STATE SERVICE
 MAC Address: 08:00:27:6F:26:40 (PCS Systemtechnik/Oracle VirtualBox virtual NIC)
 ```
 
-![](img/1.png)
+![](./img/1.png)
 
 ```bash
 $ gobuster dir -u http://192.168.31.173/ -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-lowercase-2.3-medium.txt --random-agent -b 403,404 -x php,txt,html,zip -n -q
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 我们把反弹shell直接改成 git 后缀  
 尝试上传  
 
-![](img/2.png)
+![](./img/2.png)
 
 ```bash
 $ curl http://192.168.31.173/uploads/n.gif                             
@@ -92,7 +92,7 @@ Serving HTTP on 0.0.0.0 port 80 (http://0.0.0.0:80/) ...
 192.168.31.173 - - [25/Mar/2025 08:31:25] "GET /b45cffe084dd3d20d928bee85e7b0f2 HTTP/1.1" 404 -
 ```
 
-![](img/3.png)
+![](./img/3.png)
 
 ```bash
 $ echo -n 'b45cffe084dd3d20d928bee85e7b0f2' | wc --chars 

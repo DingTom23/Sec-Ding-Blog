@@ -114,7 +114,7 @@ Scanning: http://192.168.31.22/
 
 看看这个里面有什么
 
-![](img/MazeSec-GameShell4-1.png)
+![](./img/MazeSec-GameShell4-1.png)
 
 ```bash
 $ http GET http://192.168.31.22/               
@@ -222,7 +222,7 @@ admin@GameShell4:~$ /opt/revive
 
 拿下来看一下
 
-![](img/MazeSec-GameShell4-2.png)
+![](./img/MazeSec-GameShell4-2.png)
 
 pty99_exists() 就是检查一下 pty99 在不在  
 把 updata_shell() 函数分析一下
@@ -345,7 +345,7 @@ sdk:x:1002:1002::/home/sdk:/bin/bash
 因为我们没有 sdk 用户的凭据，所以我们继续信息收集，还记得之前 feroxbuster 扫出来的一个路径还没用吗  
 然后凭据复用一下 admin : babylove3 成功登录
 
-![](img/MazeSec-GameShell4-3.png)
+![](./img/MazeSec-GameShell4-3.png)
 
 这看起来像个数独  
 看看源码  
@@ -438,7 +438,7 @@ Completed:
 3 8 6 4 7 5 1 9 2
 ```
 
-![](img/MazeSec-GameShell4-4.png)
+![](./img/MazeSec-GameShell4-4.png)
 SUDOKUISMAGIC
 
 之后发现 xcm 密码就是 sudokuismagic

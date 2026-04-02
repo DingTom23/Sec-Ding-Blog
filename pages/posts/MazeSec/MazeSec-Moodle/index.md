@@ -40,7 +40,7 @@ Server: Apache/2.4.62 (Debian)
 改一下 hosts 文件  
 访问一下 http://moodle.dsz
 
-![](img/1.png)
+![](./img/1.png)
 
 这内容像是 blog 之类的东西  
 有域名的机器我们就要进行一个 fuff ，扫描一下子域名
@@ -77,7 +77,7 @@ dev                     [Status: 200, Size: 2512, Words: 990, Lines: 96, Duratio
 有个 dev 的子域名，我们也添加一下 dev.moodle.dsz  
 然后访问一下
 
-![](img/2.png)
+![](./img/2.png)
 
 有个登录页面，我们尝试爆破一下目录，两个都爆破一下
 
