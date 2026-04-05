@@ -1,8 +1,10 @@
 ---
 date: 2026-02-21T12:30:00Z
 title : 'MazeSec-Moodle'
-tags: ["mazesec"]
-featured: false
+categories:
+  - Target Machine
+tags:
+  - mazesec
 ---
 
 ## 信息收集

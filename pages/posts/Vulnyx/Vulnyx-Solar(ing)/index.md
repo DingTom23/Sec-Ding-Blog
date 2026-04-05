@@ -1,8 +1,10 @@
 ---
 date: 2026-04-01T14:30:00Z
 title : 'Vulnyx-Solar'
-tags: ["vulnyx"]
-featured: false
+categories:
+	- Target Machine
+tags:
+	- vulnyx
 ---
 
 ```bash

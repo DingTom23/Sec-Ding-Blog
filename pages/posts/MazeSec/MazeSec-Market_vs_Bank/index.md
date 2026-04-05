@@ -1,7 +1,10 @@
 ---
 date: 2026-01-10T12:30:00Z
 title : 'MazeSec-Market_vs_Bank'
-tags: ["mazesec"]
+categories:
+   - Target Machine
+tags:
+   - mazesec
 featured: true
 ---
 

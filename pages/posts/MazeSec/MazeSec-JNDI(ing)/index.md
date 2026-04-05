@@ -1,8 +1,10 @@
 ---
 date: 2026-03-29T12:30:00Z
 title : 'MazeSec-JNDI'
-tags: ["mazesec"]
-featured: false
+categories:
+  - Target Machine
+tags:
+  - mazesec
 ---
 
 ## 信息收集

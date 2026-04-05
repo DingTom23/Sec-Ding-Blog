@@ -1,8 +1,10 @@
 ---
 date: 2024-10-15T14:30:00Z
 title : 'Vulnyx-Ready'
-tags: ["vulnyx"]
-featured: false
+categories:
+    - Target Machine
+tags:
+    - vulnyx
 ---
 
 ## 信息收集

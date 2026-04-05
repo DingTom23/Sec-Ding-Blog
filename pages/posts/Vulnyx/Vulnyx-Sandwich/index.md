@@ -1,8 +1,10 @@
 ---
 date: 2025-04-04T14:30:00Z
 title : 'Vulnyx-Sandwich'
-tags: ["vulnyx"]
-featured: false
+categories:
+    - Target Machine
+tags:
+    - vulnyx
 ---
 
 ```bash

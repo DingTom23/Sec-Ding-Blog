@@ -1,8 +1,10 @@
 ---
 date: 2026-01-10T06:47:00Z
 title: 'MazeSec-Base'
-tags: ["mazesec"]
-featured: false
+categories:
+    - Target Machine
+tags:
+    - mazesec
 ---
 
 ## 信息收集

@@ -1,8 +1,10 @@
 ---
 date: 2026-03-20T14:30:00Z
 title : 'MazeSec-GameShell4'
-tags: ["mazesec"]
-featured: false
+categories:
+    - Target Machine
+tags:
+    - mazesec
 ---
 
 ## 信息搜集和获得立足点

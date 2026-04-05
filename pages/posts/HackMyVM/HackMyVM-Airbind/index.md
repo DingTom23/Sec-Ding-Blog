@@ -1,8 +1,10 @@
 ---
 date: 2025-01-19T20:18:00Z
 title : 'HackMyVM-Airbind'
-tags: ["hackmyvm"]
-featured: false
+categories:
+    - Target Machine
+tags:
+    - hackmyvm
 ---
 
 ## 信息搜集和获得立足点

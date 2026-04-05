@@ -1,8 +1,10 @@
 ---
 date: 2025-03-24T20:18:00Z
 title : 'HackMyVM-Up'
-tags: ["hackmyvm"]
-featured: false
+categories:
+    - Target Machine
+tags:
+    - hackmyvm
 ---
 
 ## 信息收集

@@ -1,8 +1,10 @@
 ---
 date: 2025-04-09T20:18:00Z
 title : 'HackMyVM-TryHarder'
-tags: ["hackmyvm"]
-featured: false
+categories:
+	- Target Machine
+tags:
+	- hackmyvm
 ---
 
 ## 信息收集

@@ -1,8 +1,10 @@
 ---
 date: 2025-05-01T12:30:00Z
 title : 'MazeSec-Neuroblue'
-tags: ["mazesec"]
-featured: false
+categories:
+  - Target Machine
+tags:
+  - mazesec
 ---
 
 (这是朝花夕拾)

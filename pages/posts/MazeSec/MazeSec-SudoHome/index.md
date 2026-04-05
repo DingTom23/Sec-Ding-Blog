@@ -1,8 +1,10 @@
 ---
 date: 2025-01-10T12:30:00Z
 title : 'MazeSec-SudoHome'
-tags: ["mazesec"]
-featured: false
+categories:
+    - Target Machine
+tags:
+    - mazesec
 ---
 
 ## 信息收集
