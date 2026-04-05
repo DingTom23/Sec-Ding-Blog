@@ -97,6 +97,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/HackMyVM/HackMyVM-Suidy/': RouteRecordInfo<
+      '/posts/HackMyVM/HackMyVM-Suidy/',
+      '/posts/HackMyVM/HackMyVM-Suidy',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/HackMyVM/HackMyVM-Tryharder/': RouteRecordInfo<
       '/posts/HackMyVM/HackMyVM-Tryharder/',
       '/posts/HackMyVM/HackMyVM-Tryharder',
@@ -111,9 +118,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/MazeSec/MazeSec-BabyJoke/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-BabyJoke/',
+      '/posts/MazeSec/MazeSec-BabyJoke',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/MazeSec/MazeSec-Base/': RouteRecordInfo<
       '/posts/MazeSec/MazeSec-Base/',
       '/posts/MazeSec/MazeSec-Base',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/MazeSec/MazeSec-DingTom/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-DingTom/',
+      '/posts/MazeSec/MazeSec-DingTom',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -125,9 +146,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/posts/MazeSec/MazeSec-JDNI/': RouteRecordInfo<
-      '/posts/MazeSec/MazeSec-JDNI/',
-      '/posts/MazeSec/MazeSec-JDNI',
+    '/posts/MazeSec/MazeSec-gc-0lib/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-gc-0lib/',
+      '/posts/MazeSec/MazeSec-gc-0lib',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -160,9 +181,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/posts/MazeSec/MazeSec-OverFlow/': RouteRecordInfo<
-      '/posts/MazeSec/MazeSec-OverFlow/',
-      '/posts/MazeSec/MazeSec-OverFlow',
+    '/posts/MazeSec/MazeSec-Openflow(ing)/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-Openflow(ing)/',
+      '/posts/MazeSec/MazeSec-Openflow(ing)',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -177,6 +198,34 @@ declare module 'vue-router/auto-routes' {
     '/posts/MazeSec/MazeSec-Tentacle/': RouteRecordInfo<
       '/posts/MazeSec/MazeSec-Tentacle/',
       '/posts/MazeSec/MazeSec-Tentacle',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/MazeSec/MazeSec-Umz/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-Umz/',
+      '/posts/MazeSec/MazeSec-Umz',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/MazeSec/MazeSec-vm1/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-vm1/',
+      '/posts/MazeSec/MazeSec-vm1',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/MazeSec/MazeSec-Yibasuo/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-Yibasuo/',
+      '/posts/MazeSec/MazeSec-Yibasuo',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/ULab/ULab-渗透攻击红队靶场二(ing)/': RouteRecordInfo<
+      '/posts/ULab/ULab-渗透攻击红队靶场二(ing)/',
+      '/posts/ULab/ULab-%E6%B8%97%E9%80%8F%E6%94%BB%E5%87%BB%E7%BA%A2%E9%98%9F%E9%9D%B6%E5%9C%BA%E4%BA%8C(ing)',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -282,6 +331,12 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'pages/posts/HackMyVM/HackMyVM-Suidy/index.md': {
+      routes:
+        | '/posts/HackMyVM/HackMyVM-Suidy/'
+      views:
+        | never
+    }
     'pages/posts/HackMyVM/HackMyVM-Tryharder/index.md': {
       routes:
         | '/posts/HackMyVM/HackMyVM-Tryharder/'
@@ -294,9 +349,21 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
+    'pages/posts/MazeSec/MazeSec-BabyJoke/index.md': {
+      routes:
+        | '/posts/MazeSec/MazeSec-BabyJoke/'
+      views:
+        | never
+    }
     'pages/posts/MazeSec/MazeSec-Base/index.md': {
       routes:
         | '/posts/MazeSec/MazeSec-Base/'
+      views:
+        | never
+    }
+    'pages/posts/MazeSec/MazeSec-DingTom/index.md': {
+      routes:
+        | '/posts/MazeSec/MazeSec-DingTom/'
       views:
         | never
     }
@@ -306,9 +373,9 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/posts/MazeSec/MazeSec-JDNI/index.md': {
+    'pages/posts/MazeSec/MazeSec-gc-0lib/index.md': {
       routes:
-        | '/posts/MazeSec/MazeSec-JDNI/'
+        | '/posts/MazeSec/MazeSec-gc-0lib/'
       views:
         | never
     }
@@ -336,9 +403,9 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/posts/MazeSec/MazeSec-OverFlow/index.md': {
+    'pages/posts/MazeSec/MazeSec-Openflow(ing)/index.md': {
       routes:
-        | '/posts/MazeSec/MazeSec-OverFlow/'
+        | '/posts/MazeSec/MazeSec-Openflow(ing)/'
       views:
         | never
     }
@@ -351,6 +418,30 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/MazeSec/MazeSec-Tentacle/index.md': {
       routes:
         | '/posts/MazeSec/MazeSec-Tentacle/'
+      views:
+        | never
+    }
+    'pages/posts/MazeSec/MazeSec-Umz/index.md': {
+      routes:
+        | '/posts/MazeSec/MazeSec-Umz/'
+      views:
+        | never
+    }
+    'pages/posts/MazeSec/MazeSec-vm1/index.md': {
+      routes:
+        | '/posts/MazeSec/MazeSec-vm1/'
+      views:
+        | never
+    }
+    'pages/posts/MazeSec/MazeSec-Yibasuo/index.md': {
+      routes:
+        | '/posts/MazeSec/MazeSec-Yibasuo/'
+      views:
+        | never
+    }
+    'pages/posts/ULab/ULab-渗透攻击红队靶场二(ing)/index.md': {
+      routes:
+        | '/posts/ULab/ULab-渗透攻击红队靶场二(ing)/'
       views:
         | never
     }

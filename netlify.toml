@@ -1,3 +1,27 @@
+[[redirects]]
+from = "/posts/MazeSec/MazeSec-JDNI"
+to = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/MazeSec/MazeSec-JDNI/"
+to = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/MazeSec/MazeSec-JDNI/index"
+to = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/MazeSec/MazeSec-JDNI/index.html"
+to = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+status = 301
+force = true
+
 [build]
 publish = "dist"
 command = "pnpm run build"

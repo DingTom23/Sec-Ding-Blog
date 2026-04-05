@@ -1,3 +1,25 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/posts/MazeSec/MazeSec-JDNI",
+      "destination": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/MazeSec/MazeSec-JDNI/",
+      "destination": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/MazeSec/MazeSec-JDNI/index",
+      "destination": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/MazeSec/MazeSec-JDNI/index.html",
+      "destination": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "permanent": true
+    }
+  ]
 }
