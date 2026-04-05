@@ -2,9 +2,9 @@
 date: 2026-04-01T14:30:00Z
 title : 'Vulnyx-Solar'
 categories:
-	- Target Machine
+  - Target Machine
 tags:
-	- vulnyx
+  - vulnyx
 ---
 
 ```bash
