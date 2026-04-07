@@ -3,22 +3,62 @@
   "redirects": [
     {
       "source": "/posts/MazeSec/MazeSec-JDNI",
-      "destination": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "destination": "/posts/MazeSec/MazeSec-JNDI/",
       "permanent": true
     },
     {
       "source": "/posts/MazeSec/MazeSec-JDNI/",
-      "destination": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "destination": "/posts/MazeSec/MazeSec-JNDI/",
       "permanent": true
     },
     {
       "source": "/posts/MazeSec/MazeSec-JDNI/index",
-      "destination": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "destination": "/posts/MazeSec/MazeSec-JNDI/",
       "permanent": true
     },
     {
       "source": "/posts/MazeSec/MazeSec-JDNI/index.html",
-      "destination": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "destination": "/posts/MazeSec/MazeSec-JNDI/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/MazeSec/MazeSec-JNDI(ing)",
+      "destination": "/posts/MazeSec/MazeSec-JNDI/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/MazeSec/MazeSec-JNDI(ing)/",
+      "destination": "/posts/MazeSec/MazeSec-JNDI/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/MazeSec/MazeSec-Openflow(ing)",
+      "destination": "/posts/MazeSec/MazeSec-Openflow/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/MazeSec/MazeSec-Openflow(ing)/",
+      "destination": "/posts/MazeSec/MazeSec-Openflow/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/Vulnyx/Vulnyx-Solar(ing)",
+      "destination": "/posts/Vulnyx/Vulnyx-Solar/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/Vulnyx/Vulnyx-Solar(ing)/",
+      "destination": "/posts/Vulnyx/Vulnyx-Solar/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/ULab/ULab-渗透攻击红队靶场二(ing)",
+      "destination": "/posts/ULab/ULab-渗透攻击红队靶场二/",
+      "permanent": true
+    },
+    {
+      "source": "/posts/ULab/ULab-渗透攻击红队靶场二(ing)/",
+      "destination": "/posts/ULab/ULab-渗透攻击红队靶场二/",
       "permanent": true
     }
   ]

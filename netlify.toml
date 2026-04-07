@@ -1,24 +1,72 @@
 [[redirects]]
 from = "/posts/MazeSec/MazeSec-JDNI"
-to = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+to = "/posts/MazeSec/MazeSec-JNDI/"
 status = 301
 force = true
 
 [[redirects]]
 from = "/posts/MazeSec/MazeSec-JDNI/"
-to = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+to = "/posts/MazeSec/MazeSec-JNDI/"
 status = 301
 force = true
 
 [[redirects]]
 from = "/posts/MazeSec/MazeSec-JDNI/index"
-to = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+to = "/posts/MazeSec/MazeSec-JNDI/"
 status = 301
 force = true
 
 [[redirects]]
 from = "/posts/MazeSec/MazeSec-JDNI/index.html"
-to = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+to = "/posts/MazeSec/MazeSec-JNDI/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/MazeSec/MazeSec-JNDI(ing)"
+to = "/posts/MazeSec/MazeSec-JNDI/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/MazeSec/MazeSec-JNDI(ing)/"
+to = "/posts/MazeSec/MazeSec-JNDI/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/MazeSec/MazeSec-Openflow(ing)"
+to = "/posts/MazeSec/MazeSec-Openflow/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/MazeSec/MazeSec-Openflow(ing)/"
+to = "/posts/MazeSec/MazeSec-Openflow/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/Vulnyx/Vulnyx-Solar(ing)"
+to = "/posts/Vulnyx/Vulnyx-Solar/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/Vulnyx/Vulnyx-Solar(ing)/"
+to = "/posts/Vulnyx/Vulnyx-Solar/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/ULab/ULab-渗透攻击红队靶场二(ing)"
+to = "/posts/ULab/ULab-渗透攻击红队靶场二/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/posts/ULab/ULab-渗透攻击红队靶场二(ing)/"
+to = "/posts/ULab/ULab-渗透攻击红队靶场二/"
 status = 301
 force = true
 

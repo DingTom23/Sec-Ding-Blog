@@ -1,6 +1,6 @@
 ---
 date: 2026-03-26T12:30:00Z
-title : 'ULab-渗透攻击红队靶场二(ing)'
+title : 'ULab-渗透攻击红队靶场二'
 categories:
   - Target Machine
 tags:

@@ -153,9 +153,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/posts/MazeSec/MazeSec-JNDI(ing)/': RouteRecordInfo<
-      '/posts/MazeSec/MazeSec-JNDI(ing)/',
-      '/posts/MazeSec/MazeSec-JNDI(ing)',
+    '/posts/MazeSec/MazeSec-JNDI/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-JNDI/',
+      '/posts/MazeSec/MazeSec-JNDI',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -181,9 +181,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/posts/MazeSec/MazeSec-Openflow(ing)/': RouteRecordInfo<
-      '/posts/MazeSec/MazeSec-Openflow(ing)/',
-      '/posts/MazeSec/MazeSec-Openflow(ing)',
+    '/posts/MazeSec/MazeSec-Openflow/': RouteRecordInfo<
+      '/posts/MazeSec/MazeSec-Openflow/',
+      '/posts/MazeSec/MazeSec-Openflow',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -223,9 +223,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/posts/ULab/ULab-渗透攻击红队靶场二(ing)/': RouteRecordInfo<
-      '/posts/ULab/ULab-渗透攻击红队靶场二(ing)/',
-      '/posts/ULab/ULab-%E6%B8%97%E9%80%8F%E6%94%BB%E5%87%BB%E7%BA%A2%E9%98%9F%E9%9D%B6%E5%9C%BA%E4%BA%8C(ing)',
+    '/posts/ULab/ULab-渗透攻击红队靶场二/': RouteRecordInfo<
+      '/posts/ULab/ULab-渗透攻击红队靶场二/',
+      '/posts/ULab/ULab-%E6%B8%97%E9%80%8F%E6%94%BB%E5%87%BB%E7%BA%A2%E9%98%9F%E9%9D%B6%E5%9C%BA%E4%BA%8C',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -244,9 +244,9 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/posts/Vulnyx/Vulnyx-Solar(ing)/': RouteRecordInfo<
-      '/posts/Vulnyx/Vulnyx-Solar(ing)/',
-      '/posts/Vulnyx/Vulnyx-Solar(ing)',
+    '/posts/Vulnyx/Vulnyx-Solar/': RouteRecordInfo<
+      '/posts/Vulnyx/Vulnyx-Solar/',
+      '/posts/Vulnyx/Vulnyx-Solar',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -379,9 +379,9 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/posts/MazeSec/MazeSec-JNDI(ing)/index.md': {
+    'pages/posts/MazeSec/MazeSec-JNDI/index.md': {
       routes:
-        | '/posts/MazeSec/MazeSec-JNDI(ing)/'
+        | '/posts/MazeSec/MazeSec-JNDI/'
       views:
         | never
     }
@@ -403,9 +403,9 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/posts/MazeSec/MazeSec-Openflow(ing)/index.md': {
+    'pages/posts/MazeSec/MazeSec-Openflow/index.md': {
       routes:
-        | '/posts/MazeSec/MazeSec-Openflow(ing)/'
+        | '/posts/MazeSec/MazeSec-Openflow/'
       views:
         | never
     }
@@ -439,9 +439,9 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/posts/ULab/ULab-渗透攻击红队靶场二(ing)/index.md': {
+    'pages/posts/ULab/ULab-渗透攻击红队靶场二/index.md': {
       routes:
-        | '/posts/ULab/ULab-渗透攻击红队靶场二(ing)/'
+        | '/posts/ULab/ULab-渗透攻击红队靶场二/'
       views:
         | never
     }
@@ -457,9 +457,9 @@ declare module 'vue-router/auto-routes' {
       views:
         | never
     }
-    'pages/posts/Vulnyx/Vulnyx-Solar(ing)/index.md': {
+    'pages/posts/Vulnyx/Vulnyx-Solar/index.md': {
       routes:
-        | '/posts/Vulnyx/Vulnyx-Solar(ing)/'
+        | '/posts/Vulnyx/Vulnyx-Solar/'
       views:
         | never
     }
