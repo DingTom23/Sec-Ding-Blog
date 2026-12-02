@@ -223,6 +223,34 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/operating-systems/lesson-01/': RouteRecordInfo<
+      '/posts/operating-systems/lesson-01/',
+      '/posts/operating-systems/lesson-01',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/operating-systems/lesson-02/': RouteRecordInfo<
+      '/posts/operating-systems/lesson-02/',
+      '/posts/operating-systems/lesson-02',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/operating-systems/lesson-03/': RouteRecordInfo<
+      '/posts/operating-systems/lesson-03/',
+      '/posts/operating-systems/lesson-03',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/operating-systems/lesson-04/': RouteRecordInfo<
+      '/posts/operating-systems/lesson-04/',
+      '/posts/operating-systems/lesson-04',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/ULab/ULab-渗透攻击红队靶场二/': RouteRecordInfo<
       '/posts/ULab/ULab-渗透攻击红队靶场二/',
       '/posts/ULab/ULab-%E6%B8%97%E9%80%8F%E6%94%BB%E5%87%BB%E7%BA%A2%E9%98%9F%E9%9D%B6%E5%9C%BA%E4%BA%8C',
@@ -436,6 +464,30 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/MazeSec/MazeSec-Yibasuo/index.md': {
       routes:
         | '/posts/MazeSec/MazeSec-Yibasuo/'
+      views:
+        | never
+    }
+    'pages/posts/operating-systems/lesson-01/index.md': {
+      routes:
+        | '/posts/operating-systems/lesson-01/'
+      views:
+        | never
+    }
+    'pages/posts/operating-systems/lesson-02/index.md': {
+      routes:
+        | '/posts/operating-systems/lesson-02/'
+      views:
+        | never
+    }
+    'pages/posts/operating-systems/lesson-03/index.md': {
+      routes:
+        | '/posts/operating-systems/lesson-03/'
+      views:
+        | never
+    }
+    'pages/posts/operating-systems/lesson-04/index.md': {
+      routes:
+        | '/posts/operating-systems/lesson-04/'
       views:
         | never
     }
