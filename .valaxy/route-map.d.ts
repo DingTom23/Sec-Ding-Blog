@@ -90,6 +90,69 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/computer-organization/appendix-a/': RouteRecordInfo<
+      '/posts/computer-organization/appendix-a/',
+      '/posts/computer-organization/appendix-a',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/computer-organization/lesson-01/': RouteRecordInfo<
+      '/posts/computer-organization/lesson-01/',
+      '/posts/computer-organization/lesson-01',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/computer-organization/lesson-02/': RouteRecordInfo<
+      '/posts/computer-organization/lesson-02/',
+      '/posts/computer-organization/lesson-02',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/computer-organization/lesson-03/': RouteRecordInfo<
+      '/posts/computer-organization/lesson-03/',
+      '/posts/computer-organization/lesson-03',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/computer-organization/lesson-04/': RouteRecordInfo<
+      '/posts/computer-organization/lesson-04/',
+      '/posts/computer-organization/lesson-04',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/computer-organization/lesson-05/': RouteRecordInfo<
+      '/posts/computer-organization/lesson-05/',
+      '/posts/computer-organization/lesson-05',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/computer-organization/lesson-06/': RouteRecordInfo<
+      '/posts/computer-organization/lesson-06/',
+      '/posts/computer-organization/lesson-06',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/computer-organization/lesson-07/': RouteRecordInfo<
+      '/posts/computer-organization/lesson-07/',
+      '/posts/computer-organization/lesson-07',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/computer-organization/lesson-08/': RouteRecordInfo<
+      '/posts/computer-organization/lesson-08/',
+      '/posts/computer-organization/lesson-08',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/HackMyVM/HackMyVM-Airbind/': RouteRecordInfo<
       '/posts/HackMyVM/HackMyVM-Airbind/',
       '/posts/HackMyVM/HackMyVM-Airbind',
@@ -251,6 +314,426 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/posts/reverse/fallendoll/ascache/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/ascache/',
+      '/posts/reverse/fallendoll/ascache',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/auth-chain/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/auth-chain/',
+      '/posts/reverse/fallendoll/auth-chain',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/bots/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/bots/',
+      '/posts/reverse/fallendoll/bots',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/dead-runpe/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/dead-runpe/',
+      '/posts/reverse/fallendoll/dead-runpe',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/full-unlock/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/full-unlock/',
+      '/posts/reverse/fallendoll/full-unlock',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/gm-console/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/gm-console/',
+      '/posts/reverse/fallendoll/gm-console',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/hidden-outfits/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/hidden-outfits/',
+      '/posts/reverse/fallendoll/hidden-outfits',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/lan-room-server/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/lan-room-server/',
+      '/posts/reverse/fallendoll/lan-room-server',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/pak-extraction/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/pak-extraction/',
+      '/posts/reverse/fallendoll/pak-extraction',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/physics-stack/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/physics-stack/',
+      '/posts/reverse/fallendoll/physics-stack',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/rdata-patch/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/rdata-patch/',
+      '/posts/reverse/fallendoll/rdata-patch',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/self-hosted-server/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/self-hosted-server/',
+      '/posts/reverse/fallendoll/self-hosted-server',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/server-dll-audit/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/server-dll-audit/',
+      '/posts/reverse/fallendoll/server-dll-audit',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/three-audits/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/three-audits/',
+      '/posts/reverse/fallendoll/three-audits',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/ue-game-offline/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/ue-game-offline/',
+      '/posts/reverse/fallendoll/ue-game-offline',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/fallendoll/websocket-server/': RouteRecordInfo<
+      '/posts/reverse/fallendoll/websocket-server/',
+      '/posts/reverse/fallendoll/websocket-server',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/ace-detection/': RouteRecordInfo<
+      '/posts/reverse/genshin/ace-detection/',
+      '/posts/reverse/genshin/ace-detection',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/cn-vs-os/': RouteRecordInfo<
+      '/posts/reverse/genshin/cn-vs-os/',
+      '/posts/reverse/genshin/cn-vs-os',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/eighteen-pitfalls/': RouteRecordInfo<
+      '/posts/reverse/genshin/eighteen-pitfalls/',
+      '/posts/reverse/genshin/eighteen-pitfalls',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/esp-bridge/': RouteRecordInfo<
+      '/posts/reverse/genshin/esp-bridge/',
+      '/posts/reverse/genshin/esp-bridge',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/failure-log/': RouteRecordInfo<
+      '/posts/reverse/genshin/failure-log/',
+      '/posts/reverse/genshin/failure-log',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/field-offsets/': RouteRecordInfo<
+      '/posts/reverse/genshin/field-offsets/',
+      '/posts/reverse/genshin/field-offsets',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/masking-scheme/': RouteRecordInfo<
+      '/posts/reverse/genshin/masking-scheme/',
+      '/posts/reverse/genshin/masking-scheme',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/method-addresses/': RouteRecordInfo<
+      '/posts/reverse/genshin/method-addresses/',
+      '/posts/reverse/genshin/method-addresses',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/multi-agent/': RouteRecordInfo<
+      '/posts/reverse/genshin/multi-agent/',
+      '/posts/reverse/genshin/multi-agent',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/no-gameassembly/': RouteRecordInfo<
+      '/posts/reverse/genshin/no-gameassembly/',
+      '/posts/reverse/genshin/no-gameassembly',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/object-table/': RouteRecordInfo<
+      '/posts/reverse/genshin/object-table/',
+      '/posts/reverse/genshin/object-table',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/pe-sections/': RouteRecordInfo<
+      '/posts/reverse/genshin/pe-sections/',
+      '/posts/reverse/genshin/pe-sections',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/string-decryption/': RouteRecordInfo<
+      '/posts/reverse/genshin/string-decryption/',
+      '/posts/reverse/genshin/string-decryption',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/table-boundaries/': RouteRecordInfo<
+      '/posts/reverse/genshin/table-boundaries/',
+      '/posts/reverse/genshin/table-boundaries',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/toolchain/': RouteRecordInfo<
+      '/posts/reverse/genshin/toolchain/',
+      '/posts/reverse/genshin/toolchain',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/type-array-generics/': RouteRecordInfo<
+      '/posts/reverse/genshin/type-array-generics/',
+      '/posts/reverse/genshin/type-array-generics',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/verification/': RouteRecordInfo<
+      '/posts/reverse/genshin/verification/',
+      '/posts/reverse/genshin/verification',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/genshin/version-migration/': RouteRecordInfo<
+      '/posts/reverse/genshin/version-migration/',
+      '/posts/reverse/genshin/version-migration',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/black-screen/': RouteRecordInfo<
+      '/posts/reverse/zzz/black-screen/',
+      '/posts/reverse/zzz/black-screen',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/cairn/': RouteRecordInfo<
+      '/posts/reverse/zzz/cairn/',
+      '/posts/reverse/zzz/cairn',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/fake-header/': RouteRecordInfo<
+      '/posts/reverse/zzz/fake-header/',
+      '/posts/reverse/zzz/fake-header',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/fake-vm-layer/': RouteRecordInfo<
+      '/posts/reverse/zzz/fake-vm-layer/',
+      '/posts/reverse/zzz/fake-vm-layer',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/handshake/': RouteRecordInfo<
+      '/posts/reverse/zzz/handshake/',
+      '/posts/reverse/zzz/handshake',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/hotfix-drift/': RouteRecordInfo<
+      '/posts/reverse/zzz/hotfix-drift/',
+      '/posts/reverse/zzz/hotfix-drift',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/ifix-gate/': RouteRecordInfo<
+      '/posts/reverse/zzz/ifix-gate/',
+      '/posts/reverse/zzz/ifix-gate',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/ifix-interpreter/': RouteRecordInfo<
+      '/posts/reverse/zzz/ifix-interpreter/',
+      '/posts/reverse/zzz/ifix-interpreter',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/masking-playbook/': RouteRecordInfo<
+      '/posts/reverse/zzz/masking-playbook/',
+      '/posts/reverse/zzz/masking-playbook',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/menu-black-screen/': RouteRecordInfo<
+      '/posts/reverse/zzz/menu-black-screen/',
+      '/posts/reverse/zzz/menu-black-screen',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/mhy1/': RouteRecordInfo<
+      '/posts/reverse/zzz/mhy1/',
+      '/posts/reverse/zzz/mhy1',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/mhypbase-bsod/': RouteRecordInfo<
+      '/posts/reverse/zzz/mhypbase-bsod/',
+      '/posts/reverse/zzz/mhypbase-bsod',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/notes-migration/': RouteRecordInfo<
+      '/posts/reverse/zzz/notes-migration/',
+      '/posts/reverse/zzz/notes-migration',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/os-adaptation/': RouteRecordInfo<
+      '/posts/reverse/zzz/os-adaptation/',
+      '/posts/reverse/zzz/os-adaptation',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/osint/': RouteRecordInfo<
+      '/posts/reverse/zzz/osint/',
+      '/posts/reverse/zzz/osint',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/param-types/': RouteRecordInfo<
+      '/posts/reverse/zzz/param-types/',
+      '/posts/reverse/zzz/param-types',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/patch-hunt/': RouteRecordInfo<
+      '/posts/reverse/zzz/patch-hunt/',
+      '/posts/reverse/zzz/patch-hunt',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/private-server/': RouteRecordInfo<
+      '/posts/reverse/zzz/private-server/',
+      '/posts/reverse/zzz/private-server',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/prologue-drift/': RouteRecordInfo<
+      '/posts/reverse/zzz/prologue-drift/',
+      '/posts/reverse/zzz/prologue-drift',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/quest-gating/': RouteRecordInfo<
+      '/posts/reverse/zzz/quest-gating/',
+      '/posts/reverse/zzz/quest-gating',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/table-chain/': RouteRecordInfo<
+      '/posts/reverse/zzz/table-chain/',
+      '/posts/reverse/zzz/table-chain',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/todo-exam-break/': RouteRecordInfo<
+      '/posts/reverse/zzz/todo-exam-break/',
+      '/posts/reverse/zzz/todo-exam-break',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/toolchain/': RouteRecordInfo<
+      '/posts/reverse/zzz/toolchain/',
+      '/posts/reverse/zzz/toolchain',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/version-upgrade/': RouteRecordInfo<
+      '/posts/reverse/zzz/version-upgrade/',
+      '/posts/reverse/zzz/version-upgrade',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/wire-crypto/': RouteRecordInfo<
+      '/posts/reverse/zzz/wire-crypto/',
+      '/posts/reverse/zzz/wire-crypto',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/posts/reverse/zzz/zig-to-python-server/': RouteRecordInfo<
+      '/posts/reverse/zzz/zig-to-python-server/',
+      '/posts/reverse/zzz/zig-to-python-server',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/posts/ULab/ULab-渗透攻击红队靶场二/': RouteRecordInfo<
       '/posts/ULab/ULab-渗透攻击红队靶场二/',
       '/posts/ULab/ULab-%E6%B8%97%E9%80%8F%E6%94%BB%E5%87%BB%E7%BA%A2%E9%98%9F%E9%9D%B6%E5%9C%BA%E4%BA%8C',
@@ -350,6 +833,60 @@ declare module 'vue-router/auto-routes' {
     'node_modules/.pnpm/valaxy-theme-yun@0.28.0-beta.7_vue@3.5.22_typescript@5.9.3_/node_modules/valaxy-theme-yun/pages/posts/index.vue': {
       routes:
         | '/posts/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/appendix-a/index.md': {
+      routes:
+        | '/posts/computer-organization/appendix-a/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/lesson-01/index.md': {
+      routes:
+        | '/posts/computer-organization/lesson-01/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/lesson-02/index.md': {
+      routes:
+        | '/posts/computer-organization/lesson-02/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/lesson-03/index.md': {
+      routes:
+        | '/posts/computer-organization/lesson-03/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/lesson-04/index.md': {
+      routes:
+        | '/posts/computer-organization/lesson-04/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/lesson-05/index.md': {
+      routes:
+        | '/posts/computer-organization/lesson-05/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/lesson-06/index.md': {
+      routes:
+        | '/posts/computer-organization/lesson-06/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/lesson-07/index.md': {
+      routes:
+        | '/posts/computer-organization/lesson-07/'
+      views:
+        | never
+    }
+    'pages/posts/computer-organization/lesson-08/index.md': {
+      routes:
+        | '/posts/computer-organization/lesson-08/'
       views:
         | never
     }
@@ -488,6 +1025,366 @@ declare module 'vue-router/auto-routes' {
     'pages/posts/operating-systems/lesson-04/index.md': {
       routes:
         | '/posts/operating-systems/lesson-04/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/ascache/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/ascache/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/auth-chain/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/auth-chain/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/bots/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/bots/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/dead-runpe/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/dead-runpe/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/full-unlock/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/full-unlock/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/gm-console/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/gm-console/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/hidden-outfits/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/hidden-outfits/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/lan-room-server/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/lan-room-server/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/pak-extraction/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/pak-extraction/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/physics-stack/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/physics-stack/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/rdata-patch/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/rdata-patch/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/self-hosted-server/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/self-hosted-server/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/server-dll-audit/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/server-dll-audit/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/three-audits/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/three-audits/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/ue-game-offline/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/ue-game-offline/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/fallendoll/websocket-server/index.md': {
+      routes:
+        | '/posts/reverse/fallendoll/websocket-server/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/ace-detection/index.md': {
+      routes:
+        | '/posts/reverse/genshin/ace-detection/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/cn-vs-os/index.md': {
+      routes:
+        | '/posts/reverse/genshin/cn-vs-os/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/eighteen-pitfalls/index.md': {
+      routes:
+        | '/posts/reverse/genshin/eighteen-pitfalls/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/esp-bridge/index.md': {
+      routes:
+        | '/posts/reverse/genshin/esp-bridge/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/failure-log/index.md': {
+      routes:
+        | '/posts/reverse/genshin/failure-log/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/field-offsets/index.md': {
+      routes:
+        | '/posts/reverse/genshin/field-offsets/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/masking-scheme/index.md': {
+      routes:
+        | '/posts/reverse/genshin/masking-scheme/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/method-addresses/index.md': {
+      routes:
+        | '/posts/reverse/genshin/method-addresses/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/multi-agent/index.md': {
+      routes:
+        | '/posts/reverse/genshin/multi-agent/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/no-gameassembly/index.md': {
+      routes:
+        | '/posts/reverse/genshin/no-gameassembly/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/object-table/index.md': {
+      routes:
+        | '/posts/reverse/genshin/object-table/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/pe-sections/index.md': {
+      routes:
+        | '/posts/reverse/genshin/pe-sections/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/string-decryption/index.md': {
+      routes:
+        | '/posts/reverse/genshin/string-decryption/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/table-boundaries/index.md': {
+      routes:
+        | '/posts/reverse/genshin/table-boundaries/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/toolchain/index.md': {
+      routes:
+        | '/posts/reverse/genshin/toolchain/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/type-array-generics/index.md': {
+      routes:
+        | '/posts/reverse/genshin/type-array-generics/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/verification/index.md': {
+      routes:
+        | '/posts/reverse/genshin/verification/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/genshin/version-migration/index.md': {
+      routes:
+        | '/posts/reverse/genshin/version-migration/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/black-screen/index.md': {
+      routes:
+        | '/posts/reverse/zzz/black-screen/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/cairn/index.md': {
+      routes:
+        | '/posts/reverse/zzz/cairn/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/fake-header/index.md': {
+      routes:
+        | '/posts/reverse/zzz/fake-header/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/fake-vm-layer/index.md': {
+      routes:
+        | '/posts/reverse/zzz/fake-vm-layer/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/handshake/index.md': {
+      routes:
+        | '/posts/reverse/zzz/handshake/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/hotfix-drift/index.md': {
+      routes:
+        | '/posts/reverse/zzz/hotfix-drift/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/ifix-gate/index.md': {
+      routes:
+        | '/posts/reverse/zzz/ifix-gate/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/ifix-interpreter/index.md': {
+      routes:
+        | '/posts/reverse/zzz/ifix-interpreter/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/masking-playbook/index.md': {
+      routes:
+        | '/posts/reverse/zzz/masking-playbook/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/menu-black-screen/index.md': {
+      routes:
+        | '/posts/reverse/zzz/menu-black-screen/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/mhy1/index.md': {
+      routes:
+        | '/posts/reverse/zzz/mhy1/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/mhypbase-bsod/index.md': {
+      routes:
+        | '/posts/reverse/zzz/mhypbase-bsod/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/notes-migration/index.md': {
+      routes:
+        | '/posts/reverse/zzz/notes-migration/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/os-adaptation/index.md': {
+      routes:
+        | '/posts/reverse/zzz/os-adaptation/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/osint/index.md': {
+      routes:
+        | '/posts/reverse/zzz/osint/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/param-types/index.md': {
+      routes:
+        | '/posts/reverse/zzz/param-types/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/patch-hunt/index.md': {
+      routes:
+        | '/posts/reverse/zzz/patch-hunt/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/private-server/index.md': {
+      routes:
+        | '/posts/reverse/zzz/private-server/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/prologue-drift/index.md': {
+      routes:
+        | '/posts/reverse/zzz/prologue-drift/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/quest-gating/index.md': {
+      routes:
+        | '/posts/reverse/zzz/quest-gating/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/table-chain/index.md': {
+      routes:
+        | '/posts/reverse/zzz/table-chain/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/todo-exam-break/index.md': {
+      routes:
+        | '/posts/reverse/zzz/todo-exam-break/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/toolchain/index.md': {
+      routes:
+        | '/posts/reverse/zzz/toolchain/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/version-upgrade/index.md': {
+      routes:
+        | '/posts/reverse/zzz/version-upgrade/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/wire-crypto/index.md': {
+      routes:
+        | '/posts/reverse/zzz/wire-crypto/'
+      views:
+        | never
+    }
+    'pages/posts/reverse/zzz/zig-to-python-server/index.md': {
+      routes:
+        | '/posts/reverse/zzz/zig-to-python-server/'
       views:
         | never
     }

@@ -1,1 +1,465 @@
-// you can custom css here
+// Valaxy 只自动加载本文件，色板与字体变量需手动引入
+@use "./folio-vars";
+
+/**
+ * 星图 · Celestial Folio
+ * 昼为羊皮纸上的古星图，夜为无边星野。
+ * 版式取古典书籍：衬线、细分隔线、宽行距、朱色印记。
+ */
+
+/* ── 底：纸与夜空 ───────────────────────── */
+
+html {
+  background-color: var(--va-c-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--va-c-bg);
+  color: var(--va-c-text-1);
+  font-family: var(--va-font-serif);
+  font-size: 16px;
+  letter-spacing: var(--folio-letter);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  /* 昼：星图刻线 + 纸纹 */
+  background-image:
+    radial-gradient(120% 75% at 50% -15%, rgb(255 250 235 / 0.85), transparent 62%),
+    radial-gradient(100% 100% at 50% 115%, rgb(150 120 80 / 0.10), transparent 58%),
+    url("/starchart.svg"),
+    url("/paper-grain.svg");
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  background-size: auto, auto, 780px 780px, 220px 220px;
+  background-attachment: fixed;
+}
+
+html.dark body {
+  background-image:
+    radial-gradient(130% 80% at 50% -18%, rgb(210 145 95 / 0.10), transparent 58%),
+    radial-gradient(120% 100% at 50% 118%, rgb(52 74 112 / 0.20), transparent 62%),
+    url("/stars-far.svg"),
+    url("/stars-near.svg");
+  background-size: auto, auto, 420px 420px, 900px 900px;
+}
+
+/* 主题自带的背景层让位给上面的星野 */
+.yun-bg {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+::selection {
+  background: rgb(var(--va-c-primary-rgb) / 0.22);
+  color: var(--va-c-text-dark);
+}
+
+/* ── 字 ──────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6,
+h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+  font-family: var(--va-font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  color: var(--va-c-text-dark);
+}
+
+a {
+  color: var(--va-c-link);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 0.06em;
+  transition: color var(--va-transition-duration) ease;
+}
+
+a:hover {
+  color: var(--va-c-primary);
+}
+
+/* 小号标签：导航、元信息、页脚 —— 出处感的字距 */
+.site-nav,
+.yun-footer,
+.post-meta,
+.yun-post-meta {
+  font-family: var(--va-font-sans);
+}
+
+/* ── 顶栏 ────────────────────────────────── */
+
+.site-nav {
+  background: var(--va-c-bg-opacity) !important;
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--folio-rule);
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.site-nav a {
+  color: var(--va-c-text-2);
+}
+
+.site-nav a:hover {
+  color: var(--va-c-primary);
+}
+
+/* ── 首页题辞 ────────────────────────────── */
+
+#yun-banner .banner-title,
+#yun-banner h1 {
+  font-family: var(--va-font-serif);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 30px rgb(var(--va-c-primary-rgb) / 0.18);
+}
+
+#yun-banner .banner-line {
+  background: linear-gradient(to bottom, transparent, var(--va-c-primary), transparent);
+  opacity: 0.55;
+}
+
+/* 夜穹里，题辞上方的一枚星 */
+html.dark #yun-banner .banner-title::before {
+  content: "✦";
+  display: block;
+  margin-bottom: 0.35em;
+  font-size: 0.5em;
+  letter-spacing: 0;
+  color: var(--va-c-primary);
+  opacity: 0.8;
+}
+
+/* 去掉主题的坐标方格，让星野/星图自己说话 */
+.grid-bg {
+  background: none !important;
+}
+
+#yun-banner {
+  --banner-line-color: rgb(var(--va-c-primary-rgb) / 0.35);
+  border-bottom-color: var(--banner-line-color) !important;
+}
+
+/* 题辞上下的线：中间浓、两端淡，像墨线收笔 */
+.site-info .line,
+.yun-author-intro .line,
+.line.enter {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--va-c-primary-rgb) / 0.75) 30%,
+    rgb(var(--va-c-primary-rgb) / 0.75) 70%,
+    transparent
+  ) !important;
+}
+
+.site-info .site-author-avatar img,
+.site-author-avatar img {
+  box-shadow: 0 0 0 1px rgb(var(--va-c-primary-rgb) / 0.45),
+    0 0 0 6px rgb(var(--va-c-primary-rgb) / 0.08);
+}
+
+.site-info .site-description,
+.site-info .site-subtitle {
+  color: var(--va-c-text-2);
+  letter-spacing: 0.08em;
+}
+
+/* ── 卡片：纸张而非玻璃 ──────────────────── */
+
+.yun-card.yun-card {
+  background: var(--folio-surface);
+  border: 1px solid var(--folio-rule);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgb(var(--va-c-primary-rgb) / 0.04), var(--folio-shadow);
+  backdrop-filter: blur(8px) saturate(120%);
+  transition: border-color var(--va-transition-duration) ease,
+    box-shadow var(--va-transition-duration) ease,
+    transform var(--va-transition-duration) ease;
+}
+
+.yun-card.yun-card:hover {
+  border-color: rgb(var(--va-c-primary-rgb) / 0.32);
+}
+
+.post-card-wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgb(var(--va-c-primary-rgb) / 0.06), var(--folio-shadow);
+}
+
+/* 标题不做渐变，回到墨色；悬停见朱 */
+.post-title-link.post-title-link,
+.post-title-link.post-title-link .post-card-title {
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--va-c-text-dark);
+  text-decoration: none;
+}
+
+.post-card-title.post-card-title {
+  font-family: var(--va-font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.post-title-link:hover,
+.post-title-link:hover .post-card-title {
+  color: var(--va-c-primary);
+}
+
+.post-card-excerpt-content {
+  font-family: var(--va-font-serif);
+  color: var(--va-c-text-2);
+  line-height: 1.95;
+}
+
+.yun-card-actions {
+  border-top: 1px solid var(--folio-rule);
+  font-family: var(--va-font-sans);
+  letter-spacing: 0.04em;
+}
+
+/* ── 正文 ────────────────────────────────── */
+
+.markdown-body {
+  font-family: var(--va-font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.98;
+  letter-spacing: 0.015em;
+  color: var(--va-c-text-1);
+  word-break: break-word;
+}
+
+.markdown-body p {
+  margin: 1.1em 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  position: relative;
+  margin-top: 2.4em;
+  margin-bottom: 0.85em;
+  color: var(--va-c-text-dark);
+}
+
+.markdown-body h2 {
+  padding-bottom: 0.45em;
+  border-bottom: 1px solid var(--folio-rule);
+  font-size: 1.5em;
+}
+
+.markdown-body h2::before,
+.markdown-body h3::before {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1px;
+  margin: 0 0.55em 0.28em 0;
+  vertical-align: middle;
+  background: var(--va-c-primary);
+  opacity: 0.7;
+}
+
+.markdown-body h3 {
+  font-size: 1.22em;
+}
+
+.markdown-body h4 {
+  font-size: 1.05em;
+  letter-spacing: 0.04em;
+}
+
+.markdown-body a {
+  color: var(--va-c-link);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--va-c-primary-rgb) / 0.45);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.24em;
+}
+
+.markdown-body a:hover {
+  text-decoration-color: var(--va-c-primary);
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: var(--va-c-text-dark);
+}
+
+.markdown-body blockquote {
+  margin: 1.8em 0;
+  padding: 0.1em 0 0.1em 1.3em;
+  border-left: 2px solid rgb(var(--va-c-primary-rgb) / 0.55);
+  background: none;
+  color: var(--va-c-text-2);
+  font-style: normal;
+}
+
+.markdown-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* 分隔线化作一枚星 */
+.markdown-body hr {
+  height: auto;
+  margin: 3.2em 0;
+  border: 0;
+  text-align: center;
+  background: none;
+  overflow: visible;
+}
+
+.markdown-body hr::after {
+  content: "✦";
+  display: inline-block;
+  font-size: 0.85em;
+  color: var(--va-c-primary);
+  opacity: 0.55;
+}
+
+.markdown-body img {
+  border: 1px solid var(--folio-rule);
+  border-radius: 1px;
+  box-shadow: 0 18px 40px -30px rgb(0 0 0 / 0.55);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 1.4em;
+}
+
+.markdown-body li {
+  margin: 0.35em 0;
+}
+
+.markdown-body li::marker {
+  color: var(--va-c-primary);
+}
+
+.markdown-body table {
+  font-family: var(--va-font-sans);
+  font-size: 0.92em;
+  border-collapse: collapse;
+}
+
+.markdown-body table th {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgb(var(--va-c-primary-rgb) / 0.4);
+  background: none;
+}
+
+.markdown-body table td,
+.markdown-body table th {
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+/* ── 代码 ────────────────────────────────── */
+
+.markdown-body code,
+.markdown-body kbd {
+  font-family: var(--va-font-mono);
+  font-size: 0.86em;
+  letter-spacing: 0;
+}
+
+.markdown-body :not(pre) > code {
+  padding: 0.14em 0.4em;
+  border: 1px solid var(--folio-rule);
+  border-radius: 2px;
+  background: rgb(var(--va-c-primary-rgb) / 0.07);
+  color: var(--va-c-text-dark);
+}
+
+.markdown-body div[class*="language-"],
+.markdown-body pre {
+  border: 1px solid var(--folio-rule);
+  border-radius: 2px;
+  background: #efe7d6;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+
+html.dark .markdown-body div[class*="language-"],
+html.dark .markdown-body pre {
+  background: #07090d;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+}
+
+.markdown-body pre code {
+  font-size: 0.855em;
+  line-height: 1.75;
+}
+
+/* ── 页脚 ────────────────────────────────── */
+
+.yun-footer {
+  color: var(--va-c-text-3) !important;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+  border-top: 1px solid var(--folio-rule);
+}
+
+.yun-footer-gradient {
+  display: none;
+}
+
+/* ── 目录与侧栏 ──────────────────────────── */
+
+.yun-aside,
+.yun-sidebar-card,
+.yun-outline {
+  font-family: var(--va-font-sans);
+}
+
+/* ── 滚动条 ──────────────────────────────── */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--va-c-primary-rgb) / 0.35) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background: rgb(var(--va-c-primary-rgb) / 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--va-c-primary-rgb) / 0.5);
+}
+
+/* ── 动效偏好 ────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .post-card-wrapper:hover {
+    transform: none;
+  }
+}
+
+/* ── 窄屏：星野更密，正文略收 ────────────── */
+
+@media (max-width: 768px) {
+  body {
+    background-size: auto, auto, 560px 560px, 220px 220px;
+  }
+
+  html.dark body {
+    background-size: auto, auto, 320px 320px, 640px 640px;
+  }
+
+  .markdown-body {
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+}
