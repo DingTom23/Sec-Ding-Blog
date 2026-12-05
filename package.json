@@ -9,13 +9,16 @@
     "build:ssg": "valaxy build --ssg",
     "dev": "valaxy",
     "rss": "valaxy rss",
-    "serve": "vite preview"
+    "serve": "vite preview",
+    "sync:notes": "node scripts/sync-notes.mjs"
   },
   "dependencies": {
     "valaxy": "0.28.0-beta.7",
     "valaxy-theme-yun": "0.28.0-beta.7"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "markdown-it": "14.1.1",
+    "typescript": "^5.9.3",
+    "yaml": "2.8.3"
   }
 }

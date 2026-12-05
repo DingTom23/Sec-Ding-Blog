@@ -1,0 +1,8 @@
+# 只有这些课程目录从已提交原稿自动发现文章。
+courses:
+  计算机操作系统: operating-systems
+  计算机组成原理: computer-organization
+
+# 第四课的博客版使用静态 SVG。更新时走 发布稿/operating-systems/lesson-04/index.md。
+reviewOnly:
+  - operating-systems/lesson-04

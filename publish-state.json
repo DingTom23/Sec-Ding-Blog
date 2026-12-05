@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "posts": {
+    "operating-systems/lesson-01": {
+      "input": "af52910148c899b57b4c3905f28e11c50dd8c87c21cd85fd1a8e47623e17bbf2",
+      "output": "03bfec21ed985074d3c20ae297d83e631fefde32e1a50ec0c940c928e7c54619"
+    },
+    "operating-systems/lesson-02": {
+      "input": "789228a757aeec6bca3d6498bcc25806172bf4bbeeea4fba1bff38758b654b85",
+      "output": "52b57ac031d4652b9073b123af42edc074f36a9c54dcbcd52e248126bbb9b840"
+    },
+    "operating-systems/lesson-03": {
+      "input": "64f265fac8b860f7d4799dcc990bbb08bee800ef4c8d49c232b08de270ce1001",
+      "output": "1908f0ff3090b1d7962f7200366bff5e2f7c71ab48ae005bdab62e939bf0ba60"
+    },
+    "operating-systems/lesson-04": {
+      "input": null,
+      "output": "29340bda9d502c754b14c00321fdb7613305194ae0e1efec4421f8381dc85b19"
+    }
+  }
+}
