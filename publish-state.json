@@ -16,6 +16,282 @@
     "operating-systems/lesson-04": {
       "input": null,
       "output": "29340bda9d502c754b14c00321fdb7613305194ae0e1efec4421f8381dc85b19"
+    },
+    "computer-organization/appendix-a": {
+      "input": "ae7fc760614d804aa59bda2b4fee21b5a14f57de4218a9c98d35486d154ddf73",
+      "output": "ae7fc760614d804aa59bda2b4fee21b5a14f57de4218a9c98d35486d154ddf73"
+    },
+    "computer-organization/lesson-01": {
+      "input": "2fff59aa0c22a9f174afb0502619a1a3f4c65a26f770c6ba9cdf386ced533b22",
+      "output": "2fff59aa0c22a9f174afb0502619a1a3f4c65a26f770c6ba9cdf386ced533b22"
+    },
+    "computer-organization/lesson-02": {
+      "input": "6e6864d899b5606b41c9f2ee6ab6d70087471797e0349f549121f6a033c8669a",
+      "output": "6e6864d899b5606b41c9f2ee6ab6d70087471797e0349f549121f6a033c8669a"
+    },
+    "computer-organization/lesson-03": {
+      "input": "0823d6d9c7082d92e2795c342692f16a01c5f9e26fe21d25a486d3966432ac27",
+      "output": "0823d6d9c7082d92e2795c342692f16a01c5f9e26fe21d25a486d3966432ac27"
+    },
+    "computer-organization/lesson-04": {
+      "input": "3fbe012f4e9235d3a9c26817849533ad75799f95b811d392cc0248f6bbf44137",
+      "output": "3fbe012f4e9235d3a9c26817849533ad75799f95b811d392cc0248f6bbf44137"
+    },
+    "computer-organization/lesson-05": {
+      "input": "81dc9ba727fb85cd3356d9d1b2a8d8f5c99f847ea1acce2eb21fbf034c4cacd0",
+      "output": "81dc9ba727fb85cd3356d9d1b2a8d8f5c99f847ea1acce2eb21fbf034c4cacd0"
+    },
+    "computer-organization/lesson-06": {
+      "input": "26fe435d97c0729a2cf67d6c09ec206f7c99e16132ced5fdd9ee054fe1721ec2",
+      "output": "26fe435d97c0729a2cf67d6c09ec206f7c99e16132ced5fdd9ee054fe1721ec2"
+    },
+    "computer-organization/lesson-07": {
+      "input": "dd2fabe1208c766ce772211bee47e5e70869d3b6d5da1fd77823c6a9db9a512c",
+      "output": "dd2fabe1208c766ce772211bee47e5e70869d3b6d5da1fd77823c6a9db9a512c"
+    },
+    "computer-organization/lesson-08": {
+      "input": "f12a0eb980a424e67faa6bfc25bce9137171e2ed80c26f397ec2cf4fe672c2b5",
+      "output": "f12a0eb980a424e67faa6bfc25bce9137171e2ed80c26f397ec2cf4fe672c2b5"
+    },
+    "reverse/fallendoll/ascache": {
+      "input": "873e4805cca2eb25cf178c754c6112f2f9be10b27edd8796dd07dc359ad551e2",
+      "output": "873e4805cca2eb25cf178c754c6112f2f9be10b27edd8796dd07dc359ad551e2"
+    },
+    "reverse/fallendoll/auth-chain": {
+      "input": "e95565264ae8ac56edbc0142784399af9fffc17ebef9cbc9713d843b85721d9c",
+      "output": "e95565264ae8ac56edbc0142784399af9fffc17ebef9cbc9713d843b85721d9c"
+    },
+    "reverse/fallendoll/bots": {
+      "input": "fb98b3e5ce09376c4115eec38ef7a36c0f1701e85ea8c19f0e9387f44257b9b0",
+      "output": "fb98b3e5ce09376c4115eec38ef7a36c0f1701e85ea8c19f0e9387f44257b9b0"
+    },
+    "reverse/fallendoll/dead-runpe": {
+      "input": "70aa93b14db29f07459574bbc6b50758eef023e1896fdbaf38c015a5002771e8",
+      "output": "70aa93b14db29f07459574bbc6b50758eef023e1896fdbaf38c015a5002771e8"
+    },
+    "reverse/fallendoll/full-unlock": {
+      "input": "29d9e135628ef2725b6ee23662949d530495631eb69ba27b6d39ca9aa1e40389",
+      "output": "29d9e135628ef2725b6ee23662949d530495631eb69ba27b6d39ca9aa1e40389"
+    },
+    "reverse/fallendoll/gm-console": {
+      "input": "9252d54734456043de82a38865b603d85a8275319becc0f1501cd89f104931db",
+      "output": "9252d54734456043de82a38865b603d85a8275319becc0f1501cd89f104931db"
+    },
+    "reverse/fallendoll/hidden-outfits": {
+      "input": "68bd529f4b5c677412bcfddb2d8067500e34b94b776e3e35dd793a3709d5c482",
+      "output": "68bd529f4b5c677412bcfddb2d8067500e34b94b776e3e35dd793a3709d5c482"
+    },
+    "reverse/fallendoll/lan-room-server": {
+      "input": "b1b873b2021e6a7dd72fa171b71ff0c90382d666970aa1a1cdb9c048dff96cb1",
+      "output": "b1b873b2021e6a7dd72fa171b71ff0c90382d666970aa1a1cdb9c048dff96cb1"
+    },
+    "reverse/fallendoll/pak-extraction": {
+      "input": "ce5b283e9c2cb442ddf4382f4721571898d2ca2eb65a23169f3a35ebc273b201",
+      "output": "ce5b283e9c2cb442ddf4382f4721571898d2ca2eb65a23169f3a35ebc273b201"
+    },
+    "reverse/fallendoll/physics-stack": {
+      "input": "42eb402eb3b57767dd581620cade130ffa487bc7c81eff155965c9e1bee9d1d2",
+      "output": "42eb402eb3b57767dd581620cade130ffa487bc7c81eff155965c9e1bee9d1d2"
+    },
+    "reverse/fallendoll/rdata-patch": {
+      "input": "a2e8046a3466af99660f0e6537d78ab2e2b538282a22ec36620c55cbdeb781e3",
+      "output": "a2e8046a3466af99660f0e6537d78ab2e2b538282a22ec36620c55cbdeb781e3"
+    },
+    "reverse/fallendoll/self-hosted-server": {
+      "input": "32b90bc4fe8b8c324b7c3a557768152833475fdc5b7eb297d9dfaef029feb025",
+      "output": "32b90bc4fe8b8c324b7c3a557768152833475fdc5b7eb297d9dfaef029feb025"
+    },
+    "reverse/fallendoll/server-dll-audit": {
+      "input": "509120ea187e38ed19e3a07fd13f7f0775724560bfae3d9d4a03d0b6aee229d0",
+      "output": "509120ea187e38ed19e3a07fd13f7f0775724560bfae3d9d4a03d0b6aee229d0"
+    },
+    "reverse/fallendoll/three-audits": {
+      "input": "6c7b64d34eb892194383a2c0184401b507b6740ca7f61a97017033d69d899ec0",
+      "output": "6c7b64d34eb892194383a2c0184401b507b6740ca7f61a97017033d69d899ec0"
+    },
+    "reverse/fallendoll/ue-game-offline": {
+      "input": "077dd2d2775a68fbc3eb68b09b3641a4e02d805e784b8ef4704432509e4830d3",
+      "output": "077dd2d2775a68fbc3eb68b09b3641a4e02d805e784b8ef4704432509e4830d3"
+    },
+    "reverse/fallendoll/websocket-server": {
+      "input": "ad8b9e24f65d0edd8a6aef3727d50f0a43dbb10c32baa827d655065bf6a33f7f",
+      "output": "ad8b9e24f65d0edd8a6aef3727d50f0a43dbb10c32baa827d655065bf6a33f7f"
+    },
+    "reverse/genshin/ace-detection": {
+      "input": "87ad5894bf2faee12828bd907e12727dffa1b852a2b3366d8176d45effff98fa",
+      "output": "87ad5894bf2faee12828bd907e12727dffa1b852a2b3366d8176d45effff98fa"
+    },
+    "reverse/genshin/cn-vs-os": {
+      "input": "cbb5e767fc646f4d4414392aa418daaf154e243c2edb2b9333b395561d5beee4",
+      "output": "cbb5e767fc646f4d4414392aa418daaf154e243c2edb2b9333b395561d5beee4"
+    },
+    "reverse/genshin/eighteen-pitfalls": {
+      "input": "150aa0e642e6e92dc7c335a4e009dd744c4f7067a7eab27ae2a91348d95ec73d",
+      "output": "150aa0e642e6e92dc7c335a4e009dd744c4f7067a7eab27ae2a91348d95ec73d"
+    },
+    "reverse/genshin/esp-bridge": {
+      "input": "1970564b0de66ce42e6a7cb916eeebf756d026232794e64ac9f59f8e3f23062e",
+      "output": "1970564b0de66ce42e6a7cb916eeebf756d026232794e64ac9f59f8e3f23062e"
+    },
+    "reverse/genshin/failure-log": {
+      "input": "8c3b55315a554306989916f7ea23b2dc194a24b1f872cd9cd659db654571aad1",
+      "output": "8c3b55315a554306989916f7ea23b2dc194a24b1f872cd9cd659db654571aad1"
+    },
+    "reverse/genshin/field-offsets": {
+      "input": "8ad81db045f48e3e53988823e10f501220d8b41b4056d84520253f3cb10862eb",
+      "output": "8ad81db045f48e3e53988823e10f501220d8b41b4056d84520253f3cb10862eb"
+    },
+    "reverse/genshin/masking-scheme": {
+      "input": "26cc511545243928830290f5f926e7f8e4fa2aabce6b0587d37619bc6152fc48",
+      "output": "26cc511545243928830290f5f926e7f8e4fa2aabce6b0587d37619bc6152fc48"
+    },
+    "reverse/genshin/method-addresses": {
+      "input": "ac5a0cddafc2d07bb9aee0905ba1e7bcb8a837fb84be66c7af145177433cedcd",
+      "output": "ac5a0cddafc2d07bb9aee0905ba1e7bcb8a837fb84be66c7af145177433cedcd"
+    },
+    "reverse/genshin/multi-agent": {
+      "input": "ca18d3ebf38de32ec51bf7601831db4b9fc453232d9427da5ac26e3c09d36370",
+      "output": "ca18d3ebf38de32ec51bf7601831db4b9fc453232d9427da5ac26e3c09d36370"
+    },
+    "reverse/genshin/no-gameassembly": {
+      "input": "09aec05fd3f688231ecc9f1b355cff627e205016f8e6dd26bb106494ed7e158b",
+      "output": "09aec05fd3f688231ecc9f1b355cff627e205016f8e6dd26bb106494ed7e158b"
+    },
+    "reverse/genshin/object-table": {
+      "input": "1f7e143d9030ec6bc4a494505176c318c5fe95fb7733ada6e0dd4cbe1ab01f3d",
+      "output": "1f7e143d9030ec6bc4a494505176c318c5fe95fb7733ada6e0dd4cbe1ab01f3d"
+    },
+    "reverse/genshin/pe-sections": {
+      "input": "3b35da46106eccd47a90634774ef2d011a7f64c5c3977f4a8fcd4c92229d6614",
+      "output": "3b35da46106eccd47a90634774ef2d011a7f64c5c3977f4a8fcd4c92229d6614"
+    },
+    "reverse/genshin/string-decryption": {
+      "input": "4742d0e4c8f83ed3a0c1776293b3bb5a2d7a9fe05a4e5ddd9b5e86ec76c39c22",
+      "output": "4742d0e4c8f83ed3a0c1776293b3bb5a2d7a9fe05a4e5ddd9b5e86ec76c39c22"
+    },
+    "reverse/genshin/table-boundaries": {
+      "input": "8897faec7ae8dd04742da49ad408fac9aa01b69cba4c636c40840147e7b92526",
+      "output": "8897faec7ae8dd04742da49ad408fac9aa01b69cba4c636c40840147e7b92526"
+    },
+    "reverse/genshin/toolchain": {
+      "input": "78d48a3c65918e25356e58853f9914360666f0f26c153ebc297141e368eaa9ad",
+      "output": "78d48a3c65918e25356e58853f9914360666f0f26c153ebc297141e368eaa9ad"
+    },
+    "reverse/genshin/type-array-generics": {
+      "input": "ccb640eb16c06807fd96a1e4bc35746e7df6ad15ffda0b6eeef1ce3493c4a377",
+      "output": "ccb640eb16c06807fd96a1e4bc35746e7df6ad15ffda0b6eeef1ce3493c4a377"
+    },
+    "reverse/genshin/verification": {
+      "input": "6176ca537580aa21212bbcae517a04659e5b1edaa658215776e638b86d4fd2d5",
+      "output": "6176ca537580aa21212bbcae517a04659e5b1edaa658215776e638b86d4fd2d5"
+    },
+    "reverse/genshin/version-migration": {
+      "input": "32b6a8e2a9274ae927dab46e1c1f341949e6d92ca17e8f3085f9b4ec07868f79",
+      "output": "32b6a8e2a9274ae927dab46e1c1f341949e6d92ca17e8f3085f9b4ec07868f79"
+    },
+    "reverse/zzz/black-screen": {
+      "input": "29c833828c7907fbd901974437cb56feaf0720d705834317fbf8090c28f120df",
+      "output": "29c833828c7907fbd901974437cb56feaf0720d705834317fbf8090c28f120df"
+    },
+    "reverse/zzz/cairn": {
+      "input": "cac1894b269a22e475c9aa425ac52c3343b21728b07e2775ab099f5d8036a6e2",
+      "output": "cac1894b269a22e475c9aa425ac52c3343b21728b07e2775ab099f5d8036a6e2"
+    },
+    "reverse/zzz/fake-header": {
+      "input": "5a417ee2fc7b3ccd2375f8296d990f7e543681ef3e5e47af420ba135c94ddf10",
+      "output": "5a417ee2fc7b3ccd2375f8296d990f7e543681ef3e5e47af420ba135c94ddf10"
+    },
+    "reverse/zzz/fake-vm-layer": {
+      "input": "534f938446abb44ab966ef691314961e40b2d13c99a8445df953526d9d6e0d57",
+      "output": "534f938446abb44ab966ef691314961e40b2d13c99a8445df953526d9d6e0d57"
+    },
+    "reverse/zzz/handshake": {
+      "input": "f5e733c0ebfddce0670f2a85b50334589e3e74be55b750ae3e35945abca3d496",
+      "output": "f5e733c0ebfddce0670f2a85b50334589e3e74be55b750ae3e35945abca3d496"
+    },
+    "reverse/zzz/hotfix-drift": {
+      "input": "8ef908743353198503c3e2d95e5a4b44024431651a44476eca20cb4c8fbd9272",
+      "output": "8ef908743353198503c3e2d95e5a4b44024431651a44476eca20cb4c8fbd9272"
+    },
+    "reverse/zzz/ifix-gate": {
+      "input": "3a51c47f47bf13be3de79798aaecd8e4bdb0d844ea19faebf3eee60d0e0076dc",
+      "output": "3a51c47f47bf13be3de79798aaecd8e4bdb0d844ea19faebf3eee60d0e0076dc"
+    },
+    "reverse/zzz/ifix-interpreter": {
+      "input": "beca5d4cc79a387ccde11e5a0fc4732164262c9a244e158998ae96e6c19c5c01",
+      "output": "beca5d4cc79a387ccde11e5a0fc4732164262c9a244e158998ae96e6c19c5c01"
+    },
+    "reverse/zzz/masking-playbook": {
+      "input": "576aef5f80456d1de54971af0a378d65023a181fe46b6e9905233ed78dd15bb8",
+      "output": "576aef5f80456d1de54971af0a378d65023a181fe46b6e9905233ed78dd15bb8"
+    },
+    "reverse/zzz/menu-black-screen": {
+      "input": "81f6827a95092fafa3929df865f77f55cce911f170bff41ee9dd6658ea9df4ef",
+      "output": "81f6827a95092fafa3929df865f77f55cce911f170bff41ee9dd6658ea9df4ef"
+    },
+    "reverse/zzz/mhy1": {
+      "input": "cba9daffd5495777c0c80b2e7f758fe400f3ed9a4467880016b7b7284e218dab",
+      "output": "cba9daffd5495777c0c80b2e7f758fe400f3ed9a4467880016b7b7284e218dab"
+    },
+    "reverse/zzz/mhypbase-bsod": {
+      "input": "a8cf2a51fe6684bfe809ed275242b77a283f7ff336938bb5256c962f9e2cc6a3",
+      "output": "a8cf2a51fe6684bfe809ed275242b77a283f7ff336938bb5256c962f9e2cc6a3"
+    },
+    "reverse/zzz/notes-migration": {
+      "input": "0a6bce680d2306af85b89541a018cc9ff885971eae43231787e5f58243948089",
+      "output": "0a6bce680d2306af85b89541a018cc9ff885971eae43231787e5f58243948089"
+    },
+    "reverse/zzz/os-adaptation": {
+      "input": "7841a09ee8bae7b546ecc533f1ee7011dc071372f8737363e42de894d04e4aef",
+      "output": "7841a09ee8bae7b546ecc533f1ee7011dc071372f8737363e42de894d04e4aef"
+    },
+    "reverse/zzz/osint": {
+      "input": "39cf79080c1877006c1135bd42e2337d648cec87466ccdf3befc7d85361ed76c",
+      "output": "39cf79080c1877006c1135bd42e2337d648cec87466ccdf3befc7d85361ed76c"
+    },
+    "reverse/zzz/param-types": {
+      "input": "359c1f75eada5cb59eddc1538cdf927449e4c99cb71c05df21eae5c9bad04853",
+      "output": "359c1f75eada5cb59eddc1538cdf927449e4c99cb71c05df21eae5c9bad04853"
+    },
+    "reverse/zzz/patch-hunt": {
+      "input": "fb61e2c1061d4410700d67e41154e967e54736057c94d2f8ebfb35202e94f753",
+      "output": "fb61e2c1061d4410700d67e41154e967e54736057c94d2f8ebfb35202e94f753"
+    },
+    "reverse/zzz/private-server": {
+      "input": "4c6e5eb62c7c83700d3725ab1eea8ca6fc37e7a974e82c9152f95ad7db2fde0d",
+      "output": "4c6e5eb62c7c83700d3725ab1eea8ca6fc37e7a974e82c9152f95ad7db2fde0d"
+    },
+    "reverse/zzz/prologue-drift": {
+      "input": "8ec4459a12edf61084aec8c09a4302cf73dc9cf83d7003ef89e64cad9b572909",
+      "output": "8ec4459a12edf61084aec8c09a4302cf73dc9cf83d7003ef89e64cad9b572909"
+    },
+    "reverse/zzz/quest-gating": {
+      "input": "1ee37f2ac3f916cfa63fb829e73d3f03dee37896c83e899d6f389dd24e4f8687",
+      "output": "1ee37f2ac3f916cfa63fb829e73d3f03dee37896c83e899d6f389dd24e4f8687"
+    },
+    "reverse/zzz/table-chain": {
+      "input": "3794accbff6d0f9234838fc9b2a95c0c3142956d92af771389a7a7668a0b089a",
+      "output": "3794accbff6d0f9234838fc9b2a95c0c3142956d92af771389a7a7668a0b089a"
+    },
+    "reverse/zzz/todo-exam-break": {
+      "input": "1e0c24142fe0391a6afda3726c13a77eb2847ba6a9f46e0d8d4e99c92dad4491",
+      "output": "1e0c24142fe0391a6afda3726c13a77eb2847ba6a9f46e0d8d4e99c92dad4491"
+    },
+    "reverse/zzz/toolchain": {
+      "input": "d60666fa0b4deeced673f470d7fdb419a21b6f8372b99ffb451b6dbae0c27297",
+      "output": "d60666fa0b4deeced673f470d7fdb419a21b6f8372b99ffb451b6dbae0c27297"
+    },
+    "reverse/zzz/version-upgrade": {
+      "input": "b653a388242c8bdf071b5f2a833294256fea3449a7e6e9cacd086394467f2915",
+      "output": "b653a388242c8bdf071b5f2a833294256fea3449a7e6e9cacd086394467f2915"
+    },
+    "reverse/zzz/wire-crypto": {
+      "input": "b2ba1c8f923d9298ca25c1745ed7537816f7a5856fef14e54acc2754e6f0f023",
+      "output": "b2ba1c8f923d9298ca25c1745ed7537816f7a5856fef14e54acc2754e6f0f023"
+    },
+    "reverse/zzz/zig-to-python-server": {
+      "input": "9b8e290f4c720493ea309175c9edbd90fef991ab0c46c7186a82c6094fb4b847",
+      "output": "9b8e290f4c720493ea309175c9edbd90fef991ab0c46c7186a82c6094fb4b847"
     }
   }
 }
