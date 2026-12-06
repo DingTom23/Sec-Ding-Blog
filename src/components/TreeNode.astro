@@ -1,0 +1,42 @@
+---
+import type { TreeNode } from '../lib/posts'
+
+interface Props {
+  node: TreeNode
+  current?: string
+  depth?: number
+}
+
+const { node, current, depth = 0 } = Astro.props
+---
+
+<details class="tree" open={node.active} data-depth={depth}>
+  <summary class="tree__summary">
+    <span class="tree__label">{node.label}</span>
+    <span class="tree__count">{node.count}</span>
+  </summary>
+
+  {node.posts.length > 0 && (
+    <ul class="tree__posts">
+      {node.posts.map(post => (
+        <li>
+          <a
+            class="tree__post"
+            href={post.url}
+            aria-current={post.url === current ? 'page' : undefined}
+          >
+            {post.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {node.children.length > 0 && (
+    <div class="tree__children">
+      {node.children.map(child => (
+        <Astro.self node={child} current={current} depth={depth + 1} />
+      ))}
+    </div>
+  )}
+</details>

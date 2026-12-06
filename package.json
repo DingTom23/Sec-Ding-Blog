@@ -4,21 +4,22 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "npm run build:ssg",
-    "build:spa": "valaxy build",
-    "build:ssg": "valaxy build --ssg",
-    "dev": "valaxy",
-    "rss": "valaxy rss",
-    "serve": "vite preview",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "sync:notes": "node scripts/sync-notes.mjs"
-  },
-  "dependencies": {
-    "valaxy": "0.28.0-beta.7",
-    "valaxy-theme-yun": "0.28.0-beta.7"
   },
   "devDependencies": {
     "markdown-it": "14.1.1",
     "typescript": "^5.9.3",
     "yaml": "2.8.3"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@fontsource/noto-serif-sc": "^5.3.1",
+    "astro": "^7.4.14",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   }
 }

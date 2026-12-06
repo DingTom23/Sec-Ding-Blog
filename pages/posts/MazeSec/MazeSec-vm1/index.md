@@ -1,6 +1,6 @@
 ---
 date: 2025-05-04T12:30:00Z
-title : 'MazeSec-Umz'
+title : 'MazeSec-vm1'
 categories:
   - Target Machine
 tags:

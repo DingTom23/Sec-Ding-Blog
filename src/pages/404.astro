@@ -1,0 +1,22 @@
+---
+import ThemeToggle from '../components/ThemeToggle.astro'
+import { SITE } from '../config'
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="页面不存在" description="这里没有东西。" page="page">
+  <header class="topbar topbar--plain">
+    <a class="topbar__title" href="/">{SITE.title}</a>
+    <ThemeToggle />
+  </header>
+
+  <main class="plain" id="main">
+    <p class="plain__code">404</p>
+    <h1 class="plain__title">这里没有东西</h1>
+    <p class="plain__text">页面可能搬走了，或者链接写错了。</p>
+    <p class="plain__links">
+      <a href="/">回到首页</a>
+      <a href="/timeline/">看时间线</a>
+    </p>
+  </main>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { ICONS } from './icons'
+import type { SocialIcon as IconName } from '../config'
+
+interface Props {
+  name: IconName
+}
+
+const { name } = Astro.props
+---
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[name]} />

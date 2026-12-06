@@ -1,0 +1,106 @@
+---
+import ThemeToggle from './ThemeToggle.astro'
+import TreeNode from './TreeNode.astro'
+import { SITE } from '../config'
+import type { TreeNode as Node } from '../lib/posts'
+
+interface Props {
+  tree: Node[]
+  current?: string
+}
+
+const { tree, current } = Astro.props
+---
+
+<aside id="sidebar" class="sidebar" transition:persist="sidebar">
+  <a class="sidebar__head" href="/">
+    <img class="sidebar__avatar" src={SITE.author.avatar} alt="" width="40" height="40" />
+    <span class="sidebar__name">{SITE.author.name}</span>
+  </a>
+
+  <nav class="sidebar__nav" aria-label="文章目录">
+    {tree.map(node => <TreeNode node={node} current={current} />)}
+  </nav>
+
+  <div class="sidebar__foot">
+    <a class="sidebar__link" href="/timeline/">时间线</a>
+    <ThemeToggle />
+  </div>
+</aside>
+
+<div class="scrim" data-nav-close></div>
+
+<script>
+  const root = document.documentElement
+
+  /**
+   * 侧边栏跨页面保留，这里把「当前文章」和展开状态同步到新页面。
+   * 这段脚本只执行一次，所以每次都重新找侧边栏：去过时间线或首页再回来时，
+   * 侧边栏已经是新页面里的另一个元素了。
+   */
+  function sync() {
+    root.classList.remove('nav-open')
+
+    const sidebar = document.getElementById('sidebar')
+    if (!sidebar)
+      return
+
+    // 不区分大小写：Windows 上开发服务器会按小写匹配路由，地址栏里却还是原来的大小写
+    const here = location.pathname.toLowerCase()
+    const links = [...sidebar.querySelectorAll<HTMLAnchorElement>('.tree__post')]
+    const active = links.find(link => link.pathname.toLowerCase() === here)
+
+    links.forEach((link) => {
+      if (link === active)
+        link.setAttribute('aria-current', 'page')
+      else
+        link.removeAttribute('aria-current')
+    })
+
+    sidebar.querySelectorAll('details').forEach((item) => {
+      item.open = false
+    })
+
+    if (!active)
+      return
+
+    let parent: HTMLElement | null = active.closest('details')
+    while (parent) {
+      parent.open = true
+      parent = parent.parentElement?.closest('details') ?? null
+    }
+
+    // 让当前文章留在目录中间一段；太靠上或太靠下就滚到正中（只滚动目录本身，不动页面）。
+    const nav = active.closest<HTMLElement>('.sidebar__nav')
+    if (nav && nav.clientHeight > 0) {
+      const top = active.offsetTop
+      const bottom = top + active.offsetHeight
+      const band = nav.clientHeight * 0.2
+      if (top < nav.scrollTop + band || bottom > nav.scrollTop + nav.clientHeight - band) {
+        nav.scrollTop = Math.max(0, Math.round(top - (nav.clientHeight - active.offsetHeight) / 2))
+      }
+    }
+  }
+
+  // after-swap 在换页动画开始之前触发，侧边栏和正文就能同时更新
+  document.addEventListener('astro:after-swap', sync)
+  document.addEventListener('astro:page-load', sync)
+  sync()
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null
+    if (!target?.closest)
+      return
+    if (target.closest('[data-nav-toggle]')) {
+      root.classList.add('nav-open')
+      return
+    }
+    if (target.closest('[data-nav-close]') || target.closest('#sidebar a'))
+      root.classList.remove('nav-open')
+  })
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape')
+      root.classList.remove('nav-open')
+  })
+</script>

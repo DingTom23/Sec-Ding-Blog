@@ -1,0 +1,38 @@
+---
+import ThemeToggle from '../components/ThemeToggle.astro'
+import { SITE, categoryLabel } from '../config'
+import Base from '../layouts/Base.astro'
+import { formatDate, getPosts, groupByYear } from '../lib/posts'
+
+const posts = await getPosts()
+const years = groupByYear(posts)
+---
+
+<Base title="时间线" description={`${SITE.title}的全部文章，按时间排列。`} page="timeline">
+  <header class="topbar topbar--plain">
+    <a class="topbar__title" href="/">{SITE.title}</a>
+    <ThemeToggle />
+  </header>
+
+  <main class="timeline" id="main">
+    <h1 class="timeline__title">时间线</h1>
+    <p class="timeline__count">共 {posts.length} 篇</p>
+
+    {years.map(([year, list]) => (
+      <section class="year">
+        <h2 class="year__num">{year}</h2>
+        <ul class="year__list">
+          {list.map(post => (
+            <li class="entry">
+              <time class="entry__date" datetime={post.date.toISOString()}>
+                {formatDate(post.date).slice(5)}
+              </time>
+              <a class="entry__title" href={post.url}>{post.title}</a>
+              <span class="entry__cat">{categoryLabel(post.category)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </main>
+</Base>
