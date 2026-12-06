@@ -1,0 +1,11 @@
+---
+/**
+ * 夜空画布。跨页面保持同一个元素，星星不会因为换页而重置。
+ */
+---
+
+<canvas id="sky" class="sky" transition:persist="sky" aria-hidden="true"></canvas>
+
+<script>
+  import '../scripts/sky'
+</script>

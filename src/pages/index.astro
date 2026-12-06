@@ -1,0 +1,21 @@
+---
+import Beacons from '../components/Beacons.astro'
+import Profile from '../components/Profile.astro'
+import ThemeToggle from '../components/ThemeToggle.astro'
+import Base from '../layouts/Base.astro'
+import { getPosts } from '../lib/posts'
+
+const latest = (await getPosts()).slice(0, 10)
+---
+
+<Base page="home">
+  <a class="enter" href="/timeline/" aria-label="进入时间线"></a>
+  <ThemeToggle class="corner" />
+
+  <main class="home">
+    <Profile />
+    <p class="home__hint" aria-hidden="true">轻点任意处，进入时间线</p>
+  </main>
+
+  <Beacons posts={latest} />
+</Base>

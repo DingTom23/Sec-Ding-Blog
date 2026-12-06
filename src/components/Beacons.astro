@@ -1,0 +1,30 @@
+---
+import type { Post } from '../lib/posts'
+import { formatDate } from '../lib/posts'
+
+interface Props {
+  posts: Post[]
+}
+
+const { posts } = Astro.props
+---
+
+<div class="beacons" id="beacons">
+  <canvas class="beacons__sky" aria-hidden="true"></canvas>
+  <ul class="beacons__list" aria-label="最近的文章">
+    {posts.map(post => (
+      <li class="beacon">
+        <a class="beacon__link" href={post.url}>
+          <span class="beacon__label">
+            <span class="beacon__title">{post.title}</span>
+            <time class="beacon__date" datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import '../scripts/beacons'
+</script>
