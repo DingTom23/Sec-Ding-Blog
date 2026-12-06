@@ -40,19 +40,57 @@ const { class: className } = Astro.props
 </button>
 
 <script>
-  // 事件挂在 document 上，换页后按钮虽然是新的也能响应。
-  document.addEventListener('click', (event) => {
-    const target = event.target as Element | null
-    if (!target?.closest?.('[data-theme-toggle]'))
-      return
+  const root = document.documentElement
 
-    const root = document.documentElement
-    const dark = !root.classList.contains('dark')
+  function apply(dark: boolean) {
     root.classList.toggle('dark', dark)
     try {
       localStorage.setItem('theme', dark ? 'dark' : 'light')
     }
     catch {}
     window.dispatchEvent(new CustomEvent('theme-change', { detail: { dark } }))
+  }
+
+  // 事件挂在 document 上，换页后按钮虽然是新的也能响应。
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null
+    const button = target?.closest?.('[data-theme-toggle]')
+    if (!button)
+      return
+
+    const dark = !root.classList.contains('dark')
+    const startVT = (document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void>, finished: Promise<void> }
+    }).startViewTransition
+
+    if (!startVT || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply(dark)
+      return
+    }
+
+    const rect = button.getBoundingClientRect()
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+
+    root.classList.add('theme-vt')
+    const vt = startVT.call(document, () => apply(dark))
+
+    vt.ready.then(() => {
+      root.animate(
+        {
+          clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`],
+        },
+        {
+          duration: 700,
+          easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      )
+    }).catch(() => {})
+
+    vt.finished.finally(() => {
+      root.classList.remove('theme-vt')
+    })
   })
 </script>

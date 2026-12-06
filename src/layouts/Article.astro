@@ -3,6 +3,7 @@ import Sidebar from '../components/Sidebar.astro'
 import ThemeToggle from '../components/ThemeToggle.astro'
 import Base from './Base.astro'
 import { SITE, categoryLabel } from '../config'
+import { GLYPHS } from '../lib/glyphs'
 import { buildTree, formatDate, getPosts, siblings, type Post } from '../lib/posts'
 
 interface Props {
@@ -53,6 +54,10 @@ const { prev, next } = siblings(posts, post)
 
         <div class="prose">
           <slot />
+        </div>
+
+        <div class="fleuron" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d={GLYPHS.star} /></svg>
         </div>
 
         {(prev || next) && (

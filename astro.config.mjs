@@ -63,6 +63,61 @@ function woff2Only() {
   }
 }
 
+/**
+ * 白天的代码配色：只有墨色、焦茶和淡墨三档，不带彩色。
+ * 夜里仍用 Shiki 自带的深色主题。
+ */
+const sepiaInk = {
+  name: 'sepia-ink',
+  type: 'light',
+  colors: {
+    'editor.foreground': '#1b1a17',
+    'editor.background': '#e9dab2',
+  },
+  tokenColors: [
+    {
+      scope: ['comment', 'punctuation.definition.comment'],
+      settings: { foreground: '#7f7056', fontStyle: 'italic' },
+    },
+    {
+      scope: [
+        'keyword',
+        'storage',
+        'storage.type',
+        'storage.modifier',
+        'keyword.control',
+        'keyword.operator',
+        'entity.name.tag',
+        'entity.name.type',
+        'entity.name.class',
+        'support.type',
+        'support.class',
+        'support.type.property-name',
+        'meta.decorator',
+        'punctuation.definition.keyword',
+      ],
+      settings: { foreground: '#4f3217' },
+    },
+    {
+      scope: [
+        'string',
+        'constant.numeric',
+        'constant.language',
+        'constant.character',
+        'constant.other',
+        'entity.other.attribute-name',
+        'variable.other.constant',
+        'meta.attribute',
+      ],
+      settings: { foreground: '#6b4a22' },
+    },
+    {
+      scope: ['invalid', 'invalid.illegal'],
+      settings: { foreground: '#1b1a17', fontStyle: 'underline' },
+    },
+  ],
+}
+
 export default defineConfig({
   site: 'https://blog.dingtom.xyz',
   outDir: './dist',
@@ -75,7 +130,7 @@ export default defineConfig({
       rehypePlugins: [rehypeKatex, wrapTables],
     }),
     shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark' },
+      themes: { light: sepiaInk, dark: 'github-dark' },
       // 文章里用到的写法：大小写、别名；Mermaid 没有对应语法，保持纯文本
       langAlias: { C: 'c', assembly: 'asm', Mermaid: 'text' },
     },

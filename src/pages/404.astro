@@ -2,6 +2,7 @@
 import ThemeToggle from '../components/ThemeToggle.astro'
 import { SITE } from '../config'
 import Base from '../layouts/Base.astro'
+import { GLYPHS } from '../lib/glyphs'
 ---
 
 <Base title="页面不存在" description="这里没有东西。" page="page">
@@ -11,6 +12,7 @@ import Base from '../layouts/Base.astro'
   </header>
 
   <main class="plain" id="main">
+    <svg class="plain__figure" viewBox="0 0 48 48" aria-hidden="true"><path d={GLYPHS.door} /></svg>
     <p class="plain__code">404</p>
     <h1 class="plain__title">这里没有东西</h1>
     <p class="plain__text">页面可能搬走了，或者链接写错了。</p>
