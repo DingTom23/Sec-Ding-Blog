@@ -29,10 +29,13 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-          registry-url: https://registry.npmjs.org/
 
+      # 按 pnpm-lock.yaml 安装，和 Cloudflare Pages 用同一套版本。
+      # npm i 不看这个锁文件，每次都装刚发布的最新版；新版本刚发布、镜像还没同步完时会 404。
       - name: 📦 Install Dependencies
-        run: npm i
+        run: |
+          npm i -g pnpm@10.8.1
+          pnpm install --frozen-lockfile
 
       - name: 🌌 Build Blog
         run: npm run build
