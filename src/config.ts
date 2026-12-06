@@ -9,7 +9,7 @@ export const SITE = {
   author: {
     name: 'DingTom',
     avatar: '/avatar.jpg',
-    bio: '以网络安全为主题的博客，但不限于网络安全。',
+    bio: 'where is my shell?',
   },
   social: [
     {
@@ -19,7 +19,7 @@ export const SITE = {
       primary: true,
     },
     {
-      name: 'MazeSec QQ 群 660930334（不是我的群，是 mazesec 靶机群）',
+      name: 'MazeSec QQ 群 321948805（不是我的群，是 Maze-Sec 的公开群）',
       link: 'https://qm.qq.com/cgi-bin/qm/qr?k=3qGlWiq-XWQy8XzUx5_V6UirlWfTWcWV&jump_from=webapi&authKey=uanbVzLPkjpUa+JAphWH/uMEFnSRg3dw+Sj+s4UQSBprbS2hkQb2YnnO8kyzd6lh',
       icon: 'qq',
     },

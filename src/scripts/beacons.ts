@@ -15,9 +15,11 @@ import { navigate } from 'astro:transitions/client'
 const TAU = Math.PI * 2
 /** 星座绕头像转一圈的时间（秒） */
 const PERIOD = 24 * 60
-/** 星光和连线的颜色：夜空里的纸金色 */
+/** 星光和连线的颜色：夜空里的纸金色，以及白天的墨与纸 */
 const GOLD = [233, 201, 138]
 const WARM = [255, 244, 222]
+const INK = [27, 26, 23]
+const PAPER = [233, 218, 178]
 /** 宽屏：从正上方开始，顺时针一圈。[角度（度）, 离中心的远近]，疏密不均，像一片真的星座 */
 const RING: [number, number][] = [
   [-90, 1],
@@ -226,9 +228,14 @@ function init() {
   let cy = 0
   let rx = 0
   let ry = 0
+  let rxDay = 0
+  let ryDay = 0
   let narrow = false
+  let dayOk = false
   let dark = document.documentElement.classList.contains('dark')
-  /** 整体透明度：切到浅色模式时淡出 */
+  let spread = dark ? 0 : 1
+  const shown = () => dark || dayOk
+  /** 整体透明度：在夜间或宽屏白天显示 */
   let alpha = dark ? 1 : 0
   /** 运动用的时间：星座被按住时停住 */
   let clock = 0
@@ -246,6 +253,7 @@ function init() {
     cx = p.left + p.width / 2
     cy = p.top + p.height / 2
     narrow = vw < 640
+    dayOk = vw >= 1100
     const hint = document.querySelector('.home__hint')?.getBoundingClientRect()
     const hintTop = hint ? hint.top : vh - 70
 
@@ -259,6 +267,8 @@ function init() {
         s.bx = vw * COLUMNS[top ? i : 9 - i] + (i % 2 ? 6 : -6)
         s.by = rows[top ? 0 : 1] + ((i % 3) - 1) * (top ? 14 : 8)
       })
+      rxDay = rx
+      ryDay = ry
     }
     else {
       rx = clamp(vw * 0.34, p.width / 2 + 150, vw / 2 - 70)
@@ -267,6 +277,16 @@ function init() {
         p.height / 2 + 40,
         Math.min(Math.max(vh * 0.3, p.height / 2 + 110), (hintTop - 44 - cy) / 1.1, (cy - 36) / 1.1),
       )
+
+      const plate = document.querySelector('.plate')?.getBoundingClientRect()
+      if (plate && plate.width > 0) {
+        rxDay = clamp((plate.width / 2 + 30) / 0.84, rx, vw / 2 - 40)
+        ryDay = clamp((plate.height / 2 + 28) / 0.84, ry, Math.min((hintTop - 20 - cy) / 1.1, (cy - 20) / 1.1))
+      }
+      else {
+        rxDay = rx
+        ryDay = ry
+      }
     }
   }
 
@@ -295,8 +315,10 @@ function init() {
       else {
         const a = s.angle + (clock * TAU) / PERIOD
         const k = s.radius * (1 + 0.025 * Math.sin(clock * s.wr + s.pr))
-        s.x = cx + Math.cos(a) * rx * k + dx
-        s.y = cy + Math.sin(a) * ry * k + dy
+        const curRx = rx + (rxDay - rx) * spread
+        const curRy = ry + (ryDay - ry) * spread
+        s.x = cx + Math.cos(a) * curRx * k + dx
+        s.y = cy + Math.sin(a) * curRy * k + dy
       }
 
       // 忽明忽暗：两个快慢不同的正弦叠在一起；被按住时稳稳亮着
@@ -308,11 +330,117 @@ function init() {
     }
   }
 
+  /** 白天模式：墨色雕刻八角星与希腊字母编号 */
+  function renderInk() {
+    const still = reduce.matches
+    ctx!.globalCompositeOperation = 'source-over'
+
+    // 连线
+    for (let k = 0; k < stars.length - 1; k++) {
+      const a = stars[k]
+      const b = stars[k + 1]
+      const drawn = still ? 1 : easeInOut(clamp((real - 0.5 - k * 0.14) / 0.55, 0, 1))
+      if (drawn <= 0)
+        continue
+
+      const x2 = a.x + (b.x - a.x) * drawn
+      const y2 = a.y + (b.y - a.y) * drawn
+      const near = Math.max(a.hot, b.hot)
+      ctx!.strokeStyle = rgba(INK, 0.5 * alpha)
+      ctx!.lineWidth = 0.9 + 0.6 * near
+      ctx!.beginPath()
+      ctx!.moveTo(a.x, a.y)
+      ctx!.lineTo(x2, y2)
+      ctx!.stroke()
+
+      if (drawn < 1) {
+        ctx!.fillStyle = rgba(INK, 0.7 * alpha)
+        ctx!.beginPath()
+        ctx!.arc(x2, y2, 1.6, 0, TAU)
+        ctx!.fill()
+      }
+    }
+
+    // 雕刻八角星与希腊字母
+    const greek = 'αβγδεζηθικ'
+    for (const s of stars) {
+      const appear = still ? 1 : easeOut(clamp((real - 0.1 - s.index * 0.09) / 0.8, 0, 1))
+      if (appear <= 0)
+        continue
+
+      const R = 7 * (1 - 0.04 * s.index) * (narrow ? 0.8 : 1) * (1 + 0.25 * s.hot) * (0.4 + 0.6 * appear)
+      const starAlpha = alpha * appear
+
+      ctx!.fillStyle = rgba(PAPER, starAlpha)
+      ctx!.beginPath()
+      ctx!.arc(s.x, s.y, R * 1.1, 0, TAU)
+      ctx!.fill()
+
+      ctx!.fillStyle = rgba(INK, 0.9 * starAlpha)
+      ctx!.beginPath()
+      for (let i = 0; i < 16; i++) {
+        const theta = (i * TAU) / 16
+        const rad = i % 2 === 1 ? 0.3 * R : i % 4 === 0 ? R : 0.6 * R
+        const vx = s.x + Math.cos(theta) * rad
+        const vy = s.y + Math.sin(theta) * rad
+        if (i === 0)
+          ctx!.moveTo(vx, vy)
+        else
+          ctx!.lineTo(vx, vy)
+      }
+      ctx!.closePath()
+      ctx!.fill()
+
+      if (s.index === 0) {
+        ctx!.strokeStyle = rgba(INK, 0.35 * starAlpha)
+        ctx!.lineWidth = 0.8
+        ctx!.beginPath()
+        ctx!.arc(s.x, s.y, R * 1.6, 0, TAU)
+        ctx!.stroke()
+      }
+
+      const labelAlpha = 0.55 * starAlpha * (1 - s.hot)
+      if (labelAlpha > 0.01) {
+        ctx!.font = "italic 12px 'Noto Serif SC', serif"
+        ctx!.fillStyle = rgba(INK, labelAlpha)
+        ctx!.textAlign = 'left'
+        ctx!.textBaseline = 'middle'
+        ctx!.fillText(greek[s.index] ?? '', s.x + R + 4, s.y - R - 2)
+      }
+    }
+
+    // 悬停细圈与点击扩散圈
+    ctx!.strokeStyle = rgba(INK, 1)
+    ctx!.lineWidth = 1
+    for (const s of stars) {
+      if (s.hot > 0.01) {
+        ctx!.globalAlpha = 0.5 * s.hot * alpha
+        ctx!.beginPath()
+        ctx!.arc(s.x, s.y, 12 + 2 * s.hot, 0, TAU)
+        ctx!.stroke()
+      }
+      if (burst && burst.index === s.index) {
+        const t = clamp((real - burst.start) / 0.6, 0, 1)
+        if (t < 1) {
+          ctx!.globalAlpha = 0.8 * (1 - t) ** 1.5 * alpha
+          ctx!.beginPath()
+          ctx!.arc(s.x, s.y, 14 + 62 * easeOut(t), 0, TAU)
+          ctx!.stroke()
+        }
+      }
+    }
+    ctx!.globalAlpha = 1
+  }
+
   function render() {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx!.clearRect(0, 0, vw, vh)
     if (alpha <= 0)
       return
+    if (!dark) {
+      renderInk()
+      return
+    }
 
     const still = reduce.matches
     const focus = stars.reduce((most, s) => Math.max(most, s.hot), 0)
@@ -434,15 +562,21 @@ function init() {
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0
     last = now
     real += dt
-    alpha += ((dark ? 1 : 0) - alpha) * (1 - Math.exp(-dt * 3.5))
-    if (Math.abs((dark ? 1 : 0) - alpha) < 0.004)
-      alpha = dark ? 1 : 0
+    const targetAlpha = shown() ? 1 : 0
+    alpha += (targetAlpha - alpha) * (1 - Math.exp(-dt * 3.5))
+    if (Math.abs(targetAlpha - alpha) < 0.004)
+      alpha = targetAlpha
+
+    const targetSpread = dark ? 0 : 1
+    spread += (targetSpread - spread) * (1 - Math.exp(-dt * 4))
+    if (Math.abs(targetSpread - spread) < 0.002)
+      spread = targetSpread
 
     advance(dt)
     render()
 
-    // 浅色模式下星星淡出之后就不再空转
-    if (dark || alpha > 0)
+    // 不在显示条件且淡出之后才停止
+    if (shown() || alpha > 0)
       raf = requestAnimationFrame(tick)
     else
       last = 0
@@ -458,7 +592,8 @@ function init() {
   /** 「减少动态效果」：不转、不闪，画一帧静止的星座；悬停和点击时重画。 */
   function still() {
     real = 100
-    alpha = dark ? 1 : 0
+    alpha = shown() ? 1 : 0
+    spread = dark ? 0 : 1
     for (const s of stars) {
       s.glow = held(s) ? 1.2 : 0.85
       s.hot = held(s) ? 1 : 0
@@ -600,6 +735,13 @@ function init() {
 
   window.addEventListener('theme-change', () => {
     dark = document.documentElement.classList.contains('dark')
+    if (document.documentElement.classList.contains('theme-vt')) {
+      // 主题切换是一圈圆形揭幕：截图里就要是新主题下最终的位置，揭幕结束后才不会跳
+      alpha = shown() ? 1 : 0
+      spread = dark ? 0 : 1
+      advance(0)
+      render()
+    }
     if (reduce.matches)
       still()
     else
@@ -618,6 +760,8 @@ function init() {
   }, { signal })
 
   resize()
+  if (shown())
+    alpha = 1
   if (reduce.matches)
     still()
   else
