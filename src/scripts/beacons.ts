@@ -228,15 +228,13 @@ function init() {
   let cy = 0
   let rx = 0
   let ry = 0
-  let rxDay = 0
-  let ryDay = 0
   let narrow = false
-  let dayOk = false
   let dark = document.documentElement.classList.contains('dark')
-  let spread = dark ? 0 : 1
-  const shown = () => dark || dayOk
-  /** 整体透明度：在夜间或宽屏白天显示 */
-  let alpha = dark ? 1 : 0
+  /** 夜色 0–1：白天墨星与夜里金星交叉淡入淡出 */
+  let night = dark ? 1 : 0
+  const shown = () => true
+  /** 整体透明度 */
+  let alpha = 0
   /** 运动用的时间：星座被按住时停住 */
   let clock = 0
   /** 真实时间：明暗和动效一直走 */
@@ -253,7 +251,6 @@ function init() {
     cx = p.left + p.width / 2
     cy = p.top + p.height / 2
     narrow = vw < 640
-    dayOk = vw >= 1100
     const hint = document.querySelector('.home__hint')?.getBoundingClientRect()
     const hintTop = hint ? hint.top : vh - 70
 
@@ -267,8 +264,6 @@ function init() {
         s.bx = vw * COLUMNS[top ? i : 9 - i] + (i % 2 ? 6 : -6)
         s.by = rows[top ? 0 : 1] + ((i % 3) - 1) * (top ? 14 : 8)
       })
-      rxDay = rx
-      ryDay = ry
     }
     else {
       rx = clamp(vw * 0.34, p.width / 2 + 150, vw / 2 - 70)
@@ -277,16 +272,6 @@ function init() {
         p.height / 2 + 40,
         Math.min(Math.max(vh * 0.3, p.height / 2 + 110), (hintTop - 44 - cy) / 1.1, (cy - 36) / 1.1),
       )
-
-      const plate = document.querySelector('.plate')?.getBoundingClientRect()
-      if (plate && plate.width > 0) {
-        rxDay = clamp((plate.width / 2 + 30) / 0.84, rx, vw / 2 - 40)
-        ryDay = clamp((plate.height / 2 + 28) / 0.84, ry, Math.min((hintTop - 20 - cy) / 1.1, (cy - 20) / 1.1))
-      }
-      else {
-        rxDay = rx
-        ryDay = ry
-      }
     }
   }
 
@@ -315,10 +300,8 @@ function init() {
       else {
         const a = s.angle + (clock * TAU) / PERIOD
         const k = s.radius * (1 + 0.025 * Math.sin(clock * s.wr + s.pr))
-        const curRx = rx + (rxDay - rx) * spread
-        const curRy = ry + (ryDay - ry) * spread
-        s.x = cx + Math.cos(a) * curRx * k + dx
-        s.y = cy + Math.sin(a) * curRy * k + dy
+        s.x = cx + Math.cos(a) * rx * k + dx
+        s.y = cy + Math.sin(a) * ry * k + dy
       }
 
       // 忽明忽暗：两个快慢不同的正弦叠在一起；被按住时稳稳亮着
@@ -437,11 +420,21 @@ function init() {
     ctx!.clearRect(0, 0, vw, vh)
     if (alpha <= 0)
       return
-    if (!dark) {
+    // 白天墨星和夜里金星按夜色交叉淡入淡出
+    const base = alpha
+    if (night < 0.999) {
+      alpha = base * (1 - night)
       renderInk()
-      return
     }
+    if (night > 0.001) {
+      alpha = base * night
+      renderGold()
+    }
+    alpha = base
+  }
 
+  /** 夜里：纸金色的星光与连线 */
+  function renderGold() {
     const still = reduce.matches
     const focus = stars.reduce((most, s) => Math.max(most, s.hot), 0)
 
@@ -567,10 +560,10 @@ function init() {
     if (Math.abs(targetAlpha - alpha) < 0.004)
       alpha = targetAlpha
 
-    const targetSpread = dark ? 0 : 1
-    spread += (targetSpread - spread) * (1 - Math.exp(-dt * 4))
-    if (Math.abs(targetSpread - spread) < 0.002)
-      spread = targetSpread
+    const targetNight = dark ? 1 : 0
+    night += (targetNight - night) * (1 - Math.exp(-dt * 3))
+    if (Math.abs(targetNight - night) < 0.002)
+      night = targetNight
 
     advance(dt)
     render()
@@ -593,7 +586,7 @@ function init() {
   function still() {
     real = 100
     alpha = shown() ? 1 : 0
-    spread = dark ? 0 : 1
+    night = dark ? 1 : 0
     for (const s of stars) {
       s.glow = held(s) ? 1.2 : 0.85
       s.hot = held(s) ? 1 : 0
@@ -735,13 +728,6 @@ function init() {
 
   window.addEventListener('theme-change', () => {
     dark = document.documentElement.classList.contains('dark')
-    if (document.documentElement.classList.contains('theme-vt')) {
-      // 主题切换是一圈圆形揭幕：截图里就要是新主题下最终的位置，揭幕结束后才不会跳
-      alpha = shown() ? 1 : 0
-      spread = dark ? 0 : 1
-      advance(0)
-      render()
-    }
     if (reduce.matches)
       still()
     else
