@@ -78,8 +78,17 @@ const { prev, next } = siblings(posts, post)
         )}
       </article>
     </main>
+
+    <!-- 星座目录：由脚本按正文的二、三级标题填充，标题少于三个时保持隐藏 -->
+    <nav class="startoc" aria-label="本文目录" hidden>
+      <ol class="startoc__list"></ol>
+    </nav>
   </div>
 </Base>
+
+<template id="startoc-star">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d={GLYPHS.star} /></svg>
+</template>
 
 <script>
   /** 给代码块加语言标签和复制按钮。 */
@@ -113,6 +122,191 @@ const { prev, next } = siblings(posts, post)
 
   document.addEventListener('astro:page-load', enhanceCode)
   enhanceCode()
+
+  /* ───────── 星座目录 ───────── */
+
+  let tocCleanup: (() => void) | null = null
+
+  function buildToc() {
+    tocCleanup?.()
+    tocCleanup = null
+
+    const nav = document.querySelector<HTMLElement>('.startoc')
+    const list = nav?.querySelector('.startoc__list')
+    const starTpl = document.querySelector<HTMLTemplateElement>('#startoc-star')
+    if (!nav || !list || !starTpl)
+      return
+
+    const headings = [...document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]')]
+    list.replaceChildren()
+    if (headings.length < 3) {
+      nav.hidden = true
+      return
+    }
+
+    const items = headings.map((h) => {
+      const li = document.createElement('li')
+      li.className = `startoc__item startoc__item--${h.tagName.toLowerCase()}`
+      const a = document.createElement('a')
+      a.href = `#${encodeURIComponent(h.id)}`
+      const mark = document.createElement('span')
+      mark.className = 'startoc__mark'
+      if (h.tagName === 'H2')
+        mark.appendChild(starTpl.content.cloneNode(true))
+      const label = document.createElement('span')
+      label.className = 'startoc__label'
+      label.textContent = h.textContent?.trim() ?? ''
+      a.append(mark, label)
+      li.appendChild(a)
+      list.appendChild(li)
+      return li
+    })
+    nav.hidden = false
+
+    // 读到哪一节：标题越过视口上方 30% 的那一节算当前节
+    let frame = 0
+    let current = -1
+    const update = () => {
+      frame = 0
+      const line = window.innerHeight * 0.3
+      let active = -1
+      for (let i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top <= line)
+          active = i
+        else
+          break
+      }
+      if (active === current)
+        return
+      current = active
+      items.forEach((li, i) => {
+        li.classList.toggle('is-active', i === active)
+        li.classList.toggle('is-past', i < active)
+      })
+      // 星座线贯穿第一颗到最后一颗星，并从第一颗亮到当前这颗
+      const center = (li: HTMLElement) => {
+        const r = li.querySelector('.startoc__mark')!.getBoundingClientRect()
+        return r.top + r.height / 2
+      }
+      const top = list.getBoundingClientRect().top
+      const first = center(items[0])
+      nav.style.setProperty('--line-top', `${first - top}px`)
+      nav.style.setProperty('--span', `${center(items[items.length - 1]) - first}px`)
+      nav.style.setProperty('--lit', `${active >= 0 ? center(items[active]) - first : 0}px`)
+    }
+    const onScroll = () => {
+      if (!frame)
+        frame = requestAnimationFrame(update)
+    }
+    const onResize = () => {
+      current = -2
+      onScroll()
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    update()
+
+    tocCleanup = () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+      cancelAnimationFrame(frame)
+    }
+  }
+
+  /* ───────── 截图点开放大 ───────── */
+
+  let closeZoom: (() => void) | null = null
+
+  function openZoom(img: HTMLImageElement) {
+    const from = img.getBoundingClientRect()
+    const pad = Math.min(window.innerWidth, window.innerHeight) * 0.05
+    const maxW = window.innerWidth - pad * 2
+    const maxH = window.innerHeight - pad * 2
+    // 放大到能放下的最大尺寸，但不超过原图，免得小图被拉糊
+    const naturalW = Math.max(img.naturalWidth, from.width)
+    const naturalH = Math.max(img.naturalHeight, from.height)
+    const scale = Math.min(maxW / naturalW, maxH / naturalH, 1)
+    const toW = naturalW * scale
+    const toH = naturalH * scale
+    const toX = (window.innerWidth - toW) / 2
+    const toY = (window.innerHeight - toH) / 2
+
+    const overlay = document.createElement('div')
+    overlay.className = 'zoom'
+    const clone = img.cloneNode() as HTMLImageElement
+    clone.className = 'zoom__img'
+    clone.removeAttribute('loading')
+    clone.alt = img.alt
+    Object.assign(clone.style, {
+      left: `${toX}px`,
+      top: `${toY}px`,
+      width: `${toW}px`,
+      height: `${toH}px`,
+    })
+    // 从原图的位置起步（FLIP：先放到终点，再用 transform 退回起点）
+    const fromTransform = `translate(${from.left - toX}px, ${from.top - toY}px) scale(${from.width / toW}, ${from.height / toH})`
+    clone.style.transform = fromTransform
+    overlay.appendChild(clone)
+    document.body.appendChild(overlay)
+    img.style.visibility = 'hidden'
+
+    // 先强制排版一次，让起点生效，再切到终点触发过渡
+    void clone.getBoundingClientRect()
+    overlay.classList.add('is-open')
+    clone.style.transform = 'none'
+
+    let closed = false
+    const close = () => {
+      if (closed)
+        return
+      closed = true
+      closeZoom = null
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('scroll', onScroll)
+      const back = img.getBoundingClientRect()
+      clone.style.transform = `translate(${back.left - toX}px, ${back.top - toY}px) scale(${back.width / toW}, ${back.height / toH})`
+      overlay.classList.remove('is-open')
+      const done = () => {
+        img.style.visibility = ''
+        overlay.remove()
+      }
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reduce)
+        done()
+      else
+        window.setTimeout(done, 380)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape')
+        close()
+    }
+    // 点图时页面可能还在惯性滚动，滚出一小段才算「想离开」
+    const startY = window.scrollY
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 40)
+        close()
+    }
+    overlay.addEventListener('click', close)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    closeZoom = close
+  }
+
+  document.addEventListener('click', (event) => {
+    const img = (event.target as Element | null)?.closest?.('.prose img') as HTMLImageElement | null
+    if (!img || img.closest('a') || !img.complete)
+      return
+    event.preventDefault()
+    openZoom(img)
+  })
+
+  document.addEventListener('astro:before-swap', () => closeZoom?.())
+
+  document.addEventListener('astro:page-load', buildToc)
+  document.addEventListener('astro:before-swap', () => {
+    tocCleanup?.()
+    tocCleanup = null
+  })
 
   document.addEventListener('click', async (event) => {
     const target = event.target as Element | null
