@@ -4,7 +4,7 @@
  * 整片天空围绕画面上方之外的一个极点缓慢旋转，每颗星有自己的闪烁节奏，
  * 亮星之间连着会呼吸的星座线；首页有一次性的星图浮现开场与点击跃迁，
  * 首页和时间线会偶尔划过流星。
- * 白天在同一片位置画成铜版雕刻风格的墨线星图，随日夜切换与真星空无缝对应；
+ * 白天在同一片位置画成纸上的墨色星空，日夜切换时两种画法原地交叉淡入淡出；
  * 系统开了「减少动态效果」时只画一帧静止的星空或星图。
  */
 import { navigate } from 'astro:transitions/client'
@@ -42,7 +42,6 @@ const INK_LEVELS: Record<string, number> = {
   article: 0,
   page: 0,
 }
-const CHART_FONT = "'Noto Serif SC', serif"
 /** 各个页面的星光强度 */
 const LEVELS: Record<string, number> = {
   home: 1,
@@ -431,121 +430,33 @@ if (canvas && ctx) {
     return 1 - easeOutCubic((elapsed - WARP_HALF_MS) / (WARP_TOTAL_MS - WARP_HALF_MS))
   }
 
-  /** 白天铜版雕刻星图：同一套星空和极点，用网格、时角与墨线星点绘制 */
-  function drawChart() {
+  /** 白天的墨色星空：同一套星空和极点，星座线和夜里一样缓缓呼吸 */
+  function drawChart(now: number) {
     const a = ink
+    const time = now / 1000
     const cos = Math.cos(angle)
     const sin = Math.sin(angle)
     const px = width / 2
     const py = height * POLE_Y
 
-    // 1. 坐标网格、时角刻度与银河弧线
-    ctx!.save()
-    ctx!.translate(px, py)
-    ctx!.rotate(angle)
-
-    ctx!.lineWidth = 0.6
-    ctx!.strokeStyle = rgba(INK, 0.09 * a)
-    ctx!.beginPath()
-    for (let k = 1; k <= 5; k++) {
-      const r = (skyRadius * k) / 5
-      ctx!.moveTo(r, 0)
-      ctx!.arc(0, 0, r, 0, TAU)
-    }
-    ctx!.stroke()
-
-    const rInner = 0.1 * skyRadius
-    ctx!.strokeStyle = rgba(INK, 0.12 * a)
-    ctx!.beginPath()
-    for (let i = 0; i < 24; i += 6) {
-      const theta = (i * TAU) / 24
-      const c = Math.cos(theta)
-      const s = Math.sin(theta)
-      ctx!.moveTo(c * rInner, s * rInner)
-      ctx!.lineTo(c * skyRadius, s * skyRadius)
-    }
-    ctx!.stroke()
-
-    ctx!.setLineDash([1.5, 4])
-    ctx!.strokeStyle = rgba(INK, 0.08 * a)
-    ctx!.beginPath()
-    for (let i = 0; i < 24; i++) {
-      if (i % 6 === 0)
-        continue
-      const theta = (i * TAU) / 24
-      const c = Math.cos(theta)
-      const s = Math.sin(theta)
-      ctx!.moveTo(c * rInner, s * rInner)
-      ctx!.lineTo(c * skyRadius, s * skyRadius)
-    }
-    ctx!.stroke()
-    ctx!.setLineDash([])
-
-    ctx!.font = `italic 11px ${CHART_FONT}`
-    ctx!.fillStyle = rgba(INK, 0.32 * a)
-    ctx!.textAlign = 'center'
-    ctx!.textBaseline = 'middle'
-    const labelR = 0.8 * skyRadius + 12
-    for (let i = 0; i < 24; i += 2) {
-      const theta = (i * TAU) / 24
-      ctx!.save()
-      ctx!.rotate(theta)
-      ctx!.translate(labelR, 0)
-      // 极点在上方，屏幕上看得见的都是下半圈：下半圈的字反过来写，从圈外看才是正的
-      ctx!.rotate(Math.sin(angle + theta) > 0 ? -Math.PI / 2 : Math.PI / 2)
-      ctx!.fillText(`${i}h`, 0, 0)
-      ctx!.restore()
-    }
-
-    // 银河虚线边界与拉丁文标注
-    ctx!.setLineDash([1, 5])
-    ctx!.strokeStyle = rgba(INK, 0.1 * a)
-    ctx!.lineWidth = 0.7
-    ctx!.beginPath()
-    for (const k of [0.5, 0.7]) {
-      const r = skyRadius * k
-      ctx!.moveTo(r, 0)
-      ctx!.arc(0, 0, r, 0, TAU)
-    }
-    ctx!.stroke()
-    ctx!.setLineDash([])
-
-    const bandR = 0.6 * skyRadius
-    if (bandR > 0) {
-      ctx!.font = `italic 13px ${CHART_FONT}`
-      ctx!.fillStyle = rgba(INK, 0.28 * a)
-      let theta = 0.35
-      for (const ch of 'V I A   L A C T E A') {
-        const step = (ctx!.measureText(ch).width + 4) / bandR
-        ctx!.save()
-        ctx!.rotate(theta + step / 2)
-        ctx!.translate(bandR, 0)
-        ctx!.rotate(Math.sin(angle + theta + step / 2) > 0 ? -Math.PI / 2 : Math.PI / 2)
-        ctx!.fillText(ch, 0, 0)
-        ctx!.restore()
-        theta += step
-      }
-    }
-
-    ctx!.restore()
-
-    // 2. 星座线
+    // 1. 星座线（按组呼吸）
     if (chains.length > 0) {
-      ctx!.strokeStyle = rgba(INK, 0.55 * a)
       ctx!.lineWidth = 0.9
-      ctx!.beginPath()
       for (const group of chains) {
+        const breath = animate ? 0.7 + 0.3 * Math.sin(0.35 * time + group.phase) : 1
+        ctx!.strokeStyle = rgba(INK, 0.55 * breath * a)
+        ctx!.beginPath()
         for (const edge of group.edges) {
           const p = stars[edge.a]
           const q = stars[edge.b]
           ctx!.moveTo(px + p.x * cos - p.y * sin, py + p.x * sin + p.y * cos)
           ctx!.lineTo(px + q.x * cos - q.y * sin, py + q.x * sin + q.y * cos)
         }
+        ctx!.stroke()
       }
-      ctx!.stroke()
     }
 
-    // 3. 暗星（取三分之一保持纸面疏朗）
+    // 2. 暗星（取三分之一保持纸面疏朗）
     ctx!.fillStyle = rgba(INK, 0.45 * a)
     ctx!.beginPath()
     stars.forEach((s, i) => {
@@ -560,7 +471,7 @@ if (canvas && ctx) {
     })
     ctx!.fill()
 
-    // 4. 中等星
+    // 3. 中等星
     ctx!.fillStyle = rgba(INK, 0.82 * a)
     ctx!.beginPath()
     for (const s of activeStars) {
@@ -576,7 +487,7 @@ if (canvas && ctx) {
     }
     ctx!.fill()
 
-    // 5. 亮星（先挖纸色留白再画墨点，主星带八道铜版芒线）
+    // 4. 亮星（先挖纸色留白再画墨点，主星带八道铜版芒线）
     for (const s of activeStars) {
       if (s.kind < 2)
         continue
@@ -625,7 +536,7 @@ if (canvas && ctx) {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx!.clearRect(0, 0, width, height)
     if (ink > 0.002)
-      drawChart()
+      drawChart(now)
     if (intensity <= 0)
       return
 
@@ -832,10 +743,10 @@ if (canvas && ctx) {
   function frame(now: number) {
     raf = 0
 
-    // 文章页与普通页在静止过渡完成后降到约 30fps；白天星图静止后降到约 15fps
+    // 文章页与普通页、以及白天星图，在过渡完成后都降到约 30fps
     const lowFpsNight = target > 0 && target < 0.5 && intensity === target && warpStart === 0 && introStart === 0
     const lowFpsDay = target === 0 && inkTarget > 0 && ink === inkTarget && intensity === 0 && warpStart === 0
-    const minInterval = lowFpsDay ? 66 : lowFpsNight ? 32 : 0
+    const minInterval = lowFpsDay || lowFpsNight ? 32 : 0
     if (minInterval > 0 && lastDraw && now - lastDraw < minInterval) {
       raf = requestAnimationFrame(frame)
       return
@@ -927,24 +838,16 @@ if (canvas && ctx) {
   }
 
   /** 页面或明暗主题变了：调整星光强度，必要时启动动画 */
-  function refresh() {
+  function refresh(event?: Event) {
     currentPage = document.querySelector('.page')?.getAttribute('data-page') ?? 'page'
     const dark = root.classList.contains('dark')
     animate = !reduce.matches
     target = dark ? (LEVELS[currentPage] ?? 0.42) : 0
     inkTarget = dark ? 0 : (INK_LEVELS[currentPage] ?? 0)
-    if (root.classList.contains('theme-vt')) {
-      // 主题切换是一圈圆形揭幕，新旧两张截图里都要是完整的一幕：
-      // 渐变中的星空会在揭幕结束的那一瞬突然跳出来，所以这里直接到位
-      intensity = target
-      ink = inkTarget
-      meteors = []
-      nextMeteorAt = 0
-      if (target > 0) {
-        introStart = 0
-        introDone = true
-      }
-      draw(performance.now())
+    // 日夜切换是原地渐变：星光与墨线各自缓动过去；切到夜里不再重放开场
+    if (event?.type === 'theme-change' && dark) {
+      introStart = 0
+      introDone = true
     }
 
     bindEnter()

@@ -1,0 +1,41 @@
+---
+import { GLYPHS, type GlyphName } from '../lib/glyphs'
+
+/**
+ * 首页飘着的五件小物。白天是纸上的墨线简笔画，夜里化成五颗颜色各异的大星
+ * （红巨星、绿星、蓝白星、紫星、金星），切换明暗时在原地互相变过去。
+ * 点页面进入时间线时，它们一起向四面飞散。
+ */
+const things: { glyph: GlyphName, star: string }[] = [
+  { glyph: 'penrose', star: 'red' },
+  { glyph: 'ladder', star: 'green' },
+  { glyph: 'door', star: 'blue' },
+  { glyph: 'eye', star: 'violet' },
+  { glyph: 'key', star: 'gold' },
+]
+---
+
+<div class="drifters" aria-hidden="true">
+  {things.map(thing => (
+    <div class="drifter" data-glyph={thing.glyph} data-star={thing.star}>
+      <span class="drifter__orb"></span>
+      <svg class="drifter__glyph" viewBox="0 0 48 48">
+        <g filter="url(#drifter-wobble)">
+          <path class="drifter__halo" d={GLYPHS[thing.glyph]} />
+          <path class="drifter__ink" d={GLYPHS[thing.glyph]} />
+        </g>
+      </svg>
+    </div>
+  ))}
+
+  <svg width="0" height="0" style="position: absolute">
+    <filter id="drifter-wobble" x="-50%" y="-60%" width="200%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+</div>
+
+<script>
+  import '../scripts/drifters'
+</script>

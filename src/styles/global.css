@@ -212,18 +212,22 @@ html.dark .page:not([data-page='home'])::before {
   z-index: 3;
 }
 
-/* 日夜切换：新主题从按钮处圆形铺开。只作用于主题切换，不影响换页的过渡 */
-html.theme-vt::view-transition-old(root),
-html.theme-vt::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html.theme-vt,
-html.theme-vt *,
-html.theme-vt *::before,
-html.theme-vt *::after {
-  transition: none !important;
+/* 日夜切换：整页原地渐变。星空画布自己在两种画法之间交叉淡入淡出，
+   这里让底色、文字、线条和纸纹跟着一起慢慢换过去 */
+html.theme-fade body,
+html.theme-fade body::before,
+html.theme-fade body *,
+html.theme-fade body *::before,
+html.theme-fade body *::after {
+  transition:
+    background-color 1s var(--ease),
+    color 1s var(--ease),
+    border-color 1s var(--ease),
+    fill 1s var(--ease),
+    stroke 1s var(--ease),
+    box-shadow 1s var(--ease),
+    opacity 1s var(--ease),
+    transform 1.2s var(--ease) !important;
 }
 
 /* ───────── 顶栏（时间线、404；文章页只在窄屏出现） ───────── */
@@ -358,140 +362,176 @@ html:not(.dark) .home::before {
   isolation: isolate;
 }
 
-/* ───────── 白天的首页图版 ─────────
-   一圈带刻度的环围着头像和简介，环上走着几件线描小物。夜里整块隐去，换成文章星。 */
+/* ───────── 首页飘着的五件小物 ─────────
+   白天是墨线简笔画，夜里化成五颗颜色各异的大星；位置由脚本逐帧摆放 */
 
-.plate {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  /* 默认 850×442，由脚本按视口宽度自适应调整 */
-  width: var(--plate-w, 850px);
-  height: var(--plate-h, 442px);
-  margin: calc(var(--plate-h, 442px) / -2) 0 0 calc(var(--plate-w, 850px) / -2);
+.drifters {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
   pointer-events: none;
-  transition:
-    opacity 0.5s var(--ease),
-    visibility 0.5s;
 }
 
-html.dark .plate {
-  opacity: 0;
-  visibility: hidden;
+.drifter {
+  --size: 46px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  will-change: transform, opacity;
 }
 
-/* 屏幕太矮、环包不住简介时（由脚本判断）不画 */
-.plate--off {
-  display: none;
-}
-
-/* 环以真实像素绘制，随视口重算尺寸 */
-.plate__ring {
+.drifter__glyph {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
   fill: none;
-  stroke: var(--ink);
-}
-
-.plate__ring ellipse {
-  vector-effect: non-scaling-stroke;
-}
-
-.plate__limb {
-  stroke-width: 1px;
-}
-
-.plate__limb--inner {
-  opacity: 0.4;
-}
-
-/* 刻度：一条粗线按虚线切开，每一段就是一道垂直于环的短线 */
-.plate__ticks {
-  stroke-width: 5px;
-  opacity: 0.55;
-}
-
-.plate__ticks--major {
-  stroke-width: 10px;
-  opacity: 1;
-}
-
-.plate__thing {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--thing, 48px);
-  height: var(--thing, 48px);
-  overflow: visible;
-  fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-  /* 路径坐标以物件自己的位置为原点，所以这里不加外边距；居中交给默认的锚点（中心） */
-  /* 轨道写成绝对坐标的路径：ellipse() 里的百分比在部分浏览器会按物件自己的尺寸算 */
-  offset-path: var(--plate-orbit, path('M850 221A425 221 0 1 1 0 221A425 221 0 1 1 850 221'));
-  offset-rotate: 0deg;
-  offset-distance: calc(var(--at) * 1%);
-  animation: plate-orbit 1200s linear infinite;
-  animation-delay: calc(var(--at) * -12s);
+  transition:
+    opacity 1s var(--ease),
+    transform 1.2s var(--ease);
 }
 
-@keyframes plate-orbit {
-  from {
-    offset-distance: 0%;
-  }
-
-  to {
-    offset-distance: 100%;
-  }
-}
-
-/* 先垫一道纸色的宽线：环从物件背后穿过时，在线条交叠处断开 */
-.plate__halo {
+/* 先垫一道纸色的宽线：星座线从物件背后穿过时，在线条交叠处断开 */
+.drifter__halo {
   stroke: var(--bg);
   stroke-width: 7;
 }
 
-.plate__ink {
+.drifter__ink {
   stroke: var(--ink);
   stroke-width: 1.2;
 }
 
-.plate__num {
-  fill: var(--ink-3);
-  stroke: none;
-  font: italic 10px var(--font-serif);
-  letter-spacing: 0.05em;
+html.dark .drifter__glyph {
+  opacity: 0;
+  transform: scale(0.3) rotate(-40deg);
 }
 
-.plate__thing > g {
+/* 夜里的大星：一颗带高光的球，外面一圈同色的光 */
+.drifter__orb {
+  --orb: 40px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orb);
+  height: var(--orb);
+  margin: calc(var(--orb) / -2) 0 0 calc(var(--orb) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--hi) 0%, var(--mid) 30%, var(--deep) 68%, var(--rim) 100%);
+  box-shadow:
+    0 0 calc(var(--orb) * 0.35) calc(var(--orb) * 0.04) var(--glow),
+    0 0 calc(var(--orb) * 1.4) calc(var(--orb) * 0.1) var(--halo);
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 1s var(--ease),
+    transform 1.3s var(--ease);
+}
+
+html.dark .drifter__orb {
+  opacity: 1;
+  transform: scale(1);
+  animation: orb-breathe 7s ease-in-out infinite;
+}
+
+@keyframes orb-breathe {
+  50% {
+    filter: brightness(1.18) saturate(1.1);
+  }
+}
+
+.drifter[data-star='red'] .drifter__orb {
+  --orb: 58px;
+  --hi: #ffe0c2;
+  --mid: #ff8a52;
+  --deep: #d23a1c;
+  --rim: #5e110a;
+  --glow: rgba(255, 112, 64, 0.6);
+  --halo: rgba(255, 90, 50, 0.16);
+}
+
+.drifter[data-star='green'] .drifter__orb {
+  --orb: 36px;
+  --hi: #effff0;
+  --mid: #8ae8a0;
+  --deep: #2f9e63;
+  --rim: #0b3a26;
+  --glow: rgba(120, 236, 160, 0.5);
+  --halo: rgba(90, 220, 140, 0.14);
+}
+
+.drifter[data-star='blue'] .drifter__orb {
+  --orb: 30px;
+  --hi: #ffffff;
+  --mid: #c6dcff;
+  --deep: #5f8ae6;
+  --rim: #1a2c6a;
+  --glow: rgba(160, 196, 255, 0.6);
+  --halo: rgba(130, 170, 255, 0.16);
+}
+
+.drifter[data-star='violet'] .drifter__orb {
+  --orb: 42px;
+  --hi: #f7ecff;
+  --mid: #c8a2ff;
+  --deep: #7b4fd6;
+  --rim: #2a145e;
+  --glow: rgba(196, 156, 255, 0.5);
+  --halo: rgba(170, 130, 255, 0.14);
+}
+
+.drifter[data-star='gold'] .drifter__orb {
+  --orb: 26px;
+  --hi: #fffbea;
+  --mid: #ffdc82;
+  --deep: #dc9c2c;
+  --rim: #5e3b08;
+  --glow: rgba(255, 214, 128, 0.6);
+  --halo: rgba(255, 200, 100, 0.16);
+}
+
+@media (max-width: 639px) {
+  .drifter {
+    --size: 34px;
+  }
+
+  .drifter__orb {
+    zoom: 0.72;
+  }
+}
+
+.drifter__glyph > g {
   transform-box: view-box;
 }
 
-.plate__thing[data-glyph='eye'] > g {
+.drifter[data-glyph='eye'] .drifter__glyph > g {
   transform-origin: 24px 24px;
   animation: glyph-blink 7s infinite;
 }
 
-.plate__thing[data-glyph='key'] > g {
+.drifter[data-glyph='key'] .drifter__glyph > g {
   transform-origin: 15px 24px;
   animation: glyph-swing 9s 2s infinite;
 }
 
-.plate__thing[data-glyph='door'] > g {
+.drifter[data-glyph='door'] .drifter__glyph > g {
   transform-origin: 16px 24px;
   animation: glyph-door 11s 4s infinite;
 }
 
-.plate__thing[data-glyph='ladder'] > g {
+.drifter[data-glyph='ladder'] .drifter__glyph > g {
   transform-origin: 24px 24px;
   animation: glyph-bob 6s 1s infinite;
 }
 
-.plate__thing[data-glyph='penrose'] > g {
+.drifter[data-glyph='penrose'] .drifter__glyph > g {
   transform-origin: 24px 27.05px;
   animation: glyph-turn 13s 3s infinite;
 }
@@ -678,18 +718,6 @@ html:not(.dark) .profile__bio::after {
   transition: visibility 0s;
 }
 
-/* 白天窄屏隐藏文章星，宽屏展示墨色雕刻星 */
-@media (max-width: 1099px) {
-  html:not(.dark) .beacons {
-    visibility: hidden;
-    transition: visibility 0s 0.8s;
-  }
-
-  html:not(.dark) .beacon__link {
-    pointer-events: none;
-  }
-}
-
 .beacons__sky {
   position: absolute;
   inset: 0;
@@ -819,7 +847,7 @@ html:not(.dark) .beacon__label[data-side='left']::before {
 /* 横着拿的手机：头像和简介已经占满屏幕，没有地方放星星和图版 */
 @media (max-height: 520px) {
   .beacons,
-  .plate {
+  .drifters {
     display: none;
   }
 }
@@ -1974,9 +2002,9 @@ html.dark .zoom.is-open .zoom__img {
     animation-duration: 0.01ms !important;
   }
 
-  /* 图版上的物件停在各自的位置上，不绕圈 */
-  .plate__thing,
-  .plate__thing > g {
+  /* 飘着的物件停在各自的位置上，不眨眼、不晃 */
+  .drifter__glyph > g,
+  .drifter__orb {
     animation: none !important;
   }
 
