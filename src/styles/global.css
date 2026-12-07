@@ -29,7 +29,10 @@
   --measure: 44rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  color-scheme: light;
+  /* 白天也声明支持 dark：手机系统是深色时，Chrome / Edge 等会对只声明 light 的
+     页面「自动变暗」，把羊皮纸反成橄榄褐、墨线反成米白。声明自带深色后它们就不插手。
+     颜色全由上面的变量给定，所以这里不会让白天真的变暗。 */
+  color-scheme: light dark;
 }
 
 html.dark {

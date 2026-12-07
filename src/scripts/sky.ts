@@ -531,8 +531,8 @@ if (canvas && ctx) {
 
     // 2. 星座线
     if (chains.length > 0) {
-      ctx!.strokeStyle = rgba(INK, 0.32 * a)
-      ctx!.lineWidth = 0.7
+      ctx!.strokeStyle = rgba(INK, 0.55 * a)
+      ctx!.lineWidth = 0.9
       ctx!.beginPath()
       for (const group of chains) {
         for (const edge of group.edges) {
@@ -546,7 +546,7 @@ if (canvas && ctx) {
     }
 
     // 3. 暗星（取三分之一保持纸面疏朗）
-    ctx!.fillStyle = rgba(INK, 0.3 * a)
+    ctx!.fillStyle = rgba(INK, 0.45 * a)
     ctx!.beginPath()
     stars.forEach((s, i) => {
       if (s.kind !== 0 || i % 3 !== 0)
@@ -561,14 +561,14 @@ if (canvas && ctx) {
     ctx!.fill()
 
     // 4. 中等星
-    ctx!.fillStyle = rgba(INK, 0.62 * a)
+    ctx!.fillStyle = rgba(INK, 0.82 * a)
     ctx!.beginPath()
     for (const s of activeStars) {
       if (s.kind !== 1)
         continue
       const x = px + s.x * cos - s.y * sin
       const y = py + s.x * sin + s.y * cos
-      const r = s.r * 0.9
+      const r = s.r * 1.05
       if (x < -r - 2 || x > width + r + 2 || y < -r - 2 || y > height + r + 2)
         continue
       ctx!.moveTo(x + r, y)
