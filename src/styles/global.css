@@ -212,7 +212,24 @@ html.dark .page:not([data-page='home'])::before {
   z-index: 3;
 }
 
-/* 日夜切换：整页原地渐变。星空画布自己在两种画法之间交叉淡入淡出，
+/* 日夜切换有两种，随机出现（见 ThemeToggle）：
+   大多数时候新主题从按钮处圆形铺开；偶尔整页原地渐变 */
+
+/* 圆形揭幕：只作用于主题切换，不影响换页的过渡 */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-vt,
+html.theme-vt *,
+html.theme-vt *::before,
+html.theme-vt *::after {
+  transition: none !important;
+}
+
+/* 原地渐变：星空画布自己在两种画法之间交叉淡入淡出，
    这里让底色、文字、线条和纸纹跟着一起慢慢换过去 */
 html.theme-fade body,
 html.theme-fade body::before,
