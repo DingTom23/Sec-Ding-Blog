@@ -728,6 +728,12 @@ function init() {
 
   window.addEventListener('theme-change', () => {
     dark = document.documentElement.classList.contains('dark')
+    if (document.documentElement.classList.contains('theme-vt')) {
+      // 圆形揭幕：截图里就要是新主题下的最终样子，揭幕结束后才不会跳
+      night = dark ? 1 : 0
+      advance(0)
+      render()
+    }
     if (reduce.matches)
       still()
     else

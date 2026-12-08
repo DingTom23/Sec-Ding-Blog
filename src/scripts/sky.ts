@@ -844,10 +844,20 @@ if (canvas && ctx) {
     animate = !reduce.matches
     target = dark ? (LEVELS[currentPage] ?? 0.42) : 0
     inkTarget = dark ? 0 : (INK_LEVELS[currentPage] ?? 0)
-    // 日夜切换是原地渐变：星光与墨线各自缓动过去；切到夜里不再重放开场
+    // 切到夜里不再重放开场
     if (event?.type === 'theme-change' && dark) {
       introStart = 0
       introDone = true
+    }
+    if (root.classList.contains('theme-vt')) {
+      // 圆形揭幕：新旧两张截图里都要是完整的一幕，
+      // 渐变中的星空会在揭幕结束的那一瞬突然跳出来，所以这里直接到位；
+      // 原地渐变时则让星光与墨线各自缓动过去
+      intensity = target
+      ink = inkTarget
+      meteors = []
+      nextMeteorAt = 0
+      draw(performance.now())
     }
 
     bindEnter()
