@@ -5,6 +5,7 @@ import '@fontsource/noto-serif-sc/600.css'
 import 'katex/dist/katex.min.css'
 import '../styles/global.css'
 import Starfield from '../components/Starfield.astro'
+import Terminal from '../components/Terminal.astro'
 import { SITE } from '../config'
 
 interface Props {
@@ -69,5 +70,6 @@ const ogImage = new URL(SITE.author.avatar, SITE.url).href
     <div class="page" data-page={page}>
       <slot />
     </div>
+    <Terminal />
   </body>
 </html>

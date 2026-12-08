@@ -1,0 +1,52 @@
+---
+import { CATEGORIES } from '../config'
+import { getPosts } from '../lib/posts'
+
+/**
+ * 终端彩蛋：按 ` 键（手机上点首页的简介）弹出一个小终端。
+ * 文章按分类文件夹摆成一棵目录树，可以 ls / cd / cat；另有几个小彩蛋命令。
+ * 数据在构建时写进页面，脚本只读这份 JSON。
+ */
+const posts = await getPosts()
+const data = {
+  labels: Object.fromEntries(CATEGORIES.map(category => [category.id, category.label])),
+  posts: posts.map(post => ({
+    path: post.slug.split('/'),
+    title: post.title,
+    url: post.url,
+    date: post.date.toISOString().slice(0, 10),
+    excerpt: post.excerpt,
+  })),
+}
+---
+
+<div class="term" data-term hidden>
+  <div class="term__panel" role="dialog" aria-modal="true" aria-label="终端">
+    <div class="term__bar">
+      <span class="term__title">dingtom@blog — sh</span>
+      <button class="term__close" type="button" data-term-close aria-label="关闭终端">×</button>
+    </div>
+    <div class="term__screen" data-term-screen>
+      <div class="term__out" data-term-out aria-live="polite"></div>
+      <label class="term__line">
+        <span class="term__prompt" data-term-prompt></span>
+        <input
+          class="term__input"
+          data-term-input
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-label="输入命令"
+        />
+      </label>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" data-term-data set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+
+<script>
+  import '../scripts/terminal'
+</script>
