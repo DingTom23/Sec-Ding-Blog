@@ -13,7 +13,7 @@ import { SITE } from '../config'
     fetchpriority="high"
   />
   <h1 class="profile__name">{SITE.author.name}</h1>
-  <p class="profile__bio">{SITE.author.bio}</p>
+  <p class="profile__bio" data-term-open title="打开终端（也可以按 ` 键）">{SITE.author.bio}<span class="profile__caret" aria-hidden="true"></span></p>
   <ul class="profile__links">
     {SITE.social.map(item => (
       <li>
