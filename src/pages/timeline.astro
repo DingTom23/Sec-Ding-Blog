@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from '../components/ThemeToggle.astro'
+import SearchButton from '../components/SearchButton.astro'
 import { SITE, categoryLabel } from '../config'
 import Base from '../layouts/Base.astro'
 import { formatDate, getPosts, groupByYear } from '../lib/posts'
@@ -11,7 +12,10 @@ const years = groupByYear(posts)
 <Base title="时间线" description={`${SITE.title}的全部文章，按时间排列。`} page="timeline">
   <header class="topbar topbar--plain">
     <a class="topbar__title" href="/">{SITE.title}</a>
-    <ThemeToggle />
+    <span class="topbar__tools">
+      <SearchButton />
+      <ThemeToggle />
+    </span>
   </header>
 
   <main class="timeline" id="main">

@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from '../components/ThemeToggle.astro'
+import SearchButton from '../components/SearchButton.astro'
 import { SITE } from '../config'
 import Base from '../layouts/Base.astro'
 import { GLYPHS } from '../lib/glyphs'
@@ -8,7 +9,10 @@ import { GLYPHS } from '../lib/glyphs'
 <Base title="页面不存在" description="这里没有东西。" page="page">
   <header class="topbar topbar--plain">
     <a class="topbar__title" href="/">{SITE.title}</a>
-    <ThemeToggle />
+    <span class="topbar__tools">
+      <SearchButton />
+      <ThemeToggle />
+    </span>
   </header>
 
   <main class="plain" id="main">

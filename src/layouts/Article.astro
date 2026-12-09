@@ -1,5 +1,6 @@
 ---
 import Sidebar from '../components/Sidebar.astro'
+import SearchButton from '../components/SearchButton.astro'
 import ThemeToggle from '../components/ThemeToggle.astro'
 import Base from './Base.astro'
 import { SITE, categoryLabel } from '../config'
@@ -33,7 +34,10 @@ const { prev, next } = siblings(posts, post)
         </svg>
       </button>
       <a class="topbar__title" href="/">{SITE.author.name}</a>
-      <ThemeToggle />
+      <span class="topbar__tools">
+        <SearchButton />
+        <ThemeToggle />
+      </span>
     </header>
 
     <main class="article" id="main">

@@ -1,4 +1,5 @@
 ---
+import SearchButton from './SearchButton.astro'
 import ThemeToggle from './ThemeToggle.astro'
 import TreeNode from './TreeNode.astro'
 import { SITE } from '../config'
@@ -24,7 +25,10 @@ const { tree, current } = Astro.props
 
   <div class="sidebar__foot">
     <a class="sidebar__link" href="/timeline/">时间线</a>
-    <ThemeToggle />
+    <span class="topbar__tools">
+      <SearchButton />
+      <ThemeToggle />
+    </span>
   </div>
 </aside>
 

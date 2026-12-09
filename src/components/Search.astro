@@ -1,0 +1,40 @@
+---
+import { GLYPHS } from '../lib/glyphs'
+
+/**
+ * 站内搜索：按 / 或 Ctrl+K，或点放大镜按钮，弹出一张「星表」。
+ * 索引（/search.json）第一次打开时才取。
+ */
+---
+
+<div class="seek" data-seek hidden>
+  <div class="seek__panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+    <label class="seek__field">
+      <svg class="seek__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6" />
+        <path d="M15 15l5 5" />
+      </svg>
+      <input
+        class="seek__input"
+        data-seek-input
+        type="search"
+        placeholder="搜索标题、标签和正文……"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="搜索文章"
+        aria-controls="seek-results"
+      />
+      <kbd class="seek__esc">Esc</kbd>
+    </label>
+    <p class="seek__status" data-seek-status aria-live="polite"></p>
+    <ol class="seek__list" id="seek-results" data-seek-list role="listbox"></ol>
+  </div>
+</div>
+
+<template id="seek-star">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d={GLYPHS.star} /></svg>
+</template>
+
+<script>
+  import '../scripts/search'
+</script>
