@@ -1604,6 +1604,194 @@ html.dark .startoc__item.is-active .startoc__mark svg {
   }
 }
 
+/* ───────── 窄屏的目录：右下角一颗星 + 底部星表 ───────── */
+
+.tocfab {
+  display: none;
+}
+
+@media (max-width: 1099px) {
+  .tocfab:not([hidden]) {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 12;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--paper), var(--bg);
+    box-shadow: 0 0.4rem 1.2rem rgba(27, 26, 23, 0.18);
+    color: var(--accent);
+    cursor: pointer;
+  }
+}
+
+html.dark .tocfab {
+  background: #0a0d13;
+  border-color: rgba(233, 201, 138, 0.2);
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.5);
+}
+
+/* 外圈：淡淡一圈底，强调色按读过的比例走一圈 */
+.tocfab__ring {
+  position: absolute;
+  inset: 0.2rem;
+  width: calc(100% - 0.4rem);
+  height: calc(100% - 0.4rem);
+  transform: rotate(-90deg);
+  fill: none;
+  stroke-width: 2;
+}
+
+.tocfab__track {
+  stroke: var(--rule);
+}
+
+.tocfab__progress {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--progress, 0));
+  transition: stroke-dashoffset 0.2s linear;
+}
+
+.tocfab__star {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+html.dark .tocfab__star {
+  filter: drop-shadow(0 0 3px rgba(233, 201, 138, 0.7));
+}
+
+.tocsheet {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(27, 26, 23, 0);
+  transition: background 0.25s;
+}
+
+.tocsheet[hidden] {
+  display: none;
+}
+
+.tocsheet.is-open {
+  background: rgba(27, 26, 23, 0.25);
+}
+
+html.dark .tocsheet.is-open {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.tocsheet__panel {
+  width: min(36rem, 100%);
+  max-height: 70vh;
+  max-height: 70svh;
+  overflow-y: auto;
+  padding: 0.6rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  border: 1px solid var(--rule-2);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--paper), var(--bg);
+  box-shadow: 0 -1rem 3rem rgba(27, 26, 23, 0.2);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  transform: translateY(100%);
+  transition: transform 0.26s var(--ease);
+}
+
+html.dark .tocsheet__panel {
+  background: #06080c;
+  border-color: rgba(233, 201, 138, 0.2);
+}
+
+.tocsheet.is-open .tocsheet__panel {
+  transform: none;
+}
+
+/* 顶上一道小横条，像能往下拖的抽屉 */
+.tocsheet__title {
+  position: sticky;
+  top: -0.6rem;
+  z-index: 2;
+  margin: -0.6rem -1.25rem 0.4rem;
+  padding: 1.1rem 1.25rem 0.6rem;
+  background: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+}
+
+.tocsheet__title::before {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  left: 50%;
+  width: 2.2rem;
+  height: 3px;
+  margin-left: -1.1rem;
+  border-radius: 3px;
+  background: var(--rule-2);
+}
+
+.tocsheet__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 星座线：贯穿整列星 */
+.tocsheet__list::before {
+  content: '';
+  position: absolute;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  left: calc(0.5rem - 0.5px);
+  width: 1px;
+  background: var(--rule-2);
+}
+
+/* 底部星表里标题总是写出来，不做悬停浮层 */
+.tocsheet .startoc__item a {
+  padding: 0.5rem 0;
+}
+
+.tocsheet .startoc__label {
+  position: static;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 1;
+  transform: none;
+  white-space: normal;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.tocsheet .startoc__mark {
+  height: 1.35rem;
+  margin-left: 0;
+}
+
+.tocsheet .startoc__item--h3 a {
+  padding-left: 1.1rem;
+}
+
+.tocsheet .startoc__item--h3 .startoc__mark {
+  margin-left: -1.1rem;
+}
+
 /* ───────── 章首星标与题记 ───────── */
 
 .prose h2::before {
