@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>DingTom的博客</title>
+  <subtitle>记录我的学习和生活</subtitle>
+  <link href="https://blog.dingtom.xyz/atom.xml" rel="self"/>
+  <link href="https://blog.dingtom.xyz/"/>
+  <id>https://blog.dingtom.xyz/</id>
+  <updated>2026-12-05T08:53:08.000Z</updated>
+  <author><name>DingTom</name></author>
+  <entry>
+    <title>第 04 课｜主频、CPI、指令数与执行时间</title>
+    <link href="https://blog.dingtom.xyz/posts/computer-organization/lesson-04/"/>
+    <id>https://blog.dingtom.xyz/posts/computer-organization/lesson-04/</id>
+    <published>2026-12-05T08:53:08.000Z</published>
+    <updated>2026-12-05T08:53:08.000Z</updated>
+    <summary type="text">从这节课开始，我们正式进入计算题啦，呱唧呱唧。 假设两台计算机分别使用 3 GHz 和 4 GHz 的 CPU，那么主频更高的计算机一定运行得更快吗？ 好吧你可能也不知道啥是主频，哈哈，没关系！ 不过答案是： 不一定 。我们需要建立一套完整的性能评价模型。 一、响应时间与吞吐量 …</summary>
+    <category term="计算机组成原理"/>
+  </entry>
+  <entry>
+    <title>第 05 课｜MIPS、FLOPS、基准程序与性能比较</title>
+    <link href="https://blog.dingtom.xyz/posts/computer-organization/lesson-05/"/>
+    <id>https://blog.dingtom.xyz/posts/computer-organization/lesson-05/</id>
+    <published>2026-12-05T08:53:08.000Z</published>
+    <updated>2026-12-05T08:53:08.000Z</updated>
+    <summary type="text">MIPS = Million Instructions Per Second。 即每秒执行的百万条机器指令数量。 公式： $$ \boxed{ MIPS = \frac{IC}{T \times 10^6} } $$ 这里 \(f\) 使用 \(Hz\)。 例如： CPU 主频为…</summary>
+    <category term="计算机组成原理"/>
+  </entry>
+  <entry>
+    <title>第 06 课｜二进制、十六进制与小数转换</title>
+    <link href="https://blog.dingtom.xyz/posts/computer-organization/lesson-06/"/>
+    <id>https://blog.dingtom.xyz/posts/computer-organization/lesson-06/</id>
+    <published>2026-12-05T08:53:08.000Z</published>
+    <updated>2026-12-05T08:53:08.000Z</updated>
+    <summary type="text">从这一章开始，我们要研究计算机如何用有限的二进制位表示数据，以及如何通过硬件完成运算。 任何一种位置计数制，本质上都是将每一位数字乘以对应的位权（Positional Weight），再求和。 例如十进制： $$ 123 = 1 \times 10^2 + 2 \times 10…</summary>
+    <category term="计算机组成原理"/>
+  </entry>
+  <entry>
+    <title>第 07 课｜原码、反码、补码、移码</title>
+    <link href="https://blog.dingtom.xyz/posts/computer-organization/lesson-07/"/>
+    <id>https://blog.dingtom.xyz/posts/computer-organization/lesson-07/</id>
+    <published>2026-12-05T08:53:08.000Z</published>
+    <updated>2026-12-05T08:53:08.000Z</updated>
+    <summary type="text">上一课我们解决了如何用二进制表示数字，但还有一个问题：计算机怎样表示负数？ 真值（True Value）：实际的数学数值，例如 −37。 机器数（Machine Number）：按照某种编码规则存储在计算机中的位串。 同一个真值可以有不同的机器数编码，同一个机器数也可以按照不同规…</summary>
+    <category term="计算机组成原理"/>
+  </entry>
+  <entry>
+    <title>第 08 课｜C 整数转换、截断、扩展与混合比较</title>
+    <link href="https://blog.dingtom.xyz/posts/computer-organization/lesson-08/"/>
+    <id>https://blog.dingtom.xyz/posts/computer-organization/lesson-08/</id>
+    <published>2026-12-05T08:53:08.000Z</published>
+    <updated>2026-12-05T09:13:26.000Z</updated>
+    <summary type="text">这一课非常实用。你写 C/C++、看汇编、做逆向时都会遇到。 我们主要解决三个问题： 1. 不同整数类型究竟有多少位？ 2. 整数从一种位宽转换到另一种位宽时发生什么？ 3. 为什么 1 unsigned int，而不是反过来 因为 unsigned int 能表示的正整数范围，…</summary>
+    <category term="计算机组成原理"/>
+  </entry>
+  <entry>
+    <title>GM 面板和控制台：两个说法打架</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/gm-console/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/gm-console/</id>
+    <published>2026-12-05T04:15:00.000Z</published>
+    <updated>2026-12-05T04:15:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，不含敏感数据。 如果 GM 面板能用，那私服运营就方便了——发物品、改状态、开功能，全有现成的界面。 这个项目里对 GM 面板有两种说法，而且互相矛盾。这篇把这个矛盾摆出来。 路线图里写： GM 面板 ：启动参数加 Ctrl+G，零补丁可用。原厂 Te…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>审计变成了协议文档：Dollhouse.Server.dll</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/server-dll-audit/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/server-dll-audit/</id>
+    <published>2026-12-05T04:14:00.000Z</published>
+    <updated>2026-12-05T04:14:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体路由和字段已隐去，只保留结构和方法论。 做 .NET payload 审计的时候，目标是&quot;看看这 60MB 里有没有可疑的东西&quot;。 结果最重要的产出不是&quot;有没有恶意代码&quot;，而是： Dollhouse.Server.dll 反编译出来，就是完整的授权…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>死代码：RunPE 明明写了但没人调用</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/dead-runpe/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/dead-runpe/</id>
+    <published>2026-12-05T04:13:00.000Z</published>
+    <updated>2026-12-05T04:13:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体地址已隐去，只保留结构和方法论。 DOLLHOUSEK.exe 的 .text 里，有一套非常完整的 RunPE 实现： 还有配套的错误记录 lambda、调试输出、反调试提示文字。 这是教科书级别的进程镂空代码。 任何人扫一眼都会说：这是个内存加…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>三份审计：一个启动器里装了什么</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/three-audits/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/three-audits/</id>
+    <published>2026-12-05T04:12:00.000Z</published>
+    <updated>2026-12-05T04:12:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体哈希和包含的密钥已隐去，只保留结构、数字和方法论。 DOLLHOUSEK.exe ，60,976,128 字节。 它是个启动器。但 60MB 的启动器显然不正常——里面装了什么？ 围绕这个问题做了三份独立的静态审计： 1. MemLauncher …</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>全解锁就是 profile.ini 里的一行字</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/full-unlock/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/full-unlock/</id>
+    <published>2026-12-05T04:11:00.000Z</published>
+    <updated>2026-12-05T04:11:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，不含敏感数据。 一开始的思路很自然：全解锁嘛，肯定是要么改存档数据，要么服务器发一个&quot;已解锁&quot;的标记。 查下来发现完全不是。 解锁状态就是每个存档 profile.ini 里的一行： 有这一行就是全解锁；没有这一行就是原版进度。就这么简单。 模式字节在…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>LAN 房间服：三条通道和一个明文发现协议</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/lan-room-server/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/lan-room-server/</id>
+    <published>2026-12-05T04:10:00.000Z</published>
+    <updated>2026-12-05T04:10:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，不含敏感数据。 这个游戏的联机分三个通道，职责完全分开： 没有 TCP gameplay。 所有游戏内的同步都走 7777 的 UE replication。 主机玩家进图（ NetMode=Host ）之后： 生命周期有几点值得记： 派生器在某个函数…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>bots：房服里的假玩家</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/bots/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/bots/</id>
+    <published>2026-12-05T04:09:00.000Z</published>
+    <updated>2026-12-05T04:09:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，不含敏感数据。 很多游戏的 bot 是&quot;外挂一个假客户端&quot;——模拟网络包、伪造输入。 这个游戏的 bot 不是。它是 房服进程内伪造的本地登录 。 具体做法是：用一条 URL 走 GameMode 的正常 PreLogin / Login 管线： 注意…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>WebSocket 游戏服：26 个消息就够</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/websocket-server/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/websocket-server/</id>
+    <published>2026-12-05T04:08:00.000Z</published>
+    <updated>2026-12-05T04:08:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体消息名和字段已隐去，只保留结构和方法论。 游戏服入口是一个 WebSocket 路径——但实际不是 wss，是 HTTPS 升级 。 好消息：全解锁档 从来不连它 。 坏消息：原版进度档要连。 门是一个函数，它要求 IsOriginalProgre…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>ASCACHE：24MB 字节码全解</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/ascache/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/ascache/</id>
+    <published>2026-12-05T04:07:00.000Z</published>
+    <updated>2026-12-05T04:07:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体 opcode 编号已隐去，只保留结构、数字和方法论。 这个游戏是 UE5 + Angelscript 。 Angelscript 是一个嵌入式的脚本引擎，UE 有个分支叫 UnrealEngine Angelscript ，把脚本编译成字节码再预…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>自研物理栈：脂肪是真的，布料是空的</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/physics-stack/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/physics-stack/</id>
+    <published>2026-12-05T04:06:00.000Z</published>
+    <updated>2026-12-05T04:06:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，不含敏感数据。 把 cvar 表拉出来看，改造版自己造了一整套物理系统，不依赖引擎原厂实现： 规模堪比 I 社那类游戏。这是改造版最值钱的东西——比授权绕过值钱得多。 ph.Fat. 那一百多个 cvar，从名字就能看出系统的复杂度： 下垂（sag） …</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>89 件隐藏服装：IsShow 不是布尔值</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/hidden-outfits/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/hidden-outfits/</id>
+    <published>2026-12-05T04:05:00.000Z</published>
+    <updated>2026-12-05T04:05:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，不含敏感数据。 改造版有个 cvar： rehost.Wardrobe.ShowHidden ，还有对应的命令行开关。 它做的事情很简单：启动的时候遍历 TableItem 和 TableSuit ，把 IsShow 置 1，名字加 [Hidden] …</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>pak 解包：27GB 资产和一把内嵌的密钥</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/pak-extraction/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/pak-extraction/</id>
+    <published>2026-12-05T04:04:00.000Z</published>
+    <updated>2026-12-05T04:04:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体密钥值已隐去，只保留格式、数字和方法论。 UE 游戏的资源都打包在 .pak 里。这个游戏有 30 个 pak，154,953 个文件，27.3GB。 pak 的格式是 v12 ，索引用 AES 256 ECB 加密。密钥不在游戏里现找——它就在配…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>补丁工具：为什么只改 .rdata 就够了</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/rdata-patch/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/rdata-patch/</id>
+    <published>2026-12-05T04:03:00.000Z</published>
+    <updated>2026-12-05T04:03:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体偏移已隐去，只保留方案、原理和方法论。 这个游戏的补丁方案，简单到有点不真实： 改四个 .rdata 字符串槽，一共几百个字节，游戏就认我们的服务器了。 不用 hook，不用注入，不用改代码。改完之后游戏照常双击启动。 这篇讲这个方案为什么成立，以…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>自建服务器：26 个端点和宽容模式</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/self-hosted-server/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/self-hosted-server/</id>
+    <published>2026-12-05T04:02:00.000Z</published>
+    <updated>2026-12-05T04:02:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体端点路径和测试输出已隐去，只保留结构和设计思路。 授权链搞清楚之后，剩下的就是把它实现出来。 实现之前先写了一份协议规范，这份规范有个很好的习惯： 每个字段都标注来源 。 四种标注贯穿全文。这比&quot;写一份看起来权威的规范&quot;诚实得多——读的人一眼就知道…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>授权链：Ed25519 信封和四个槽位</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/auth-chain/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/auth-chain/</id>
+    <published>2026-12-05T04:01:00.000Z</published>
+    <updated>2026-12-05T04:01:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体公钥、证书和地址已隐去，只保留结构和方法论。 游戏启动之后，要先向授权服务器证明&quot;这台机器有资格玩&quot;，服务器发一张租约（lease），客户端再拿租约去换 pak 解密密钥。 整条链是： 更新通道是另一条独立的链： 两条链的根公钥都静态写在游戏二进制…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>让一款 UE 游戏脱离官方服务器</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/fallendoll/ue-game-offline/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/fallendoll/ue-game-offline/</id>
+    <published>2026-12-05T04:00:00.000Z</published>
+    <updated>2026-12-05T04:00:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体偏移、密钥和可复现细节已隐去，只保留目标、现状和方法论。 《FallenDoll / Dollhouse》（ Paralogue Win64 Shipping.exe ，UE5 + Angelscript）是一款需要连官方服务器才能玩的游戏。这个项…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>后续待办：期末考试比 VM 难搞</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/todo-exam-break/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/todo-exam-break/</id>
+    <published>2026-12-05T04:00:00.000Z</published>
+    <updated>2026-12-05T04:00:00.000Z</updated>
+    <summary type="text">先说结论：项目没凉，人也没跑，只是脑子暂时被期末考试征用了。 .upx0 段的逆向和 VM 动调，先放一放。等回家过年，看看能不能把这块硬骨头啃下来。 盘一下现在的状态，免得过完年回来忘了自己干到哪儿。 已经搞定的： 授权链、元数据解密、表链、IFix 解释器结构、协议握手、地图…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>正式版适配：把 OS 私服的偏移表搬到国服</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/os-adaptation/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/os-adaptation/</id>
+    <published>2026-12-05T03:16:00.000Z</published>
+    <updated>2026-12-05T03:16:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版。 时效声明 ：文中那 12 项 RVA 仅对 CN 3.3.0 构建有效。3.4 的换代理性验证已确认常数全部重洗——这些地址在 3.4 上全部失效，请勿直接套用。 社区那套私服支持的是国际服和测试服。国服正式版不在支持面里。 要做的事是： 把 OS …</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>公开情报盘点：3.3 的 proto 早已公开</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/osint/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/osint/</id>
+    <published>2026-12-05T03:15:30.000Z</published>
+    <updated>2026-12-05T03:15:30.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版。外链是公开资源，照录。 做这个项目之前，以为协议是最难的部分——2578 个 cmd、每个字段一个 xor key、握手要 RSA。 查完公开渠道之后发现： 3.3.0 的 wire 协议资料早就公开了，而且可以下载。 真正稀缺的是另外两样东西。 pr…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>mhypbase 和 0x3B 蓝屏</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/mhypbase-bsod/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/mhypbase-bsod/</id>
+    <published>2026-12-05T03:15:00.000Z</published>
+    <updated>2026-12-05T03:15:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体地址和驱动名已隐去，只保留结构、数字和方法论。 一是：私服会话里反作弊到底跑没跑？ 二是：调试的时候机器蓝屏了两次，stop code 0x3B 。 查到最后，这两个问题是同一件事的两面。 mhypbase.dll ，26,714,088 字节，导…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>拆开 mhy1：Oodle、AES-ECB 和一张 41,284 行的索引</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/mhy1/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/mhy1/</id>
+    <published>2026-12-05T03:14:30.000Z</published>
+    <updated>2026-12-05T03:14:30.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体密钥和 URL 已隐去，只保留格式、数字和方法论。 这个游戏的资源不在散装文件里，全在 StreamingAssets/Blocks/ 下的 .blk 里。文件名的数字是 32 位 hash，看不出内容。 格式叫 mhy1 。解开它之后，才能拿到配…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>工具链：不靠 IDA 的提取器们</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/toolchain/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/toolchain/</id>
+    <published>2026-12-05T03:14:00.000Z</published>
+    <updated>2026-12-05T03:14:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体路径已隐去，只保留工具用法和方法论。 这个项目的工具链有一条贯穿始终的纪律： 批量处理必须走 headless 副本，不能走 GUI 的 MCP 桥。 原因是 GUI 的 MCP 桥大批量会失联——IDA 在长时间高负载下会崩，桥一断，当前这一轮的…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>Cairn：给自己写的研究账本</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/cairn/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/cairn/</id>
+    <published>2026-12-05T03:13:30.000Z</published>
+    <updated>2026-12-05T03:13:30.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，不含目标相关信息。 逆向研究有一个别的领域不太有的麻烦： 判断会过期 。 &quot;这个偏移是 X&quot;——三个月后版本更新了，这句话变成错的，但引用它的下游可能还在当事实用。&quot;这个假说被证伪了&quot;——如果没记下来，下一个人会重新假设一遍，再花半天重新杀死它。 而且…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>把 83 篇笔记归位而不弄断 120 条证据锚点</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/notes-migration/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/notes-migration/</id>
+    <published>2026-12-05T03:13:00.000Z</published>
+    <updated>2026-12-05T03:13:00.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，不含目标相关信息。 notes/ 到 11 30 的时候有 83 篇笔记（根目录 72 篇 + archive 11 篇）。它们是三周里陆续攒下来的，命名和位置都带着&quot;当时正在想什么&quot;的痕迹。 问题不是乱，是 找不到 。新来一个任务，不知道该读哪篇；知…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+  <entry>
+    <title>序章链零漂移：九轮 playtest 之后</title>
+    <link href="https://blog.dingtom.xyz/posts/reverse/zzz/prologue-drift/"/>
+    <id>https://blog.dingtom.xyz/posts/reverse/zzz/prologue-drift/</id>
+    <published>2026-12-05T03:12:30.000Z</published>
+    <updated>2026-12-05T03:12:30.000Z</updated>
+    <summary type="text">本文是逆向研究笔记的公开版，具体 id 已隐去，只保留过程和结论。 私服跑通登录之后，剩下的工作没法靠静态分析推进——你得真的进游戏，看客户端怎么反应。 这套循环叫 playtest：改一处服务端配置 → 进游戏 → 看现象 → 抓包 → 定位 → 再改。九轮下来，结论是&quot;序章的…</summary>
+    <category term="逆向研究"/>
+    <category term="RE"/>
+    <category term="ghostwritten-by-AI"/>
+  </entry>
+</feed>
