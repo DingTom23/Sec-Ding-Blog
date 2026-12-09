@@ -5,6 +5,7 @@ import '@fontsource/noto-serif-sc/600.css'
 import 'katex/dist/katex.min.css'
 import '../styles/global.css'
 import Starfield from '../components/Starfield.astro'
+import Search from '../components/Search.astro'
 import Terminal from '../components/Terminal.astro'
 import { SITE } from '../config'
 
@@ -70,6 +71,7 @@ const ogImage = new URL(SITE.author.avatar, SITE.url).href
     <div class="page" data-page={page}>
       <slot />
     </div>
+    <Search />
     <Terminal />
   </body>
 </html>

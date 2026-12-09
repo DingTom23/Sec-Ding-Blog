@@ -2,6 +2,7 @@
 import Beacons from '../components/Beacons.astro'
 import Drifters from '../components/Drifters.astro'
 import Profile from '../components/Profile.astro'
+import SearchButton from '../components/SearchButton.astro'
 import ThemeToggle from '../components/ThemeToggle.astro'
 import Base from '../layouts/Base.astro'
 import { getPosts } from '../lib/posts'
@@ -11,6 +12,7 @@ const latest = (await getPosts()).slice(0, 10)
 
 <Base page="home">
   <a class="enter" href="/timeline/" aria-label="进入时间线"></a>
+  <SearchButton class="corner corner--search" />
   <ThemeToggle class="corner" />
 
   <main class="home">
