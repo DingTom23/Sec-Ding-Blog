@@ -9,9 +9,10 @@ import { buildTree, formatDate, getPosts, siblings, type Post } from '../lib/pos
 
 interface Props {
   post: Post
+  hasToc?: boolean
 }
 
-const { post } = Astro.props
+const { post, hasToc = false } = Astro.props
 const posts = await getPosts()
 const tree = buildTree(posts, post.url)
 const { prev, next } = siblings(posts, post)
@@ -26,7 +27,7 @@ const { prev, next } = siblings(posts, post)
 >
   <Sidebar tree={tree} current={post.url} />
 
-  <div class="reading">
+  <div class:list={['reading', { 'reading--toc': hasToc }]}>
     <header class="topbar">
       <button class="topbar__menu" type="button" data-nav-toggle aria-label="打开文章目录">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -249,13 +250,23 @@ const { prev, next } = siblings(posts, post)
       current = -2
       onScroll()
     }
+    // 换正文宽度时版心有 0.35 秒的过渡，星座线等它停下再量一次
+    let settle = 0
+    const onMeasure = () => {
+      onResize()
+      window.clearTimeout(settle)
+      settle = window.setTimeout(onResize, 380)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
+    window.addEventListener('measure-change', onMeasure)
     update()
 
     tocCleanup = () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('measure-change', onMeasure)
+      window.clearTimeout(settle)
       cancelAnimationFrame(frame)
     }
   }

@@ -57,6 +57,8 @@
 
   --sidebar-w: 17.5rem;
   --measure: 44rem;
+  /* 宽屏上星座目录那一列的宽度（含和正文之间的空隙） */
+  --toc-w: 15rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* 白天也声明支持 dark：手机系统是深色时，Chrome / Edge 等会对只声明 light 的
@@ -1082,9 +1084,21 @@ html:not(.dark) .beacon__label[data-side='left']::before {
   margin-left: var(--sidebar-w);
 }
 
+/* 正文宽度三档：标准 / 宽 / 更宽（侧栏底部的按钮切换） */
+html[data-width='wide'] {
+  --measure: 52rem;
+}
+
+html[data-width='wider'] {
+  --measure: 60rem;
+}
+
 .article {
   max-width: var(--measure);
   margin: 0 auto;
+  transition:
+    max-width 0.35s var(--ease),
+    margin 0.35s var(--ease);
   padding: 4.5rem 2rem 6rem;
 }
 
@@ -1448,12 +1462,24 @@ html.dark .code pre.astro-code {
 
 /* ───────── 星座目录 ───────── */
 
+/* 目录整列显示时，「正文 + 目录」一起在阅读区里居中，而不是正文居中、目录挂在右边显得偏 */
+html[data-toc='full'] .reading--toc {
+  --article-left: max(2rem, calc((100% - var(--measure) - var(--toc-w)) / 2));
+}
+
+html[data-toc='full'] .reading--toc .article {
+  margin-left: var(--article-left);
+  margin-right: 0;
+}
+
 .startoc {
   position: fixed;
   top: 50%;
-  /* 紧贴正文右缘：侧栏 + 阅读区中线 + 半个版心，再收回正文的内边距 */
-  left: calc(var(--sidebar-w) + (100vw - var(--sidebar-w) + var(--measure)) / 2 - 1rem);
+  /* 紧贴正文右缘：侧栏 + 正文左边距 + 版心，再收回正文的内边距 */
+  left: calc(var(--sidebar-w) + max(2rem, calc((100% - var(--sidebar-w) - var(--measure) - var(--toc-w)) / 2)) + var(--measure) - 1rem);
   right: 1.25rem;
+  max-width: 16rem;
+  transition: left 0.35s var(--ease), right 0.35s var(--ease);
   z-index: 5;
   max-height: 72vh;
   overflow-y: auto;
@@ -1589,49 +1615,45 @@ html.dark .startoc__item.is-active .startoc__mark svg {
   filter: drop-shadow(0 0 3px rgba(233, 201, 138, 0.8));
 }
 
-/* 版心右边放不下标题时只留星，悬停时标题浮在星的左边 */
-@media (max-width: 1279px) {
-  .startoc {
-    left: auto;
-    right: max(0.75rem, calc((100vw - var(--sidebar-w) - var(--measure)) / 2 - 1.5rem));
-    overflow: visible;
-  }
-
-  .startoc__label {
-    position: absolute;
-    top: 50%;
-    right: calc(100% + 0.4rem);
-    max-width: 16rem;
-    padding: 0.25rem 0.6rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: var(--bg);
-    color: var(--ink);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(0.3rem, -50%);
-    transition: opacity 0.2s, transform 0.2s var(--ease);
-  }
-
-  .startoc__item a:hover .startoc__label,
-  .startoc__item a:focus-visible .startoc__label {
-    opacity: 1;
-    transform: translate(0, -50%);
-  }
-
-  .startoc__item--h3 a {
-    padding-left: 0;
-  }
-
-  .startoc__item--h3 .startoc__mark {
-    margin-left: 0;
-  }
+/* 版心右边放不下标题时只留星，悬停时标题浮在星的左边（形态由 Base 里的脚本按留白算出） */
+html[data-toc='compact'] .startoc {
+  left: auto;
+  right: max(0.75rem, calc((100% - var(--sidebar-w) - var(--measure)) / 2 - 1.5rem));
+  overflow: visible;
 }
 
-@media (max-width: 1099px) {
-  .startoc {
-    display: none;
-  }
+html[data-toc='compact'] .startoc__label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.4rem);
+  max-width: 16rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0.3rem, -50%);
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+}
+
+html[data-toc='compact'] .startoc__item a:hover .startoc__label,
+html[data-toc='compact'] .startoc__item a:focus-visible .startoc__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+html[data-toc='compact'] .startoc__item--h3 a {
+  padding-left: 0;
+}
+
+html[data-toc='compact'] .startoc__item--h3 .startoc__mark {
+  margin-left: 0;
+}
+
+html[data-toc='none'] .startoc {
+  display: none;
 }
 
 /* ───────── 窄屏的目录：右下角一颗星 + 底部星表 ───────── */
@@ -1640,24 +1662,22 @@ html.dark .startoc__item.is-active .startoc__mark svg {
   display: none;
 }
 
-@media (max-width: 1099px) {
-  .tocfab:not([hidden]) {
-    position: fixed;
-    right: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom));
-    z-index: 12;
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    padding: 0;
-    border: 1px solid var(--rule);
-    border-radius: 50%;
-    background: var(--paper), var(--bg);
-    box-shadow: 0 0.4rem 1.2rem rgba(27, 26, 23, 0.18);
-    color: var(--accent);
-    cursor: pointer;
-  }
+html[data-toc='none'] .tocfab:not([hidden]) {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper), var(--bg);
+  box-shadow: 0 0.4rem 1.2rem rgba(27, 26, 23, 0.18);
+  color: var(--accent);
+  cursor: pointer;
 }
 
 html.dark .tocfab {
@@ -2669,5 +2689,31 @@ html.dark .seek mark {
   .seek__esc {
     display: none;
   }
+}
+
+/* ───────── 正文宽度按钮：档位越宽，两道竖线分得越开 ───────── */
+
+.width-btn__edge {
+  transition: transform 0.3s var(--ease);
+}
+
+.width-btn__edge--l {
+  transform: translateX(2px);
+}
+
+.width-btn__edge--r {
+  transform: translateX(-2px);
+}
+
+html[data-width='wide'] .width-btn__edge {
+  transform: none;
+}
+
+html[data-width='wider'] .width-btn__edge--l {
+  transform: translateX(-2px);
+}
+
+html[data-width='wider'] .width-btn__edge--r {
+  transform: translateX(2px);
 }
 

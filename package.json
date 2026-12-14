@@ -22,7 +22,7 @@
     "@fontsource/maple-mono": "^5.3.1",
     "@fontsource/noto-serif-sc": "^5.3.1",
     "astro": "^7.4.14",
-    "katex": "^0.19.1",
+    "katex": "^0.16.47",
     "lxgw-wenkai-webfont": "^1.7.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"

@@ -71,6 +71,33 @@ const ogImage = new URL(SITE.author.avatar, SITE.url).href
         apply()
         document.addEventListener('astro:after-swap', apply)
       })()
+
+      // 文章页的正文宽度（三档，记在浏览器里）和星座目录的形态：
+      // 正文右边留白够放标题就整列显示，并让「正文 + 目录」一起居中；
+      // 只够放星点就只留星；再窄就收进右下角那颗星。首屏前算好，免得排版跳一下。
+      ;(function () {
+        var MEASURE = { '': 44, wide: 52, wider: 60 }
+        var root = document.documentElement
+        function layout() {
+          var vw = root.clientWidth || window.innerWidth
+          var side = vw > 900 ? 17.5 * 16 : 0
+          var free = vw - side - (MEASURE[root.dataset.width || ''] || 44) * 16
+          root.dataset.toc = free >= 272 ? 'full' : free >= 100 ? 'compact' : 'none'
+        }
+        function apply() {
+          var saved = ''
+          try { saved = localStorage.getItem('measure') || '' } catch (e) {}
+          if (saved === 'wide' || saved === 'wider') root.dataset.width = saved
+          else delete root.dataset.width
+          layout()
+        }
+        window.__readingLayout = layout
+        if (window.__layoutInit) return
+        window.__layoutInit = true
+        apply()
+        window.addEventListener('resize', layout)
+        document.addEventListener('astro:after-swap', apply)
+      })()
     </script>
   </head>
   <body>
