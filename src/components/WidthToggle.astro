@@ -1,0 +1,53 @@
+---
+/**
+ * 正文宽度三档：标准、宽、更宽。点一下换一档，记在浏览器里。
+ * 图标是两道竖线夹着几行字，档位越宽，两道线分得越开。
+ */
+---
+
+<button
+  type="button"
+  class="toggle width-btn"
+  data-width-toggle
+  aria-label="切换正文宽度"
+  title="正文宽度：标准"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+    <path class="width-btn__edge width-btn__edge--l" d="M7 5v14" />
+    <path class="width-btn__edge width-btn__edge--r" d="M17 5v14" />
+    <path class="width-btn__text" d="M10 9.5h4M10 12h4M10 14.5h4" />
+  </svg>
+</button>
+
+<script>
+  const LEVELS = ['', 'wide', 'wider'] as const
+  const NAMES: Record<string, string> = { '': '标准', wide: '宽', wider: '更宽' }
+  const root = document.documentElement
+
+  function label() {
+    const name = NAMES[root.dataset.width ?? ''] ?? '标准'
+    document.querySelectorAll('[data-width-toggle]').forEach(button => button.setAttribute('title', `正文宽度：${name}（点击切换）`))
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element | null)?.closest?.('[data-width-toggle]'))
+      return
+    const now = LEVELS.indexOf((root.dataset.width ?? '') as typeof LEVELS[number])
+    const next = LEVELS[(now + 1) % LEVELS.length]
+    if (next)
+      root.dataset.width = next
+    else
+      delete root.dataset.width
+    try {
+      localStorage.setItem('measure', next)
+    }
+    catch {}
+    // 版心变了，目录放在哪、要不要居中跟着重算（见 Base 里的 __readingLayout）
+    ;(window as Window & { __readingLayout?: () => void }).__readingLayout?.()
+    window.dispatchEvent(new CustomEvent('measure-change'))
+    label()
+  })
+
+  document.addEventListener('astro:page-load', label)
+  label()
+</script>
