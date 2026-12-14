@@ -5,6 +5,27 @@
    白天是纸上的焦茶墨色，夜里是夜空里的纸金色。
    ═══════════════════════════════════════════════════════════════ */
 
+/* 中文标点交给思源宋体：Newsreader 也带着“”‘’——…· 这几个字形，
+   但它们是西文的窄版本，混在中文里会显得局促（破折号还会断成两截）。
+   这里用思源宋体的西文切片另起一个只管这几个字符的字体，排在 Newsreader 前面 */
+@font-face {
+  font-family: 'Noto Serif SC Punct';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+00B7, U+2014, U+2018-2019, U+201C-201D, U+2026;
+}
+
+@font-face {
+  font-family: 'Noto Serif SC Punct';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+00B7, U+2014, U+2018-2019, U+201C-201D, U+2026;
+}
+
 :root {
   --bg: #e9dab2;
   --bg-2: #dfcc9d;
@@ -19,11 +40,20 @@
   --code-bg: rgba(27, 26, 23, 0.06);
   --paper: url('/paper.png');
 
-  --font-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas,
+  /* 字体：西文写在前面、中文跟在后面，浏览器会让西文用西文字体、汉字落到中文字体上；
+     最后是各系统自带的字体兜底。全是开源字体（SIL OFL），随站点一起打包，按需下载 */
+  /* 正文与标题：Newsreader（报刊书卷气的衬线）+ 思源宋体 */
+  --font-serif: 'Noto Serif SC Punct', 'Newsreader Variable', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
+  /* 界面小字：Instrument Sans + 系统黑体 */
+  --font-sans: 'Instrument Sans Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  /* 代码：Maple Mono */
+  --font-mono: 'Maple Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas,
     'Noto Sans Mono CJK SC', monospace;
+  /* 终端彩蛋：Commit Mono（Berkeley Mono 是付费字体，这是开源里气质最接近的一款） */
+  --font-term: 'Commit Mono', 'Maple Mono', ui-monospace, Consolas, 'Noto Sans Mono CJK SC', monospace;
+  /* 题记：霞鹜文楷，像手写的一行小字 */
+  --font-kai: 'LXGW WenKai', 'Noto Serif SC', 'Kaiti SC', 'KaiTi', serif;
 
   --sidebar-w: 17.5rem;
   --measure: 44rem;
@@ -1813,7 +1843,8 @@ html.dark .tocsheet__panel {
   margin: 0 auto 2.6rem;
   padding: 1.1rem 0;
   border-left: 0;
-  font-size: 0.92em;
+  font-family: var(--font-kai);
+  font-size: 0.98em;
   font-style: normal;
   letter-spacing: 0.04em;
   line-height: 1.9;
@@ -2286,7 +2317,7 @@ html.dark .term.is-open {
   background: var(--paper), var(--bg);
   box-shadow: 0 1.5rem 4rem rgba(27, 26, 23, 0.28);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-term);
   font-size: 0.86rem;
   line-height: 1.65;
   opacity: 0;

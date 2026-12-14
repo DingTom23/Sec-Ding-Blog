@@ -11,6 +11,18 @@ importers:
       '@astrojs/markdown-remark':
         specifier: ^7.3.10
         version: 7.3.10
+      '@fontsource-variable/instrument-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/newsreader':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/commit-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/maple-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/noto-serif-sc':
         specifier: ^5.3.1
         version: 5.3.1
@@ -20,6 +32,9 @@ importers:
       katex:
         specifier: ^0.19.1
         version: 0.19.1
+      lxgw-wenkai-webfont:
+        specifier: ^1.7.0
+        version: 1.7.0
       rehype-katex:
         specifier: ^7.0.1
         version: 7.0.1
@@ -240,6 +255,18 @@ packages:
 
   '@emnapi/wasi-threads@1.2.3':
     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
+
+  '@fontsource-variable/instrument-sans@5.3.1':
+    resolution: {integrity: sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==}
+
+  '@fontsource-variable/newsreader@5.3.1':
+    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
+
+  '@fontsource/commit-mono@5.3.1':
+    resolution: {integrity: sha512-NKZnGWGsKk3mm53dTQLOCbIPMc2jzSWSvViMzW1YzzAFTBRWUNcS0WaFKU3oq6vq0WnSO86U4SSxNof2ZW7zCQ==}
+
+  '@fontsource/maple-mono@5.3.1':
+    resolution: {integrity: sha512-gbUpD7d6uPjwp/yoMRNsKZKTK9MLmt1kNvJGdKmlgT3fdzBZ01oDzCaps4suvgXj2HhIChdocD3ZXgXTDeePHQ==}
 
   '@fontsource/noto-serif-sc@5.3.1':
     resolution: {integrity: sha512-nIK2HyNGcUi2TGwIfrk2MItkh0O3Y5+TI8iPfPSzoNY6uyXYfQ9qqch8czk3aa1VhV4EU52uwCYCe1UDKJELpg==}
@@ -1044,6 +1071,9 @@ packages:
   lru-cache@11.5.4:
     resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
     engines: {node: 20 || >=22}
+
+  lxgw-wenkai-webfont@1.7.0:
+    resolution: {integrity: sha512-kVJmT4xMAyOLhG6q0w63wJkVU7RP8UMQRGoAWj9tnpzL7sWFFYiEHBdUQyW9myqBQFa5SQfWfa2VLYF4IJBL5g==}
 
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
@@ -1949,6 +1979,14 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
+  '@fontsource-variable/instrument-sans@5.3.1': {}
+
+  '@fontsource-variable/newsreader@5.3.1': {}
+
+  '@fontsource/commit-mono@5.3.1': {}
+
+  '@fontsource/maple-mono@5.3.1': {}
+
   '@fontsource/noto-serif-sc@5.3.1': {}
 
   '@img/colour@1.1.0':
@@ -2793,6 +2831,8 @@ snapshots:
   longest-streak@3.1.0: {}
 
   lru-cache@11.5.4: {}
+
+  lxgw-wenkai-webfont@1.7.0: {}
 
   magic-string@1.4.5:
     dependencies:
