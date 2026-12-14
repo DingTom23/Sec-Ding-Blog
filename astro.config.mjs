@@ -48,15 +48,15 @@ function wrapTables() {
 }
 
 /**
- * Noto Serif SC 按字符区间切成了一百多个小文件，浏览器只下载用到的部分。
- * 样式里同时引用了 woff2 和旧版 woff，这里去掉 woff，产物体积和文件数减半。
+ * Fontsource 的字体（思源宋体、Newsreader、Instrument Sans、Maple Mono 等）按字符区间切成小文件，
+ * 浏览器只下载用到的部分。样式里同时引用了 woff2 和旧版 woff，这里去掉 woff，产物体积和文件数减半。
  */
 function woff2Only() {
   return {
     name: 'woff2-only',
     enforce: 'pre',
     transform(code, id) {
-      if (!/@fontsource[\\/]noto-serif-sc[\\/][^?]*\.css(?:\?.*)?$/.test(id))
+      if (!/@fontsource(?:-variable)?[\\/][^?]*\.css(?:\?.*)?$/.test(id))
         return
       return code.replace(/,\s*url\([^)]*\.woff\)\s*format\('woff'\)/g, '')
     },
