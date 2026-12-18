@@ -54,6 +54,11 @@ export const CATEGORIES: CategoryConfig[] = [
   { id: 'HackMyVM', label: 'HackMyVM' },
   { id: 'Vulnyx', label: 'Vulnyx' },
   { id: 'ULab', label: 'ULab' },
+  { id: 'HackTheBox', label: 'HackTheBox' },
+  { id: 'TryHackMe', label: 'TryHackMe' },
+  { id: 'VulnHub', label: 'VulnHub' },
+  { id: 'TheHackersLabs', label: 'TheHackersLabs' },
+  { id: 'others', label: '其他靶机' },
 ]
 
 export function categoryConfig(id: string): CategoryConfig | undefined {
