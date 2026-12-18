@@ -1,8 +1,9 @@
 ---
+date: 2026-12-04T23:07:39+08:00
 title: 第 08 课｜C 整数转换、截断、扩展与混合比较
-date: 2026-12-05T16:53:08+08:00
-updated: 2026-12-05T17:13:26+08:00
 categories:
+  - 计算机组成原理
+tags:
   - 计算机组成原理
 ---
 
@@ -235,11 +236,12 @@ unsigned short v = s;
 s < 1U
 ```
 
-第一步：求 s 的位串。
+**第一步：求 s 的位串。**
 
 \[-2=0xFFFE\]
 
-第二步：转换成 *unsigned int*。
+**第二步：转换成 *unsigned int*。**
+
 先将 *short* 提升为 *int*，这时候仍然是 −2。
 接下来再转换 *int* 为 32 位 **unsigned int**：
 
@@ -249,4 +251,217 @@ s < 1U
 
 \[u=0xFFFFFFFE\]
 
-第三步：转换成 unsigned short。
+**第三步：转换成 unsigned short。**
+
+\[v=2^{16}-2\]
+
+十六进制：
+
+\[v=0xFFFE\]
+
+**第四步：判断 s < 1U。**
+
+1U 是 unsigned int。
+
+s 先提升为 int，再转换为 unsigned int：
+
+```text
+s = 0xFFFFFFFE
+1U = 0x00000001
+```
+
+比较：
+
+\[4294967294<1\]
+
+结果：
+
+\[\boxed{false}\]
+
+这道题最重要的不是算出数字，而是记住：
+
+先确定类型转换，再进行比较。
+
+*PS: 为什么要整数提升（Integer Promotions）？*
+**C 语言把 char、short 这类较小整数类型主要作为存储类型，而整数运算通常提升到 int 或更高等级的类型进行。**
+
+1. 避免小整数类型直接参与运算
+```cpp
+unsigned char a = 250;
+unsigned char b = 10;
+
+int c = a + b;
+```
+
+你可能以为：
+
+\[250+10=260\]
+
+但 unsigned char 通常只有 8 位，最大值是 255。
+
+如果直接按照 8 位无符号运算，就会发生**溢出回绕**：
+
+\[260 \bmod 256=4\]
+
+而 C 语言实际上会先进行整数提升：
+```text
+a: unsigned char
+       ↓
+     int
+
+b: unsigned char
+       ↓
+     int
+
+int + int
+    ↓
+结果为 260
+```
+
+
+所以：
+```c
+c == 260
+```
+
+2. 为什么偏偏选择 int？
+
+主要有三个考虑：
+- 运算效率： int 是 C 语言定义的基本整数运算类型，历史上也通常对应处理器较自然的整数运算宽度。
+- 运算一致性： 避免不同宽度的小整数进行运算时产生大量特殊规则。
+- 表达能力： 只要 int 能表示原类型的全部值，就可以用 int 进行运算，减少小类型自身的范围限制。
+
+注意，这是一套语言规则，不意味着现代 CPU 必须真的执行一次物理转换。编译器可以优化掉实际转换指令。
+
+例如在常见的 32 位 `int` 环境：
+
+| 原类型 | 提升结果 |
+| :--- | :---: |
+| `signed short` | `int` |
+| `unsigned short` | `int` |
+| `signed char` | `int` |
+| `unsigned char` | `int` |
+
+这里的 unsigned short 能提升为 int，正是因为 32 位 int 能容纳它的全部取值范围。
+
+记住一句话：
+
+**小整数类型主要用于节省存储空间，而整数提升让它们参与运算时遵循统一的整数运算规则。**
+
+还有一个特别容易混淆的地方：
+
+**整数提升不会改变原变量的类型！**
+
+```c
+unsigned short v = 100;
+
+int x = v + 1;
+```
+
+这里 v 仍然是 unsigned short，只是表达式 v + 1 中的 v 被提升成了 int。
+
+那如果是
+
+```c
+short b = 100;
+short c = 200;
+
+double a = b + c;
+```
+
+这样，也是先把 b，c 转成 int 然后再转double吗？
+
+对的！
+表达式 b + c 的类型是 int。
+
+实际经历三个步骤
+
+1. 整数提升（Integer Promotions）
+```text
+short b → int
+short c → int
+```
+
+2. 执行加法
+此时表达式相当于：
+```c
+int + int
+```
+
+所以：
+
+\[100+200=300\]
+
+表达式 b + c 的类型是 int。
+
+
+3. 赋值转换（Assignment Conversion）
+
+最后才把计算结果转换为 double：
+
+```text
+int 300 → double 300.0
+```
+
+**这里有个特别重要的坑**
+如果你希望在加法阶段就使用浮点运算：
+
+double a = (double)b + c;
+
+那么过程就变成：
+
+```text
+b → double
+c → double（通常算术转换）
+       ↓
+ double + double
+       ↓
+ double
+```
+
+**注意：赋值目标的类型，不会反过来决定右侧表达式的运算类型。**
+
+
+## 六、用代码验证
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    short s = -2;
+
+    unsigned int u = s;
+    unsigned short v = s;
+
+    printf("u = %u\n", u);
+    printf("v = %u\n", v);
+    printf("s < 1U = %d\n", s < 1U);
+
+    return 0;
+}
+```
+
+预期输出：
+
+```text
+u = 4294967294
+v = 65534
+s < 1U = 0
+```
+
+这也是为什么在逆向时，不能只看到 \(0xFFFFFFFF\) 就认定它一定是 −1。
+
+你还得知道它使用的是什么类型、位宽，以及当前指令如何解释它。
+
+
+课末考核
+
+假设 short 为 16 位，int 和 unsigned int 为 32 位，采用二进制补码。
+
+```c
+short s = -10;
+unsigned int u = s;
+```
+
+\(-10 = 0xFFF6\)
+0xFFF6 -> 0xFFFFFFF6

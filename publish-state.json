@@ -2,56 +2,56 @@
   "version": 1,
   "posts": {
     "operating-systems/lesson-01": {
-      "input": "af52910148c899b57b4c3905f28e11c50dd8c87c21cd85fd1a8e47623e17bbf2",
-      "output": "03bfec21ed985074d3c20ae297d83e631fefde32e1a50ec0c940c928e7c54619"
+      "input": "f7708bd5c23df2e20477a925bf834ebb965931bd04e30419da03a016c4d27ec5",
+      "output": "f7708bd5c23df2e20477a925bf834ebb965931bd04e30419da03a016c4d27ec5"
     },
     "operating-systems/lesson-02": {
-      "input": "789228a757aeec6bca3d6498bcc25806172bf4bbeeea4fba1bff38758b654b85",
-      "output": "52b57ac031d4652b9073b123af42edc074f36a9c54dcbcd52e248126bbb9b840"
+      "input": "6771f6885ccfcde8f357a3a64c15afe9229ffe49148fd433d393d501b7d1eafb",
+      "output": "6771f6885ccfcde8f357a3a64c15afe9229ffe49148fd433d393d501b7d1eafb"
     },
     "operating-systems/lesson-03": {
-      "input": "64f265fac8b860f7d4799dcc990bbb08bee800ef4c8d49c232b08de270ce1001",
-      "output": "1908f0ff3090b1d7962f7200366bff5e2f7c71ab48ae005bdab62e939bf0ba60"
+      "input": "196cc5b871468a7a593287c9505ae543c3bcb5f6abc8730c896b75cb6a5f3fbb",
+      "output": "196cc5b871468a7a593287c9505ae543c3bcb5f6abc8730c896b75cb6a5f3fbb"
     },
     "operating-systems/lesson-04": {
       "input": null,
       "output": "29340bda9d502c754b14c00321fdb7613305194ae0e1efec4421f8381dc85b19"
     },
     "computer-organization/appendix-a": {
-      "input": "ae7fc760614d804aa59bda2b4fee21b5a14f57de4218a9c98d35486d154ddf73",
-      "output": "ae7fc760614d804aa59bda2b4fee21b5a14f57de4218a9c98d35486d154ddf73"
+      "input": "ebeaaea0bc3b26b11fd3a7dcd17b87a99c382b36e57b8520f82d1423563b6c44",
+      "output": "ebeaaea0bc3b26b11fd3a7dcd17b87a99c382b36e57b8520f82d1423563b6c44"
     },
     "computer-organization/lesson-01": {
-      "input": "2fff59aa0c22a9f174afb0502619a1a3f4c65a26f770c6ba9cdf386ced533b22",
-      "output": "2fff59aa0c22a9f174afb0502619a1a3f4c65a26f770c6ba9cdf386ced533b22"
+      "input": "682cb75d686cdedf72b6fd9cbd5c3a53d241bdc0946d688a98ae831b354f6b8d",
+      "output": "682cb75d686cdedf72b6fd9cbd5c3a53d241bdc0946d688a98ae831b354f6b8d"
     },
     "computer-organization/lesson-02": {
-      "input": "6e6864d899b5606b41c9f2ee6ab6d70087471797e0349f549121f6a033c8669a",
-      "output": "6e6864d899b5606b41c9f2ee6ab6d70087471797e0349f549121f6a033c8669a"
+      "input": "0f610b43395b3b033fd6854a024a9d403afdf292b9a51c505dcde9456e3b80d6",
+      "output": "0f610b43395b3b033fd6854a024a9d403afdf292b9a51c505dcde9456e3b80d6"
     },
     "computer-organization/lesson-03": {
-      "input": "0823d6d9c7082d92e2795c342692f16a01c5f9e26fe21d25a486d3966432ac27",
-      "output": "0823d6d9c7082d92e2795c342692f16a01c5f9e26fe21d25a486d3966432ac27"
+      "input": "686a866dd38f227e84b9c678a7647aaf001f5edbc188188f9883b4f96021f40d",
+      "output": "686a866dd38f227e84b9c678a7647aaf001f5edbc188188f9883b4f96021f40d"
     },
     "computer-organization/lesson-04": {
-      "input": "3fbe012f4e9235d3a9c26817849533ad75799f95b811d392cc0248f6bbf44137",
-      "output": "3fbe012f4e9235d3a9c26817849533ad75799f95b811d392cc0248f6bbf44137"
+      "input": "1eccac994109e3776f6d9c015b4d6d6c52702a25163726cc807fcb6ca03699a5",
+      "output": "1eccac994109e3776f6d9c015b4d6d6c52702a25163726cc807fcb6ca03699a5"
     },
     "computer-organization/lesson-05": {
-      "input": "81dc9ba727fb85cd3356d9d1b2a8d8f5c99f847ea1acce2eb21fbf034c4cacd0",
-      "output": "81dc9ba727fb85cd3356d9d1b2a8d8f5c99f847ea1acce2eb21fbf034c4cacd0"
+      "input": "c3ca20688ee08292ae9040f54d67ca05c06ed7b430877a1d54a4e781d356e181",
+      "output": "c3ca20688ee08292ae9040f54d67ca05c06ed7b430877a1d54a4e781d356e181"
     },
     "computer-organization/lesson-06": {
-      "input": "26fe435d97c0729a2cf67d6c09ec206f7c99e16132ced5fdd9ee054fe1721ec2",
-      "output": "26fe435d97c0729a2cf67d6c09ec206f7c99e16132ced5fdd9ee054fe1721ec2"
+      "input": "c25379b5f9be1c9e4c40a99fb0db436985dc34fa16f917824df5e130f661b73e",
+      "output": "c25379b5f9be1c9e4c40a99fb0db436985dc34fa16f917824df5e130f661b73e"
     },
     "computer-organization/lesson-07": {
-      "input": "dd2fabe1208c766ce772211bee47e5e70869d3b6d5da1fd77823c6a9db9a512c",
-      "output": "dd2fabe1208c766ce772211bee47e5e70869d3b6d5da1fd77823c6a9db9a512c"
+      "input": "0afe79c943fa242309c1c2e26972288b00d4d7364c2b70fb449fe9c5c91291ef",
+      "output": "0afe79c943fa242309c1c2e26972288b00d4d7364c2b70fb449fe9c5c91291ef"
     },
     "computer-organization/lesson-08": {
-      "input": "f12a0eb980a424e67faa6bfc25bce9137171e2ed80c26f397ec2cf4fe672c2b5",
-      "output": "f12a0eb980a424e67faa6bfc25bce9137171e2ed80c26f397ec2cf4fe672c2b5"
+      "input": "0f2f8857e8a5ecc2c7ffb9125a83e0c1248e289348fd80c32cc5654131ff2e50",
+      "output": "0f2f8857e8a5ecc2c7ffb9125a83e0c1248e289348fd80c32cc5654131ff2e50"
     },
     "reverse/fallendoll/ascache": {
       "input": "873e4805cca2eb25cf178c754c6112f2f9be10b27edd8796dd07dc359ad551e2",
@@ -292,6 +292,18 @@
     "reverse/zzz/zig-to-python-server": {
       "input": "9b8e290f4c720493ea309175c9edbd90fef991ab0c46c7186a82c6094fb4b847",
       "output": "9b8e290f4c720493ea309175c9edbd90fef991ab0c46c7186a82c6094fb4b847"
+    },
+    "computer-organization/lesson-09": {
+      "input": "2cd981faaa67b79f629f853051cbdb9d74f7a4f90e8c939b3703aa40027468d6",
+      "output": "2cd981faaa67b79f629f853051cbdb9d74f7a4f90e8c939b3703aa40027468d6"
+    },
+    "computer-organization/lesson-10": {
+      "input": "04c80caf5ee41706ddeb7e3604e24edec5faabd36dd6628a2d9ef7337d770fe3",
+      "output": "04c80caf5ee41706ddeb7e3604e24edec5faabd36dd6628a2d9ef7337d770fe3"
+    },
+    "computer-organization/lesson-11": {
+      "input": "3b11c8e0a72a811b2cc482454f0362475879fd29f66d32413a38ac927fa96bc3",
+      "output": "3b11c8e0a72a811b2cc482454f0362475879fd29f66d32413a38ac927fa96bc3"
     }
   }
 }

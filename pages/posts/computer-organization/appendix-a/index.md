@@ -1,7 +1,9 @@
 ---
+date: 2026-12-02T21:55:37+08:00
 title: 附录 A：汇编语言基础（Assembly Language）
-date: 2026-12-02T22:48:37+08:00
 categories:
+  - 计算机组成原理
+tags:
   - 计算机组成原理
 ---
 
