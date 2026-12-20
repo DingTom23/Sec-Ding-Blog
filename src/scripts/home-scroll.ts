@@ -69,7 +69,9 @@ window.addEventListener('wheel', (event) => {
 }, { passive: true })
 
 window.addEventListener('touchstart', (event) => {
-  touchStart = isHome() && event.touches.length === 1
+  // 在拖头像上的节日小物件时，手指往上走不算翻页
+  const onFestive = (event.target as Element | null)?.closest?.('.festive')
+  touchStart = isHome() && event.touches.length === 1 && !onFestive
     ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
     : null
 }, { passive: true })

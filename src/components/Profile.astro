@@ -1,17 +1,21 @@
 ---
+import Festive from './Festive.astro'
 import SocialIcon from './SocialIcon.astro'
 import { SITE } from '../config'
 ---
 
 <div class="profile">
-  <img
-    class="profile__avatar"
-    src={SITE.author.avatar}
-    alt={SITE.author.name}
-    width="128"
-    height="128"
-    fetchpriority="high"
-  />
+  <div class="profile__portrait">
+    <img
+      class="profile__avatar"
+      src={SITE.author.avatar}
+      alt={SITE.author.name}
+      width="128"
+      height="128"
+      fetchpriority="high"
+    />
+    <Festive />
+  </div>
   <h1 class="profile__name">{SITE.author.name}</h1>
   <p class="profile__bio" data-term-open title="打开终端（也可以按 ` 键）">{SITE.author.bio}<span class="profile__caret" aria-hidden="true"></span></p>
   <ul class="profile__links">
