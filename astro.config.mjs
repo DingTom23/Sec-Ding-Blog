@@ -2,6 +2,7 @@ import { unified } from '@astrojs/markdown-remark'
 import { defineConfig } from 'astro/config'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
+import remarkTerminal from './src/lib/remark-terminal.mjs'
 
 /**
  * 文章里的原始 HTML 标签按纯文本显示（例如 vector<int>），不解析成元素。
@@ -126,7 +127,7 @@ export default defineConfig({
   markdown: {
     // Astro 7 默认用 Sätteri，它的数学只输出 <code>，所以这里用 remark/rehype 管线来渲染公式。
     processor: unified({
-      remarkPlugins: [rawHtmlAsText, remarkMath],
+      remarkPlugins: [rawHtmlAsText, remarkMath, remarkTerminal],
       rehypePlugins: [rehypeKatex, wrapTables],
     }),
     shikiConfig: {

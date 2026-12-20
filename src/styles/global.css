@@ -1136,6 +1136,51 @@ html[data-width='wider'] {
   font-variant-numeric: tabular-nums;
 }
 
+/* 开放端口：从扫描结果里收集，点一下跳到那次扫描 */
+.article__ports {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+  margin: 0.7rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink-3);
+}
+
+.article__ports-label {
+  letter-spacing: 0.14em;
+}
+
+.article__ports-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.port + .port::before {
+  content: '·';
+  margin: 0 0.55rem;
+  color: var(--rule-2);
+}
+
+.port__num {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  color: var(--ink-2);
+  transition: color 0.2s;
+}
+
+.port__svc {
+  margin-left: 0.3rem;
+}
+
+a.article__ports-list:hover .port__num {
+  color: var(--accent);
+}
+
 .article__tags {
   display: flex;
   flex-wrap: wrap;
@@ -1377,7 +1422,8 @@ html.dark .code pre.astro-code {
   background-color: var(--code-bg) !important;
 }
 
-.code__lang {
+.code__lang,
+.tty__label {
   position: absolute;
   top: 0.5rem;
   left: 0.95rem;
@@ -1389,7 +1435,8 @@ html.dark .code pre.astro-code {
   pointer-events: none;
 }
 
-.code__copy {
+.code__copy,
+.tty__copyall {
   position: absolute;
   top: 0.35rem;
   right: 0.5rem;
@@ -1410,19 +1457,245 @@ html.dark .code pre.astro-code {
 }
 
 .code:hover .code__copy,
-.code__copy:focus-visible {
+.code__copy:focus-visible,
+.tty:hover .tty__copyall,
+.tty__copyall:focus-visible {
   opacity: 1;
 }
 
-.code__copy:hover {
+.code__copy:hover,
+.tty__copyall:hover {
   color: var(--accent);
   border-color: var(--accent);
 }
 
 @media (hover: none) {
-  .code__copy {
+  .code__copy,
+  .tty__copyall {
     opacity: 1;
   }
+}
+
+/* ───────── 终端记录 ─────────
+   带提示符的代码块在构建时拆成「提示符 / 命令 / 输出」（src/lib/remark-terminal.mjs）。
+   提示符淡、命令清楚、输出再淡一层；白天是墨色的深浅，夜里命令是淡金。
+   root 的提示符用 Maple Mono 的手写斜体，一眼能看出这一行已经提权。 */
+
+:root {
+  --tty-ps: rgba(79, 50, 23, 0.52);
+  --tty-in: var(--ink);
+  --tty-out: rgba(27, 26, 23, 0.66);
+  --tty-root: var(--accent);
+  --tty-hover: rgba(79, 50, 23, 0.07);
+}
+
+html.dark {
+  --tty-ps: rgba(236, 230, 216, 0.36);
+  --tty-in: #efdcb4;
+  --tty-out: rgba(236, 230, 216, 0.56);
+  --tty-root: var(--accent);
+  --tty-hover: rgba(233, 201, 138, 0.06);
+}
+
+.tty {
+  position: relative;
+  margin: 1.6rem 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+/* 横向滚动的是整块，所有行一起动；行宽取最长的那一行，悬停底色才能铺满 */
+.tty__scroll {
+  overflow-x: auto;
+  padding: 1.8rem 0 1.1rem;
+}
+
+.tty__body {
+  width: max-content;
+  min-width: 100%;
+}
+
+.tty__step + .tty__step {
+  margin-top: 0.9em;
+}
+
+.tty__cmd,
+.tty__out {
+  padding: 0 1.25rem;
+  white-space: pre;
+  tab-size: 8;
+}
+
+.tty__cmd {
+  display: flex;
+  align-items: flex-start;
+  color: var(--tty-in);
+  transition: background-color 0.2s;
+}
+
+.tty__cmd:hover {
+  background: var(--tty-hover);
+}
+
+.tty__ps {
+  color: var(--tty-ps);
+}
+
+.tty__cmd--root .tty__ps {
+  color: var(--tty-root);
+  font-style: italic;
+}
+
+html.dark .tty__cmd--root .tty__ps {
+  text-shadow: 0 0 6px rgba(233, 201, 138, 0.45);
+}
+
+/* 给行尾的复制按钮留出位置，免得盖住命令 */
+.tty__line {
+  flex: none;
+  padding-right: 2.25rem;
+}
+
+/* 窄屏：长提示符（带时间、用户、主机、路径的那种）单独占一行，命令从下一行行首开始 */
+@media (max-width: 640px) {
+  .tty__ps--long {
+    display: block;
+  }
+}
+
+.tty__out {
+  color: var(--tty-out);
+}
+
+/* 从目录跳过来的那条命令亮一下 */
+.tty__cmd:target {
+  animation: term-target 2.4s var(--ease);
+}
+
+@keyframes term-target {
+  0%,
+  35% {
+    background: var(--accent-soft);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  100% {
+    background: transparent;
+    box-shadow: inset 2px 0 0 transparent;
+  }
+}
+
+/* 单条命令的复制：行尾一枚小图标，横向滚动时贴住可见区域的右边 */
+.tty__copy {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.5' y='8.5' width='11' height='11' rx='2'/%3E%3Cpath d='M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E");
+  position: sticky;
+  right: 0.5rem;
+  flex: none;
+  align-self: flex-start;
+  width: 1.7em;
+  height: 1.7em;
+  margin: 0 -0.35rem 0 auto;
+  padding: 0;
+  border: 0;
+  background: currentColor;
+  color: var(--tty-ps);
+  cursor: pointer;
+  opacity: 0;
+  -webkit-mask: var(--icon) center / 0.95rem no-repeat;
+  mask: var(--icon) center / 0.95rem no-repeat;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
+}
+
+.tty__cmd:hover .tty__copy,
+.tty__copy:focus-visible {
+  opacity: 1;
+}
+
+.tty__copy:hover {
+  color: var(--accent);
+}
+
+.tty__copy.is-copied {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  color: var(--accent);
+  opacity: 1;
+}
+
+.tty__copy:focus-visible {
+  outline: none;
+  background: var(--accent);
+}
+
+@media (hover: none) {
+  .tty__copy {
+    opacity: 0.6;
+  }
+}
+
+/* 长输出：露出开头几行，其余收起；收起时最后两行渐隐 */
+.tty__out:has(+ .tty__more:not([open])) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4em), rgba(0, 0, 0, 0.2));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.4em), rgba(0, 0, 0, 0.2));
+}
+
+.tty__fold {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.2rem 0;
+  padding: 0.1rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.tty__fold::-webkit-details-marker {
+  display: none;
+}
+
+.tty__fold::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--rule-2);
+  transition: border-color 0.2s;
+}
+
+.tty__fold:hover {
+  color: var(--accent);
+}
+
+.tty__fold:hover::after {
+  border-top-color: var(--accent);
+}
+
+.tty__fold:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+/* 横向滚动时提示文字也贴住左边，不跟着跑出去 */
+.tty__fold > span {
+  position: sticky;
+  left: 1.25rem;
+}
+
+.tty__fold-close,
+.tty__more[open] > .tty__fold > .tty__fold-open {
+  display: none;
+}
+
+.tty__more[open] > .tty__fold > .tty__fold-close {
+  display: inline;
 }
 
 /* ───────── 文末尾花 ───────── */
@@ -1582,6 +1855,17 @@ html[data-toc='full'] .reading--toc .article {
   text-overflow: ellipsis;
 }
 
+/* 命令目录（正文没有标题时用终端里的命令排）：等宽小字，换身份的星前面写着新身份 */
+.startoc__item--cmd .startoc__label {
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+}
+
+.startoc__who {
+  margin-right: 0.55em;
+  color: var(--accent);
+}
+
 .startoc__item a:hover,
 .startoc__item.is-past a {
   color: var(--ink-2);
@@ -1646,6 +1930,18 @@ html[data-toc='compact'] .startoc__item a:focus-visible .startoc__label {
 
 html[data-toc='compact'] .startoc__item--h3 a {
   padding-left: 0;
+}
+
+/* 只留星时目录不能滚动（标题要浮在星外面），条数多就把星距压紧，整列放进 72vh */
+html[data-toc='compact'] .startoc__item a {
+  height: min(1.95rem, calc((72vh - 0.5rem) / var(--toc-count, 1)));
+  padding-top: 0;
+  padding-bottom: 0;
+  align-items: center;
+}
+
+html[data-toc='compact'] .startoc__mark {
+  height: 100%;
 }
 
 html[data-toc='compact'] .startoc__item--h3 .startoc__mark {

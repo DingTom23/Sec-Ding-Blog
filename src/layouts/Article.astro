@@ -7,12 +7,27 @@ import { SITE, categoryLabel } from '../config'
 import { GLYPHS } from '../lib/glyphs'
 import { buildTree, formatDate, getPosts, siblings, type Post } from '../lib/posts'
 
+interface Port {
+  port: number
+  proto: string
+  service: string
+}
+
 interface Props {
   post: Post
   hasToc?: boolean
+  /** 从扫描结果里收集的开放端口 */
+  ports?: Port[]
+  /** 第一次扫出端口的那条命令的 id，点端口跳过去 */
+  portsAt?: string | null
 }
 
-const { post, hasToc = false } = Astro.props
+const { post, hasToc = false, ports = [], portsAt = null } = Astro.props
+// 端口太多时（域控一类）只列前几个
+const PORTS_SHOWN = 10
+const shownPorts = ports.slice(0, PORTS_SHOWN)
+// 端口所在的扫描在终端记录里时，整串端口是个跳过去的链接
+const PortsList = portsAt ? 'a' : 'span'
 const posts = await getPosts()
 const tree = buildTree(posts, post.url)
 const { prev, next } = siblings(posts, post)
@@ -50,6 +65,17 @@ const { prev, next } = siblings(posts, post)
             <time datetime={post.date.toISOString()}>{formatDate(post.date)}</time>
             {post.updated && <span>更新于 {formatDate(post.updated)}</span>}
           </p>
+          {shownPorts.length > 0 && (
+            <p class="article__ports">
+              <span class="article__ports-label">开放端口</span>
+              <PortsList class="article__ports-list" href={portsAt ? `#${portsAt}` : undefined} title={portsAt ? '跳到扫描结果' : undefined}>
+                {shownPorts.map(p => (
+                  <span class="port"><span class="port__num">{p.proto === 'tcp' ? p.port : `${p.port}/${p.proto}`}</span><span class="port__svc">{p.service}</span></span>
+                ))}
+                {ports.length > PORTS_SHOWN && <span class="port">等 {ports.length} 个</span>}
+              </PortsList>
+            </p>
+          )}
           {post.tags.length > 0 && (
             <ul class="article__tags">
               {post.tags.map(tag => <li>{tag}</li>)}
@@ -162,7 +188,11 @@ const { prev, next } = siblings(posts, post)
     const sheetList = sheet?.querySelector('.tocsheet__list')
     const article = document.querySelector<HTMLElement>('.article')
 
-    const headings = [...document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]')]
+    // 正文标题不够三个时，用终端记录里标出的命令排目录：换了身份的那条是星，关键命令是星点
+    const titles = [...document.querySelectorAll<HTMLElement>('.prose h2[id], .prose h3[id]')]
+    const headings = titles.length >= 3
+      ? titles
+      : [...document.querySelectorAll<HTMLElement>('.prose .tty__cmd[data-toc]')]
     list.replaceChildren()
     sheetList?.replaceChildren()
     if (headings.length < 3) {
@@ -173,23 +203,41 @@ const { prev, next } = siblings(posts, post)
     }
 
     const items = headings.map((h) => {
+      const isCommand = h.classList.contains('tty__cmd')
+      const level = isCommand ? (h.dataset.toc === '2' ? 'h2' : 'h3') : h.tagName.toLowerCase()
       const li = document.createElement('li')
-      li.className = `startoc__item startoc__item--${h.tagName.toLowerCase()}`
+      li.className = `startoc__item startoc__item--${level}${isCommand ? ' startoc__item--cmd' : ''}`
       const a = document.createElement('a')
       a.href = `#${encodeURIComponent(h.id)}`
       const mark = document.createElement('span')
       mark.className = 'startoc__mark'
-      if (h.tagName === 'H2')
+      if (level === 'h2')
         mark.appendChild(starTpl.content.cloneNode(true))
       const label = document.createElement('span')
       label.className = 'startoc__label'
-      label.textContent = h.textContent?.trim() ?? ''
+      if (isCommand) {
+        // 换身份的那颗星前面写上新身份（www-data@host、root@host），只有 $ / # 的不写
+        const who = h.dataset.who ?? ''
+        if (level === 'h2' && /[a-z]/i.test(who)) {
+          const whoEl = document.createElement('span')
+          whoEl.className = 'startoc__who'
+          whoEl.textContent = who
+          label.appendChild(whoEl)
+        }
+        const command = h.querySelector('.tty__in')?.textContent?.split('\n')[0].replace(/\\$/, '').trim() ?? ''
+        label.append(command)
+      }
+      else {
+        label.textContent = h.textContent?.trim() ?? ''
+      }
       a.append(mark, label)
       li.appendChild(a)
       list.appendChild(li)
       return li
     })
     nav.hidden = false
+    // 只留星的形态按条数压紧星距（命令目录可能有三十多条）
+    nav.style.setProperty('--toc-count', String(items.length))
 
     // 窄屏的底部星表用同一份目录
     const sheetItems = sheetList
@@ -230,6 +278,13 @@ const { prev, next } = siblings(posts, post)
           li.classList.toggle('is-active', i === active)
           li.classList.toggle('is-past', i < active)
         })
+      }
+      // 目录比屏幕长时（命令目录常见），让当前这一项留在目录可见范围的中段
+      if (active >= 0 && nav.scrollHeight > nav.clientHeight + 1) {
+        const nr = nav.getBoundingClientRect()
+        const lr = items[active].getBoundingClientRect()
+        if (lr.top < nr.top + nr.height * 0.2 || lr.bottom > nr.bottom - nr.height * 0.2)
+          nav.scrollTo({ top: nav.scrollTop + lr.top - nr.top - nr.height / 2 + lr.height / 2, behavior: 'smooth' })
       }
       // 星座线贯穿第一颗到最后一颗星，并从第一颗亮到当前这颗
       const center = (li: HTMLElement) => {
@@ -428,6 +483,62 @@ const { prev, next } = siblings(posts, post)
   document.addEventListener('astro:before-swap', () => {
     tocCleanup?.()
     tocCleanup = null
+  })
+
+  /* ───────── 终端记录的复制 ───────── */
+
+  /** 一条命令的文字：不带提示符，heredoc 的 "> " 续行提示符也去掉 */
+  function commandText(row: Element): string {
+    const input = row.querySelector('.tty__in')?.cloneNode(true) as HTMLElement | undefined
+    if (!input)
+      return ''
+    input.querySelectorAll('.tty__ps').forEach(ps => ps.remove())
+    return input.textContent ?? ''
+  }
+
+  /** 整块原样：提示符、命令和输出（包括收起的部分） */
+  function sessionText(block: Element): string {
+    return [...block.querySelectorAll('.tty__cmd, .tty__out')]
+      .map(el => el.textContent ?? '')
+      .join('\n')
+  }
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+    catch {
+      return false
+    }
+  }
+
+  document.addEventListener('click', async (event) => {
+    const target = event.target as Element | null
+    const one = target?.closest?.('.tty__copy') as HTMLButtonElement | null
+    if (one) {
+      const row = one.closest('.tty__cmd')
+      if (!row)
+        return
+      const ok = await copy(commandText(row))
+      one.classList.toggle('is-copied', ok)
+      one.setAttribute('aria-label', ok ? '已复制' : '复制失败')
+      window.setTimeout(() => {
+        one.classList.remove('is-copied')
+        one.setAttribute('aria-label', '复制这条命令')
+      }, 1400)
+      return
+    }
+    const all = target?.closest?.('.tty__copyall') as HTMLButtonElement | null
+    if (all) {
+      const block = all.closest('.tty')
+      if (!block)
+        return
+      all.textContent = (await copy(sessionText(block))) ? '已复制' : '复制失败'
+      window.setTimeout(() => {
+        all.textContent = '复制全部'
+      }, 1600)
+    }
   })
 
   document.addEventListener('click', async (event) => {

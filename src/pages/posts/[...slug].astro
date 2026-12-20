@@ -12,11 +12,13 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props
-const { Content, headings } = await render(post.entry)
-// 二、三级标题够三个才有星座目录；构建时就知道，首屏排版不用等脚本
-const hasToc = headings.filter(h => h.depth === 2 || h.depth === 3).length >= 3
+const { Content, headings, remarkPluginFrontmatter } = await render(post.entry)
+// 终端记录的信息（src/lib/remark-terminal.mjs 写进来的）：能进目录的命令数、开放端口
+const terminal = remarkPluginFrontmatter.terminal ?? { toc: 0, ports: [], portsAt: null }
+// 二、三级标题够三个才有星座目录；不够时用终端里的命令排目录。构建时就知道，首屏排版不用等脚本
+const hasToc = headings.filter(h => h.depth === 2 || h.depth === 3).length >= 3 || terminal.toc >= 3
 ---
 
-<Article post={post} hasToc={hasToc}>
+<Article post={post} hasToc={hasToc} ports={terminal.ports} portsAt={terminal.portsAt}>
   <Content />
 </Article>

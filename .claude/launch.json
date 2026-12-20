@@ -1,11 +1,18 @@
 {
   "version": "0.0.1",
+  "autoVerify": false,
   "configurations": [
     {
       "name": "blog",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["valaxy", "--port", "4859"],
+      "runtimeArgs": ["astro", "dev", "--port", "4859"],
       "port": 4859
+    },
+    {
+      "name": "blog-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["astro", "preview", "--port", "4860"],
+      "port": 4860
     }
   ]
 }
