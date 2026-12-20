@@ -17,9 +17,13 @@ const latest = (await getPosts()).slice(0, 10)
 
   <main class="home">
     <Profile />
-    <p class="home__hint" aria-hidden="true">轻点任意处，进入时间线</p>
+    <p class="home__hint" aria-hidden="true">轻点或往下滑，进入时间线</p>
   </main>
 
   <Drifters />
   <Beacons posts={latest} />
 </Base>
+
+<script>
+  import '../scripts/home-scroll'
+</script>

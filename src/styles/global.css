@@ -358,6 +358,36 @@ html.theme-fade body *::after {
   color: var(--accent);
 }
 
+/* 首页往下滑进时间线（src/scripts/home-scroll.ts）：首页的内容往上滑出去，时间线从下面滑上来。
+   星空画布不在 .page 里，原地不动。这次换页不用默认的交叉淡化，免得两张截图叠出一下闪 */
+html.slide-nav::view-transition-old(root),
+html.slide-nav::view-transition-new(root) {
+  animation: none;
+}
+
+.page--leave {
+  animation: page-leave 0.38s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  pointer-events: none;
+}
+
+.page--enter {
+  animation: page-enter 0.65s var(--ease) both;
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-32vh);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28vh);
+  }
+}
+
 .home {
   position: relative;
   z-index: 2;
