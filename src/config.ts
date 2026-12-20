@@ -50,6 +50,7 @@ export const CATEGORIES: CategoryConfig[] = [
   { id: 'computer-organization', label: '计算机组成原理', order: 'asc' },
   { id: 'operating-systems', label: '计算机操作系统', order: 'asc' },
   { id: 'reverse', label: '逆向研究' },
+  { id: 'AI4Math', label: 'AI4Math' },
   { id: 'MazeSec', label: 'MazeSec' },
   { id: 'HackMyVM', label: 'HackMyVM' },
   { id: 'Vulnyx', label: 'Vulnyx' },
