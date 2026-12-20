@@ -1,9 +1,10 @@
 /**
  * 星图。
  *
- * 整片天空围绕画面上方之外的一个极点缓慢旋转，每颗星有自己的闪烁节奏，
- * 亮星之间连着会呼吸的星座线；首页有一次性的星图浮现开场与点击跃迁，
- * 首页和时间线会偶尔划过流星。
+ * 整片天空围绕画面上方之外的一个极点缓慢旋转。夜里照着照片的样子画：
+ * 星是发白的小亮核加一圈柔光，暗星极多、亮星极少，最亮的几颗带十字星芒，
+ * 一条有云团和暗尘带的银河横过天空，底部有一点天光；星座线是两头留空的淡金细线。
+ * 首页有一次性的星图浮现开场与点击跃迁，首页和时间线会偶尔划过流星。
  * 白天在同一片位置画成纸上的墨色星空，日夜切换时两种画法原地交叉淡入淡出；
  * 系统开了「减少动态效果」时只画一帧静止的星空或星图。
  */
@@ -26,13 +27,39 @@ const WARP_TOTAL_MS = 900
 const WARP_HALF_MS = 450
 const WARP_NAV_MS = 360
 
-/** 星光颜色：暖白、冷白、金、蓝 */
-const TINTS = [
-  [255, 246, 230],
-  [226, 236, 255],
-  [255, 224, 170],
-  [198, 216, 255],
+/**
+ * 夜空按照片的样子画：星是一个发白的小亮核加一圈柔光，越亮光晕越大；
+ * 暗星极多、亮星极少；颜色很淡，只在光晕里透出来；最亮的几颗带细长的衍射星芒。
+ */
+/** 星色：按光谱型取的黑体颜色（蓝白、白、暖白、橙黄、橙），本身饱和度就很低 */
+const SPECTRAL = [
+  [170, 191, 255],
+  [202, 215, 255],
+  [248, 247, 255],
+  [255, 244, 232],
+  [255, 216, 168],
+  [255, 190, 130],
 ]
+/** 肉眼能看到的星里各光谱型的大致比例（亮星里蓝白星和橙色巨星偏多） */
+const SPECTRAL_WEIGHTS = [0.1, 0.22, 0.2, 0.15, 0.27, 0.06]
+/** 各档星的星等范围：kind 0 暗星、1 中等、2 亮星、3 最亮的那些 */
+const MAG_RANGES = [[4.2, 7.4], [2.8, 4.2], [1.2, 2.8], [-1.2, 1.2]]
+/** 星等换算成 0–1 的亮度时用的两端 */
+const MAG_FAINT = 7.4
+const MAG_SPAN = 8.6
+/** 亮度超过它的星带衍射星芒（整片天空约七八颗，同屏两三颗） */
+const SPIKE_FROM = 0.8
+/** 银河云气：整片天空圆盘按这个边长算一张图，最浓处的不透明度 */
+const NEBULA_SIZE = 512
+const NEBULA_ALPHA = 0.2
+/** 银河里分辨不出的微光星，只画进底图，不进白天的墨色星图 */
+const MICRO_STARS = 9000
+/** 画面底部的天光（地平线附近的大气辉光） */
+const AIRGLOW = [30, 42, 68]
+/** 星座线是淡金色的，像星图上的标注 */
+const LINE_GOLD = [233, 201, 138]
+/** 火流星的颜色 */
+const BOLIDE = [255, 224, 170]
 /** 白天铜版星图颜色与页面显隐强度 */
 const INK = [27, 26, 23]
 const PAPER = [233, 218, 178]
@@ -64,9 +91,12 @@ interface Star {
   amp: number
   f: number
   ph: number
-  tint: number
-  /** 0 暗星，1 中等，2 亮星，3 带星芒 */
+  /** 0 暗星，1 中等，2 亮星，3 最亮（白天星图也按它分档） */
   kind: number
+  /** 夜里用：亮度 0–1（由星等换算）、光谱型序号、颜色 */
+  b: number
+  ci: number
+  fill: string
   /** 是否放进逐帧闪烁列表（约 15% 的暗星） */
   twinkler: boolean
   /** 开场动画中的延迟与淡入时长（秒） */
@@ -99,9 +129,23 @@ interface Meteor {
   bolide: boolean
 }
 
-const FILLS = TINTS.map(([r, g, b]) => `rgb(${r},${g},${b})`)
+interface MicroStar {
+  nx: number
+  ny: number
+  r: number
+  a: number
+}
+
 const rgba = ([r, g, b]: number[], alpha: number) => `rgba(${r},${g},${b},${alpha})`
+const mixWhite = ([r, g, b]: number[], t: number) => [r + (255 - r) * t, g + (255 - g) * t, b + (255 - b) * t].map(Math.round)
+const STAR_FILLS = SPECTRAL.map(c => `rgb(${c.join(',')})`)
+/** 亮核几乎是白的，只带一点本色 */
+const CORE_FILLS = SPECTRAL.map(c => `rgb(${mixWhite(c, 0.65).join(',')})`)
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+const smoothstep = (a: number, b: number, v: number) => {
+  const t = clamp01((v - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
 const easeOutCubic = (t: number) => 1 - (1 - t) ** 3
 const easeInQuad = (t: number) => t * t
 
@@ -133,8 +177,13 @@ if (canvas && ctx) {
   let last = 0
   let lastDraw = 0
 
-  /** 离屏缓存不闪烁的暗星，每帧旋转贴一次 */
+  /** 离屏缓存银河的云气和微光星，每帧旋转贴一次 */
   let deepLayer: HTMLCanvasElement | null = null
+  /** 银河的云气和微光星（空闲时才算，算好后重画底图） */
+  let nebula: HTMLCanvasElement | null = null
+  let micro: MicroStar[] = []
+  /** 不闪烁的暗星按颜色和亮度分组，每帧一组画一条路径（画进底图再放大会糊掉） */
+  let dimGroups: { alpha: number, fill: string, stars: Star[] }[] = []
 
   /** 开场、流星、跃迁状态 */
   let introStart = 0
@@ -150,7 +199,8 @@ if (canvas && ctx) {
     introDone = false
   }
 
-  const sprites = TINTS.map(tint => [makeSprite(tint, false), makeSprite(tint, true)])
+  const halos = SPECTRAL.map(makeHalo)
+  const spikes = SPECTRAL.map(makeSpikes)
 
   /** 可复现的伪随机数，保证每次打开看到的是同一片星空 */
   function mulberry32(seed: number) {
@@ -162,39 +212,53 @@ if (canvas && ctx) {
     }
   }
 
-  /** 亮星的光晕；有星芒的再加两道细长的十字光 */
-  function makeSprite(tint: number[], flare: boolean): HTMLCanvasElement {
-    const size = 128
+  /**
+   * 星的光晕（相机和眼睛里的散射）：中心带一点本色，向外很快变淡，再拖一圈很淡的外晕。
+   * 亮核另外单独画，这里只有光晕。
+   */
+  function makeHalo(tint: number[]): HTMLCanvasElement {
+    const size = 96
     const c = size / 2
     const sprite = document.createElement('canvas')
     sprite.width = sprite.height = size
     const g = sprite.getContext('2d')!
-
+    const inner = mixWhite(tint, 0.35)
     const glow = g.createRadialGradient(c, c, 0, c, c, c)
-    glow.addColorStop(0, rgba(tint, 0.95))
-    glow.addColorStop(0.06, rgba(tint, 0.6))
-    glow.addColorStop(0.2, rgba(tint, 0.16))
-    glow.addColorStop(0.5, rgba(tint, 0.04))
+    glow.addColorStop(0, rgba(inner, 0.9))
+    glow.addColorStop(0.07, rgba(tint, 0.55))
+    glow.addColorStop(0.18, rgba(tint, 0.2))
+    glow.addColorStop(0.4, rgba(tint, 0.06))
+    glow.addColorStop(0.7, rgba(tint, 0.016))
     glow.addColorStop(1, rgba(tint, 0))
     g.fillStyle = glow
     g.fillRect(0, 0, size, size)
+    return sprite
+  }
 
-    if (flare) {
-      g.globalCompositeOperation = 'lighter'
-      for (const horizontal of [true, false]) {
-        for (const [thickness, alpha] of [[2.4, 0.12], [1.2, 0.26], [0.5, 0.5]]) {
-          const ray = horizontal
-            ? g.createLinearGradient(0, c, size, c)
-            : g.createLinearGradient(c, 0, c, size)
-          ray.addColorStop(0, rgba(tint, 0))
-          ray.addColorStop(0.5, rgba(tint, alpha))
-          ray.addColorStop(1, rgba(tint, 0))
-          g.fillStyle = ray
-          if (horizontal)
-            g.fillRect(0, c - thickness / 2, size, thickness)
-          else
-            g.fillRect(c - thickness / 2, 0, thickness, size)
-        }
+  /** 最亮的星上细长的十字衍射星芒：中间发白，往两头渐隐成本色 */
+  function makeSpikes(tint: number[]): HTMLCanvasElement {
+    const size = 256
+    const c = size / 2
+    const sprite = document.createElement('canvas')
+    sprite.width = sprite.height = size
+    const g = sprite.getContext('2d')!
+    g.globalCompositeOperation = 'lighter'
+    const inner = mixWhite(tint, 0.7)
+    for (const horizontal of [true, false]) {
+      for (const [thickness, alpha] of [[3, 0.08], [1, 0.45]]) {
+        const ray = horizontal
+          ? g.createLinearGradient(0, c, size, c)
+          : g.createLinearGradient(c, 0, c, size)
+        ray.addColorStop(0, rgba(tint, 0))
+        ray.addColorStop(0.3, rgba(tint, alpha * 0.25))
+        ray.addColorStop(0.5, rgba(inner, alpha))
+        ray.addColorStop(0.7, rgba(tint, alpha * 0.25))
+        ray.addColorStop(1, rgba(tint, 0))
+        g.fillStyle = ray
+        if (horizontal)
+          g.fillRect(0, c - thickness / 2, size, thickness)
+        else
+          g.fillRect(c - thickness / 2, 0, thickness, size)
       }
     }
     return sprite
@@ -206,6 +270,7 @@ if (canvas && ctx) {
       return
 
     const rand = mulberry32(SEED)
+    const rand2 = mulberry32(SEED + 7919)
     const gauss = () => {
       const u = Math.max(rand(), Number.EPSILON)
       return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * rand())
@@ -252,8 +317,22 @@ if (canvas && ctx) {
         fade = 0.55
       }
 
-      const tintRoll = rand()
+      // 原来在这里抽星色；保留这次取数，后面每颗星的位置才和以前一样（白天星图不变）
+      rand()
       const twinkler = kind === 0 && rand() < 0.15
+
+      // 夜里用的星等和颜色走另一串随机数，不打乱上面的位置
+      const [lo, hi] = MAG_RANGES[kind]
+      const steep = 10 ** (0.47 * (hi - lo))
+      // 暗的一头星多、亮的一头星少：每亮一等，数量约少三倍
+      const mag = lo + Math.log10(1 + rand2() * (steep - 1)) / 0.47
+      let roll = rand2()
+      let ci = 0
+      while (ci < SPECTRAL_WEIGHTS.length - 1 && roll > SPECTRAL_WEIGHTS[ci]) {
+        roll -= SPECTRAL_WEIGHTS[ci]
+        ci++
+      }
+
       const star: Star = {
         nx: Math.cos(theta) * normDist,
         ny: Math.sin(theta) * normDist,
@@ -264,8 +343,10 @@ if (canvas && ctx) {
         amp: 0.1 + rand() * 0.3,
         f: 0.4 + rand() * 1.6,
         ph: rand() * TAU,
-        tint: tintRoll < 0.55 ? 0 : tintRoll < 0.75 ? 1 : tintRoll < 0.87 ? 2 : 3,
         kind,
+        b: clamp01((MAG_FAINT - mag) / MAG_SPAN),
+        ci,
+        fill: STAR_FILLS[ci],
         twinkler,
         delay,
         fade,
@@ -278,6 +359,142 @@ if (canvas && ctx) {
     }
 
     buildEdges(rand)
+
+    const groups = new Map<number, { alpha: number, fill: string, stars: Star[] }>()
+    for (const s of stars) {
+      if (s.kind !== 0 || s.twinkler)
+        continue
+      const level = Math.min(7, Math.floor(dimAlpha(s) * 8))
+      const key = s.ci * 8 + level
+      if (!groups.has(key))
+        groups.set(key, { alpha: (level + 0.5) / 8, fill: s.fill, stars: [] })
+      groups.get(key)!.stars.push(s)
+    }
+    dimGroups = [...groups.values()]
+
+    // 银河云气要逐像素算噪声，放到空闲时做，算好后重画一次底图
+    const later = (fn: () => void) => (typeof window.requestIdleCallback === 'function'
+      ? window.requestIdleCallback(fn, { timeout: 400 })
+      : window.setTimeout(fn, 60))
+    later(() => {
+      buildMilkyWay()
+      rebuildDeepLayer()
+      if (!raf)
+        draw(performance.now())
+    })
+  }
+
+  /* ───────── 银河 ───────── */
+
+  /** 整数格点上的伪随机值，0–1 */
+  function hash2(x: number, y: number) {
+    let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) | 0
+    h = Math.imul(h ^ (h >>> 13), 1274126177)
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296
+  }
+
+  /** 平滑的值噪声 */
+  function noise(x: number, y: number) {
+    const xi = Math.floor(x)
+    const yi = Math.floor(y)
+    const xf = x - xi
+    const yf = y - yi
+    const u = xf * xf * (3 - 2 * xf)
+    const v = yf * yf * (3 - 2 * yf)
+    const a = hash2(xi, yi)
+    const b = hash2(xi + 1, yi)
+    const c = hash2(xi, yi + 1)
+    const d = hash2(xi + 1, yi + 1)
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v
+  }
+
+  /** 几层不同尺度的噪声叠起来，像云 */
+  function fbm(x: number, y: number, octaves: number) {
+    let sum = 0
+    let amp = 0.5
+    let norm = 0
+    for (let o = 0; o < octaves; o++) {
+      sum += amp * noise(x, y)
+      norm += amp
+      x = x * 2.03 + 17.1
+      y = y * 2.03 + 9.7
+      amp *= 0.5
+    }
+    return sum / norm
+  }
+
+  /**
+   * 银河：沿着暗星聚集的那条环带（离极点六成半径处）铺一层云气，
+   * 云团有浓有淡，中间夹着弯弯曲曲的暗尘带；再撒上分辨不出的微光星，暗尘带里少撒。
+   * 坐标都是相对天空半径的，窗口尺寸变了不用重算。
+   */
+  function buildMilkyWay() {
+    if (nebula)
+      return
+    const n = NEBULA_SIZE
+    const density = new Float32Array(n * n)
+    const canvasEl = document.createElement('canvas')
+    canvasEl.width = canvasEl.height = n
+    const g = canvasEl.getContext('2d')!
+    const image = g.createImageData(n, n)
+    const data = image.data
+    const warm = [255, 230, 200]
+    const cool = [178, 194, 255]
+
+    for (let j = 0; j < n; j++) {
+      const ny = (j + 0.5) / n * 2 - 1
+      for (let i = 0; i < n; i++) {
+        const nx = (i + 0.5) / n * 2 - 1
+        const d = Math.hypot(nx, ny)
+        if (d < 0.32 || d > 0.92)
+          continue
+        // 环带本身也弯一点，不是正圆
+        const dw = d + (fbm(nx * 2.2 + 5, ny * 2.2 + 3, 3) - 0.5) * 0.07
+        const profile = Math.exp(-(((dw - 0.6) / 0.09) ** 2))
+        if (profile < 0.01)
+          continue
+        // 沿着环带有一段特别浓（像人马座方向的银心）
+        const theta = Math.atan2(ny, nx)
+        const core = 0.55 + 0.45 * (0.5 + 0.5 * Math.cos(theta - 2.2)) ** 3
+        const cloud = fbm(nx * 5 + 11, ny * 5 + 7, 5)
+        let v = profile * core * (0.28 + 1.25 * smoothstep(0.38, 0.78, cloud))
+        // 暗尘带：贴着环带中线、随噪声弯曲，一段有一段无
+        const wig = (fbm(nx * 4 + 3, ny * 4 + 9, 3) - 0.5) * 0.06
+        const lane = Math.exp(-(((dw - 0.6 - wig) / 0.018) ** 2)) * smoothstep(0.35, 0.65, fbm(nx * 6 + 21, ny * 6 + 4, 3))
+        const blobs = smoothstep(0.6, 0.82, fbm(nx * 11 + 2, ny * 11 + 8, 3)) * 0.6
+        v *= (1 - 0.85 * lane) * (1 - blobs)
+        v = clamp01(v)
+        density[j * n + i] = v
+
+        const t = clamp01(profile * core) ** 1.4
+        const k = (j * n + i) * 4
+        data[k] = cool[0] + (warm[0] - cool[0]) * t
+        data[k + 1] = cool[1] + (warm[1] - cool[1]) * t
+        data[k + 2] = cool[2] + (warm[2] - cool[2]) * t
+        data[k + 3] = 255 * NEBULA_ALPHA * v
+      }
+    }
+    g.putImageData(image, 0, 0)
+    nebula = canvasEl
+
+    // 微光星按云气浓淡撒：浓处多、暗尘带里少
+    const rand = mulberry32(SEED + 104729)
+    micro = []
+    for (let tries = 0; tries < MICRO_STARS * 4 && micro.length < MICRO_STARS; tries++) {
+      const theta = rand() * TAU
+      const u = Math.max(rand(), Number.EPSILON)
+      const dist = 0.6 + 0.13 * Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * rand())
+      const nx = Math.cos(theta) * dist
+      const ny = Math.sin(theta) * dist
+      const i = Math.floor((nx + 1) / 2 * n)
+      const j = Math.floor((ny + 1) / 2 * n)
+      if (i < 0 || j < 0 || i >= n || j >= n)
+        continue
+      const v = density[j * n + i]
+      if (rand() > 0.08 + 0.92 * v)
+        continue
+      micro.push({ nx, ny, r: 0.3 + rand() * 0.35, a: 0.1 + rand() * 0.25 + 0.3 * v })
+    }
   }
 
   /** 把相邻的亮星串成一个个星座，按组记录相位实现呼吸起伏 */
@@ -355,16 +572,58 @@ if (canvas && ctx) {
     g.setTransform(scale, 0, 0, scale, side / 2, side / 2)
     g.clearRect(-skyRadius, -skyRadius, rawSide, rawSide)
 
-    for (const s of stars) {
-      if (s.kind !== 0 || s.twinkler)
-        continue
-      g.globalAlpha = s.a
-      g.fillStyle = FILLS[s.tint]
+    // 1. 银河云气
+    if (nebula) {
+      g.imageSmoothingEnabled = true
+      g.imageSmoothingQuality = 'high'
+      g.drawImage(nebula, -skyRadius, -skyRadius, rawSide, rawSide)
+    }
+
+    // 2. 银河里分辨不出的微光星
+    g.fillStyle = 'rgb(226,230,244)'
+    for (const m of micro) {
+      g.globalAlpha = m.a
       g.beginPath()
-      g.arc(s.x, s.y, s.r, 0, TAU)
+      g.arc(m.nx * skyRadius, m.ny * skyRadius, m.r, 0, TAU)
       g.fill()
     }
+
     g.globalAlpha = 1
+  }
+
+  /** 暗星：很小的点，亮度跟着星等走 */
+  function dimRadius(s: Star) {
+    return 0.38 + 0.6 * s.b
+  }
+
+  function dimAlpha(s: Star) {
+    return Math.min(1, 0.18 + 2 * s.b)
+  }
+
+  /** 闪烁：几种频率叠在一起的不规则抖动，越靠近画面底部（地平线）越明显 */
+  function twinkle(s: Star, time: number, y: number, strength: number) {
+    if (!animate)
+      return 1
+    const horizon = 1 + 0.8 * clamp01(y / height)
+    const t = s.f * 1.7 * time
+    const wave = 0.55 * Math.sin(t + s.ph)
+      + 0.3 * Math.sin(2.37 * t + 1.3 * s.ph)
+      + 0.15 * Math.sin(5.11 * t + 2.2 * s.ph)
+    return 1 + s.amp * strength * horizon * wave
+  }
+
+  /** 光晕直径、亮核半径：都随亮度变大，最亮的星光晕能到四五十像素 */
+  function haloSize(s: Star) {
+    return 6 + 70 * s.b ** 3
+  }
+
+  function coreRadius(s: Star) {
+    return 0.35 + 1.25 * s.b ** 1.6
+  }
+
+  /** 星座线在星旁边留出的空隙 */
+  function lineGap(s: Star) {
+    return 3.5 + 7 * s.b ** 2
   }
 
   function resize() {
@@ -565,7 +824,18 @@ if (canvas && ctx) {
     }
     const inIntro = introStart > 0 && introT < INTRO_DURATION
 
-    // 1. 暗星离屏底图
+    // 0. 天光：画面底部（地平线方向）的天空微微发亮，不随天空旋转
+    const skyglow = intensity * (1 - 0.5 * warp)
+    if (skyglow > 0.002) {
+      const top = height * 0.3
+      const glow = ctx!.createLinearGradient(0, top, 0, height)
+      glow.addColorStop(0, rgba(AIRGLOW, 0))
+      glow.addColorStop(1, rgba(AIRGLOW, 0.3 * skyglow))
+      ctx!.fillStyle = glow
+      ctx!.fillRect(0, top, width, height - top)
+    }
+
+    // 1. 银河与暗星的离屏底图
     if (deepLayer) {
       const layerIntro = inIntro ? easeOutCubic(clamp01((introT - 0.6) / 1.4)) : 1
       const layerAlpha = intensity * layerIntro * (1 - 0.6 * warp)
@@ -579,13 +849,35 @@ if (canvas && ctx) {
       }
     }
 
-    // 2. 星座线（按组呼吸；开场时逐条延伸）
+    // 1.5 不闪烁的暗星：每组一条路径，屏幕外的跳过
+    const dimIntro = inIntro ? easeOutCubic(clamp01((introT - 0.6) / 1.4)) : 1
+    const dimBase = intensity * dimIntro * (1 - 0.6 * warp)
+    if (dimBase > 0.002) {
+      for (const group of dimGroups) {
+        ctx!.globalAlpha = Math.min(1, group.alpha * dimBase)
+        ctx!.fillStyle = group.fill
+        ctx!.beginPath()
+        for (const s of group.stars) {
+          const x = px + s.x * cos - s.y * sin
+          const y = py + s.x * sin + s.y * cos
+          if (x < -1 || x > width + 1 || y < -1 || y > height + 1)
+            continue
+          const r = dimRadius(s)
+          ctx!.moveTo(x + r, y)
+          ctx!.arc(x, y, r, 0, TAU)
+        }
+        ctx!.fill()
+      }
+      ctx!.globalAlpha = 1
+    }
+
+    // 2. 星座线：淡金色细线，两头离星留出空隙；按组呼吸，开场时逐条延伸
     if (chains.length > 0) {
-      ctx!.lineWidth = 0.7
+      ctx!.lineWidth = 0.6
       ctx!.globalAlpha = 1
       for (const group of chains) {
-        const breath = animate ? 0.6 + 0.4 * Math.sin(0.35 * time + group.phase) : 1
-        ctx!.strokeStyle = rgba(TINTS[1], 0.13 * breath * intensity * (1 - 0.5 * warp))
+        const breath = animate ? 0.7 + 0.3 * Math.sin(0.35 * time + group.phase) : 1
+        ctx!.strokeStyle = rgba(LINE_GOLD, 0.22 * breath * intensity * (1 - 0.5 * warp))
         ctx!.beginPath()
         let hasLine = false
         for (const edge of group.edges) {
@@ -595,27 +887,33 @@ if (canvas && ctx) {
           const y1 = py + p.x * sin + p.y * cos
           const x2 = px + q.x * cos - q.y * sin
           const y2 = py + q.x * sin + q.y * cos
+          const length = Math.hypot(x2 - x1, y2 - y1)
+          const gapA = lineGap(p)
+          const gapB = lineGap(q)
+          if (length <= gapA + gapB + 4)
+            continue
+          const ux = (x2 - x1) / length
+          const uy = (y2 - y1) / length
+          const sx = x1 + ux * gapA
+          const sy = y1 + uy * gapA
+          let reach = length - gapA - gapB
 
           if (inIntro) {
             const prog = easeOutCubic(clamp01((introT - edge.delay) / edge.span))
             if (prog <= 0)
               continue
-            ctx!.moveTo(x1, y1)
-            ctx!.lineTo(x1 + (x2 - x1) * prog, y1 + (y2 - y1) * prog)
-            hasLine = true
+            reach *= prog
           }
-          else {
-            ctx!.moveTo(x1, y1)
-            ctx!.lineTo(x2, y2)
-            hasLine = true
-          }
+          ctx!.moveTo(sx, sy)
+          ctx!.lineTo(sx + ux * reach, sy + uy * reach)
+          hasLine = true
         }
         if (hasLine)
           ctx!.stroke()
       }
     }
 
-    const drawWarpStreak = (x: number, y: number, r: number, tint: number, alpha: number) => {
+    const drawWarpStreak = (x: number, y: number, r: number, fill: string, alpha: number) => {
       const dx = x - cx
       const dy = y - cy
       const dist = Math.hypot(dx, dy)
@@ -623,7 +921,7 @@ if (canvas && ctx) {
         return
       const streak = warp * dist * 0.35
       ctx!.globalAlpha = alpha
-      ctx!.strokeStyle = FILLS[tint]
+      ctx!.strokeStyle = fill
       ctx!.lineWidth = r
       ctx!.beginPath()
       ctx!.moveTo(x, y)
@@ -642,64 +940,61 @@ if (canvas && ctx) {
       if (introAlpha <= 0.002)
         continue
 
-      const horizon = 1 + 0.8 * clamp01(y / height)
-      const twinkle = animate ? 1 + s.amp * horizon * Math.sin(s.f * time + s.ph) : 1
-      const alpha = Math.min(1, s.a * twinkle * intensity * introAlpha)
+      const alpha = Math.min(1, dimAlpha(s) * twinkle(s, time, y, 1) * intensity * introAlpha)
       if (alpha <= 0.002)
         continue
 
+      const r = dimRadius(s)
       ctx!.globalAlpha = alpha
-      ctx!.fillStyle = FILLS[s.tint]
+      ctx!.fillStyle = s.fill
       ctx!.beginPath()
-      ctx!.arc(x, y, s.r, 0, TAU)
+      ctx!.arc(x, y, r, 0, TAU)
       ctx!.fill()
 
       if (warp > 0.005)
-        drawWarpStreak(x, y, s.r, s.tint, alpha)
+        drawWarpStreak(x, y, r, s.fill, alpha)
     }
 
-    // 4. 中等星与亮星（kind 1–3）
+    // 4. 中等星与亮星：光晕叠加发光，中间一个发白的亮核；最亮的几颗加十字星芒
+    ctx!.globalCompositeOperation = 'lighter'
     for (const s of activeStars) {
       const x = px + s.x * cos - s.y * sin
       const y = py + s.x * sin + s.y * cos
-      const size = s.kind >= 2 ? s.r * (s.kind === 3 ? 30 : 18) : 4
-      if (x < -size || x > width + size || y < -size || y > height + size)
+      const halo = haloSize(s)
+      const spikeLength = s.b > SPIKE_FROM ? 30 + 260 * (s.b - SPIKE_FROM) : 0
+      const margin = Math.max(halo, spikeLength) / 2 + 2
+      if (x < -margin || x > width + margin || y < -margin || y > height + margin)
         continue
 
       const introAlpha = inIntro ? easeOutCubic(clamp01((introT - s.delay) / s.fade)) : 1
       if (introAlpha <= 0.002)
         continue
 
-      const horizon = 1 + 0.8 * clamp01(y / height)
-      const factor = s.kind >= 2 ? 0.6 : 1
-      const twinkle = animate ? 1 + s.amp * factor * horizon * Math.sin(s.f * time + s.ph) : 1
-      const alpha = Math.min(1, s.a * twinkle * intensity * introAlpha)
-      if (alpha <= 0.002)
+      const tw = twinkle(s, time, y, s.kind >= 2 ? 0.45 : 0.7)
+      const base = intensity * introAlpha
+      if (base * tw <= 0.002)
         continue
 
-      if (s.kind >= 2) {
-        const shimmer = s.kind === 3 && animate
-          ? 1 + 0.14 * horizon * Math.sin(s.f * 5.3 * time + s.ph * 2.1)
-          : 1
-        ctx!.globalAlpha = Math.min(1, alpha * shimmer)
-        ctx!.drawImage(sprites[s.tint][s.kind === 3 ? 1 : 0], x - size / 2, y - size / 2, size, size)
-        ctx!.globalAlpha = alpha
-        ctx!.fillStyle = FILLS[s.tint]
-        ctx!.beginPath()
-        ctx!.arc(x, y, s.r * 0.75, 0, TAU)
-        ctx!.fill()
-      }
-      else {
-        ctx!.globalAlpha = alpha
-        ctx!.fillStyle = FILLS[s.tint]
-        ctx!.beginPath()
-        ctx!.arc(x, y, s.r, 0, TAU)
-        ctx!.fill()
+      ctx!.globalAlpha = Math.min(1, (0.25 + 0.6 * s.b) * base * tw)
+      ctx!.drawImage(halos[s.ci], x - halo / 2, y - halo / 2, halo, halo)
+
+      if (spikeLength > 0) {
+        ctx!.globalAlpha = Math.min(1, 0.7 * base * (0.85 + 0.15 * tw))
+        ctx!.drawImage(spikes[s.ci], x - spikeLength / 2, y - spikeLength / 2, spikeLength, spikeLength)
       }
 
+      const r = coreRadius(s)
+      const coreAlpha = Math.min(1, (0.3 + 1.7 * s.b) * base * tw)
+      ctx!.globalAlpha = coreAlpha
+      ctx!.fillStyle = CORE_FILLS[s.ci]
+      ctx!.beginPath()
+      ctx!.arc(x, y, r, 0, TAU)
+      ctx!.fill()
+
       if (warp > 0.005)
-        drawWarpStreak(x, y, s.r, s.tint, alpha)
+        drawWarpStreak(x, y, r, CORE_FILLS[s.ci], coreAlpha)
     }
+    ctx!.globalCompositeOperation = 'source-over'
 
     // 5. 流星（屏幕坐标，不随天空旋转）
     if (meteors.length > 0 && intensity > 0.05) {
@@ -717,7 +1012,7 @@ if (canvas && ctx) {
         const tx = m.x - ux * len
         const ty = m.y - uy * len
 
-        const tint = m.bolide ? TINTS[2] : [255, 255, 255]
+        const tint = m.bolide ? BOLIDE : [255, 255, 255]
         const grad = ctx!.createLinearGradient(tx, ty, m.x, m.y)
         grad.addColorStop(0, rgba(tint, 0))
         grad.addColorStop(1, rgba(tint, 0.9 * alpha))
@@ -730,9 +1025,9 @@ if (canvas && ctx) {
         ctx!.lineTo(m.x, m.y)
         ctx!.stroke()
 
-        const glowSize = m.bolide ? 28 : 14
+        const glowSize = m.bolide ? 34 : 18
         ctx!.globalAlpha = alpha
-        ctx!.drawImage(sprites[m.bolide ? 2 : 1][0], m.x - glowSize / 2, m.y - glowSize / 2, glowSize, glowSize)
+        ctx!.drawImage(halos[m.bolide ? 4 : 2], m.x - glowSize / 2, m.y - glowSize / 2, glowSize, glowSize)
       }
       ctx!.restore()
     }
